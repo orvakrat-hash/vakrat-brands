@@ -482,8 +482,10 @@
           אם ריק או שהתמונה לא נטענת, מוצג איור ברירת מחדל.
      LOGO_SRC: נתיב לקובץ הלוגו בריפו. אם לא נמצא, מוצג לוגו VB.
      ========================================================= */
-  var LOGO_SRC = 'logo.png';
+  var LOGO_SRC = 'logo.jpeg';
   var SHOE_PRICE = 300;
+  var CLOTHING_PRICE = 320;
+  var WATCH_PRICE = 700;
   var SHIPPING = {
     pickup: { label: 'איסוף מנקודת חלוקה', price: 20 },
     home:   { label: 'משלוח עד הבית',      price: 50 }
@@ -496,13 +498,13 @@
     { id: 'shoe-urban',   cat: 'shoes',    name: 'Urban Low',          desc: 'סניקרס נמוכות ליום־יום', price: SHOE_PRICE, opts: SHOE_SIZES, optLabel: 'מידה', tone: '#DCE3EE', img: '' },
     { id: 'shoe-court',   cat: 'shoes',    name: 'Court Classic',      desc: 'קלאסיקה לבנה ונקייה',    price: SHOE_PRICE, opts: SHOE_SIZES, optLabel: 'מידה', tone: '#F7E1DC', img: '' },
     { id: 'shoe-street',  cat: 'shoes',    name: 'Street High',        desc: 'סניקרס גבוהות',          price: SHOE_PRICE, opts: SHOE_SIZES, optLabel: 'מידה', tone: '#E4E0D4', img: '' },
-    { id: 'cl-hoodie',    cat: 'clothing', name: 'Essential Hoodie',   desc: 'קפוצ׳ון כותנה עבה',      price: 180, opts: CLOTH_SIZES, optLabel: 'מידה', tone: '#DCE3EE', img: '' },
-    { id: 'cl-tee',       cat: 'clothing', name: 'Oversize Tee',       desc: 'טישרט אוברסייז',         price: 110, opts: CLOTH_SIZES, optLabel: 'מידה', tone: '#F7E1DC', img: '' },
-    { id: 'cl-jacket',    cat: 'clothing', name: 'Navy Bomber',        desc: 'ג׳קט בומבר',              price: 280, opts: CLOTH_SIZES, optLabel: 'מידה', tone: '#E9DCC6', img: '' },
-    { id: 'cl-cargo',     cat: 'clothing', name: 'Cargo Pants',        desc: 'מכנסי דגמ״ח',             price: 190, opts: CLOTH_SIZES, optLabel: 'מידה', tone: '#E4E0D4', img: '' },
-    { id: 'w-chrono',     cat: 'watches',  name: 'Chrono Navy',        desc: 'שעון כרונוגרף',          price: 260, opts: ['כסוף','שחור'],  optLabel: 'צבע', tone: '#DCE3EE', img: '' },
-    { id: 'w-minimal',    cat: 'watches',  name: 'Minimal Steel',      desc: 'שעון מינימליסטי',        price: 220, opts: ['כסוף','זהב'],   optLabel: 'צבע', tone: '#E4E0D4', img: '' },
-    { id: 'w-classic',    cat: 'watches',  name: 'Classic Gold',       desc: 'שעון קלאסי',             price: 240, opts: ['זהב','רוז גולד'], optLabel: 'צבע', tone: '#F7E1DC', img: '' }
+    { id: 'cl-hoodie',    cat: 'clothing', name: 'Essential Hoodie',   desc: 'קפוצ׳ון כותנה עבה',      price: CLOTHING_PRICE, opts: CLOTH_SIZES, optLabel: 'מידה', tone: '#DCE3EE', img: '' },
+    { id: 'cl-tee',       cat: 'clothing', name: 'Oversize Tee',       desc: 'טישרט אוברסייז',         price: CLOTHING_PRICE, opts: CLOTH_SIZES, optLabel: 'מידה', tone: '#F7E1DC', img: '' },
+    { id: 'cl-jacket',    cat: 'clothing', name: 'Navy Bomber',        desc: 'ג׳קט בומבר',              price: CLOTHING_PRICE, opts: CLOTH_SIZES, optLabel: 'מידה', tone: '#E9DCC6', img: '' },
+    { id: 'cl-cargo',     cat: 'clothing', name: 'Cargo Pants',        desc: 'מכנסי דגמ״ח',             price: CLOTHING_PRICE, opts: CLOTH_SIZES, optLabel: 'מידה', tone: '#E4E0D4', img: '' },
+    { id: 'w-chrono',     cat: 'watches',  name: 'Chrono Navy',        desc: 'שעון כרונוגרף',          price: WATCH_PRICE, opts: ['כסוף','שחור'],  optLabel: 'צבע', tone: '#DCE3EE', img: '' },
+    { id: 'w-minimal',    cat: 'watches',  name: 'Minimal Steel',      desc: 'שעון מינימליסטי',        price: WATCH_PRICE, opts: ['כסוף','זהב'],   optLabel: 'צבע', tone: '#E4E0D4', img: '' },
+    { id: 'w-classic',    cat: 'watches',  name: 'Classic Gold',       desc: 'שעון קלאסי',             price: WATCH_PRICE, opts: ['זהב','רוז גולד'], optLabel: 'צבע', tone: '#F7E1DC', img: '' }
   ];
 
   var CAT_LABEL = { shoes: 'נעליים', clothing: 'ביגוד', watches: 'שעונים' };
