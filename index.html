@@ -478,8 +478,12 @@
   <script>
   /* =========================================================
      הגדרות החנות: כאן מוסיפים ועורכים מוצרים
+     ---------------------------------------------------------
+     img: נתיב לתמונה בריפו, למשל 'images/runner.jpg'.
+          אם ריק או שהתמונה לא נטענת, מוצג איור ברירת מחדל.
+     LOGO_SRC: נתיב לקובץ הלוגו בריפו. אם לא נמצא, מוצג לוגו VB.
      ========================================================= */
-  var LOGO_SRC = 'logo-mark.png';
+  var LOGO_SRC = 'logo-mark.png'; // הסמל מתוך logo.jpeg
   var SHOE_PRICE = 300;
   var CLOTHING_PRICE = 320;
   var WATCH_PRICE = 700;
@@ -491,25 +495,359 @@
   var CLOTH_SIZES = ['S','M','L','XL','XXL'];
 
   var PRODUCTS = [
-    { id: 'shoe-runner',  cat: 'shoes',    name: 'Vakrat Runner',      desc: 'סניקרס ריצה קלילות',     price: SHOE_PRICE,     opts: SHOE_SIZES,  optLabel: 'מידה', tone: '#F8F8F8', img: '2000_6ac908b27598f.webp' },
-    { id: 'shoe-urban',   cat: 'shoes',    name: 'Urban Low',          desc: 'סניקרס נמוכות ליום־יום', price: SHOE_PRICE,     opts: SHOE_SIZES,  optLabel: 'מידה', tone: '#F8F8F8', img: '2000_6ac908b25167c.webp' },
-    { id: 'shoe-court',   cat: 'shoes',    name: 'Court Classic',      desc: 'קלאסיקה לבנה ונקייה',    price: SHOE_PRICE,     opts: SHOE_SIZES,  optLabel: 'מידה', tone: '#F8F8F8', img: '2000_6ac908b253e9c.webp' },
-    { id: 'shoe-street',  cat: 'shoes',    name: 'Street Black',       desc: 'סניקרס שחורות',          price: SHOE_PRICE,     opts: SHOE_SIZES,  optLabel: 'מידה', tone: '#F8F8F8', img: '2000_6ac908b25a87b.webp' },
-    { id: 'cl-crew',      cat: 'clothing', name: 'State Crewneck',     desc: 'סווטשירט אוברסייז',      price: CLOTHING_PRICE, opts: CLOTH_SIZES, optLabel: 'מידה', tone: '#F8F8F8', img: '2000_6ac908b299406.webp' },
-    { id: 'cl-set-cream', cat: 'clothing', name: 'Cream Tracksuit',    desc: 'חליפת טרנינג שמנת',     price: CLOTHING_PRICE, opts: CLOTH_SIZES, optLabel: 'מידה', tone: '#F8F8F8', img: '2000_6afdadc86fa22.webp' },
-    { id: 'cl-set-black', cat: 'clothing', name: 'Black Tracksuit',    desc: 'חליפת טרנינג שחורה',    price: CLOTHING_PRICE, opts: CLOTH_SIZES, optLabel: 'מידה', tone: '#F8F8F8', img: '800_6afdadbabeac0.webp' },
-    { id: 'cl-set-grey',  cat: 'clothing', name: 'Charcoal Tracksuit', desc: 'חליפת טרנינג אפור כהה', price: CLOTHING_PRICE, opts: CLOTH_SIZES, optLabel: 'מידה', tone: '#F8F8F8', img: '800_6afdadaad2c8e.webp' },
-    { id: 'cl-set-sand',  cat: 'clothing', name: 'Sand Tracksuit',     desc: 'חליפת טרנינג בז׳',       price: CLOTHING_PRICE, opts: CLOTH_SIZES, optLabel: 'מידה', tone: '#F8F8F8', img: '800_6afdad87c39f7.webp' },
-    { id: 'cl-set-extra', cat: 'clothing', name: 'Urban Set',          desc: 'חליפת סטריט',            price: CLOTHING_PRICE, opts: CLOTH_SIZES, optLabel: 'מידה', tone: '#F8F8F8', img: '800_6afdad7d1e756.webp' },
-    { id: 'w-chrono',     cat: 'watches',  name: 'Chrono Navy',        desc: 'שעון כרונוגרף',          price: WATCH_PRICE,    opts: ['כסוף','שחור'],  optLabel: 'צבע', tone: '#DCE3EE', img: '' },
-    { id: 'w-minimal',    cat: 'watches',  name: 'Minimal Steel',      desc: 'שעון מינימליסטי',        price: WATCH_PRICE,    opts: ['כסוף','זהב'],   optLabel: 'צבע', tone: '#E4E0D4', img: '' },
-    { id: 'w-classic',    cat: 'watches',  name: 'Classic Gold',       desc: 'שעון קלאסי',             price: WATCH_PRICE,    opts: ['זהב','רוז גולד'], optLabel: 'צבע', tone: '#F7E1DC', img: '' }
+    { id: 'shoe-runner',  cat: 'shoes',    name: 'Vakrat Runner',      desc: 'סניקרס ריצה קלילות',     price: SHOE_PRICE, opts: SHOE_SIZES, optLabel: 'מידה', tone: '#E9DCC6', img: '' },
+    { id: 'shoe-urban',   cat: 'shoes',    name: 'Urban Low',          desc: 'סניקרס נמוכות ליום־יום', price: SHOE_PRICE, opts: SHOE_SIZES, optLabel: 'מידה', tone: '#DCE3EE', img: '' },
+    { id: 'shoe-court',   cat: 'shoes',    name: 'Court Classic',      desc: 'קלאסיקה לבנה ונקייה',    price: SHOE_PRICE, opts: SHOE_SIZES, optLabel: 'מידה', tone: '#F7E1DC', img: '' },
+    { id: 'shoe-street',  cat: 'shoes',    name: 'Street High',        desc: 'סניקרס גבוהות',          price: SHOE_PRICE, opts: SHOE_SIZES, optLabel: 'מידה', tone: '#E4E0D4', img: '' },
+    { id: 'cl-hoodie',    cat: 'clothing', name: 'Essential Hoodie',   desc: 'קפוצ׳ון כותנה עבה',      price: CLOTHING_PRICE, opts: CLOTH_SIZES, optLabel: 'מידה', tone: '#DCE3EE', img: '' },
+    { id: 'cl-tee',       cat: 'clothing', name: 'Oversize Tee',       desc: 'טישרט אוברסייז',         price: CLOTHING_PRICE, opts: CLOTH_SIZES, optLabel: 'מידה', tone: '#F7E1DC', img: '' },
+    { id: 'cl-jacket',    cat: 'clothing', name: 'Navy Bomber',        desc: 'ג׳קט בומבר',              price: CLOTHING_PRICE, opts: CLOTH_SIZES, optLabel: 'מידה', tone: '#E9DCC6', img: '' },
+    { id: 'cl-cargo',     cat: 'clothing', name: 'Cargo Pants',        desc: 'מכנסי דגמ״ח',             price: CLOTHING_PRICE, opts: CLOTH_SIZES, optLabel: 'מידה', tone: '#E4E0D4', img: '' },
+    { id: 'w-chrono',     cat: 'watches',  name: 'Chrono Navy',        desc: 'שעון כרונוגרף',          price: WATCH_PRICE, opts: ['כסוף','שחור'],  optLabel: 'צבע', tone: '#DCE3EE', img: '' },
+    { id: 'w-minimal',    cat: 'watches',  name: 'Minimal Steel',      desc: 'שעון מינימליסטי',        price: WATCH_PRICE, opts: ['כסוף','זהב'],   optLabel: 'צבע', tone: '#E4E0D4', img: '' },
+    { id: 'w-classic',    cat: 'watches',  name: 'Classic Gold',       desc: 'שעון קלאסי',             price: WATCH_PRICE, opts: ['זהב','רוז גולד'], optLabel: 'צבע', tone: '#F7E1DC', img: '' }
   ];
 
   var CAT_LABEL = { shoes: 'נעליים', clothing: 'ביגוד', watches: 'שעונים' };
   var CAT_ART   = { shoes: 'shoe', clothing: 'shirt', watches: 'watch' };
 
-  /* Inline illustrations (fallback) */
+  /* Inline illustrations (no external images needed) */
   var ART = {
-    shoe: '<svg viewBox="0 0 200 110" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 74c0-10 6-20 14-24l22-10c6-3 10-10 12-18l2-8c1-4 5-6 9-5l10 3c4 1 6 5 6 9 0 6 5 11 11 11h8c22 0 42 8 58 22l12 10c6 5 9 12 9 20v4H14V74Z" fill="currentColor"
-      
+    shoe: '<svg viewBox="0 0 200 110" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 74c0-10 6-20 14-24l22-10c6-3 10-10 12-18l2-8c1-4 5-6 9-5l10 3c4 1 6 5 6 9 0 6 5 11 11 11h8c22 0 42 8 58 22l12 10c6 5 9 12 9 20v4H14V74Z" fill="currentColor" opacity=".95"/><path d="M14 88h172v6c0 4-3 7-7 7H21c-4 0-7-3-7-7v-6Z" fill="#FF6B5B"/><path d="M66 44l10 4M60 54l12 4M54 64l12 4" stroke="#F4EDE0" stroke-width="4" stroke-linecap="round" opacity=".6"/></svg>',
+    shirt: '<svg viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M70 14l-46 22c-6 3-8 9-6 15l12 30c2 5 8 8 13 6l13-5v84c0 5 4 9 9 9h70c5 0 9-4 9-9V82l13 5c5 2 11-1 13-6l12-30c2-6 0-12-6-15L130 14c-6 14-18 22-30 22S76 28 70 14Z" fill="currentColor" opacity=".95"/><path d="M76 16c5 10 14 16 24 16s19-6 24-16" stroke="#FF6B5B" stroke-width="6" stroke-linecap="round"/></svg>',
+    watch: '<svg viewBox="0 0 120 200" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="36" y="4" width="48" height="52" rx="10" fill="currentColor" opacity=".85"/><rect x="36" y="144" width="48" height="52" rx="10" fill="currentColor" opacity=".85"/><circle cx="60" cy="100" r="46" fill="currentColor"/><circle cx="60" cy="100" r="36" fill="#F4EDE0"/><path d="M60 100V76M60 100l16 10" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="100" r="4" fill="#FF6B5B"/><rect x="104" y="94" width="8" height="12" rx="3" fill="currentColor"/></svg>'
+  };
+  var LOGO_SVG = '<svg viewBox="0 0 64 64" class="w-full h-full" role="img" aria-label="Vakrat Brands"><rect width="64" height="64" rx="16" fill="#14213D"/><text x="32" y="41" font-family="Heebo, Arial, sans-serif" font-weight="900" font-size="24" text-anchor="middle" fill="#F4EDE0" letter-spacing="-1">VB</text><circle cx="50" cy="15" r="5" fill="#FF6B5B"/></svg>';
+
+  /* ---------- Helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) { return n.toLocaleString('he-IL') + ' ₪'; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function byId(id) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i]; return null; }
+  function icons() { if (window.lucide) lucide.createIcons(); }
+
+  function media(p, size) {
+    var art = '<div class="w-full h-full flex items-center justify-center"><div class="' + (size || 'w-3/5') + ' text-navy">' + ART[CAT_ART[p.cat]] + '</div></div>';
+    if (!p.img) return art;
+    return '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" class="w-full h-full object-cover" onerror="this.outerHTML=this.dataset.fallback" data-fallback="' + esc(art) + '" />';
+  }
+
+  /* ---------- Logo ---------- */
+  function mountLogo() {
+    document.querySelectorAll('.logo-slot').forEach(function (slot) {
+      slot.classList.add('inline-block', 'rounded-2xl', 'overflow-hidden', 'shrink-0', 'ring-1', 'ring-navy/10');
+      slot.innerHTML = LOGO_SVG;
+      if (!LOGO_SRC) return;
+      var img = new Image();
+      img.alt = 'Vakrat Brands';
+      img.className = 'w-full h-full object-contain';
+      img.onload = function () { slot.innerHTML = ''; slot.appendChild(img); };
+      img.src = LOGO_SRC;
+    });
+  }
+
+  /* ---------- Storage (safe) ---------- */
+  var cart = [];
+  function load() { try { var d = JSON.parse(localStorage.getItem('vb_cart') || '[]'); if (Array.isArray(d)) cart = d.filter(function (l) { return byId(l.id); }); } catch (e) { cart = []; } }
+  function save() { try { localStorage.setItem('vb_cart', JSON.stringify(cart)); } catch (e) {} }
+
+  /* ---------- Catalog ---------- */
+  var currentFilter = 'all';
+  function renderGrid() {
+    var grid = $('grid');
+    var list = PRODUCTS.filter(function (p) { return currentFilter === 'all' || p.cat === currentFilter; });
+    grid.innerHTML = list.map(function (p, i) {
+      var opts = p.opts.map(function (o) {
+        return '<button type="button" class="opt min-w-[40px] h-10 px-2.5 rounded-lg font-display font-medium text-sm" data-opt="' + esc(o) + '" aria-pressed="false">' + esc(o) + '</button>';
+      }).join('');
+      return '' +
+      '<article class="p-card reveal bg-white rounded-3xl overflow-hidden flex flex-col" style="transition-delay:' + (i % 4) * 70 + 'ms" data-id="' + p.id + '">' +
+        '<div class="p-media relative aspect-[4/3.4]" style="background:' + p.tone + '">' + media(p) +
+          '<span class="absolute top-3 start-3 bg-cream/90 backdrop-blur text-xs font-display font-bold px-3 py-1 rounded-full">' + CAT_LABEL[p.cat] + '</span>' +
+        '</div>' +
+        '<div class="p-5 flex flex-col flex-1">' +
+          '<div class="flex items-start justify-between gap-3 mb-1">' +
+            '<h3 class="font-display font-black text-lg leading-tight" dir="ltr">' + esc(p.name) + '</h3>' +
+            '<p class="font-display font-black text-lg shrink-0">' + fmt(p.price) + '</p>' +
+          '</div>' +
+          '<p class="text-navy-soft text-sm mb-4">' + esc(p.desc) + '</p>' +
+          '<p class="text-xs font-display font-bold text-navy-soft mb-2">בחירת ' + p.optLabel + '</p>' +
+          '<div class="opts flex flex-wrap gap-1.5 mb-5" role="group" aria-label="בחירת ' + p.optLabel + ' עבור ' + esc(p.name) + '">' + opts + '</div>' +
+          '<button type="button" class="add-btn mt-auto w-full bg-coral hover:bg-coral-dark text-navy font-display font-bold py-3 rounded-full flex items-center justify-center gap-2">' +
+            '<i data-lucide="shopping-bag" class="w-4 h-4" aria-hidden="true"></i><span>הוספה לעגלה</span>' +
+          '</button>' +
+          '<p class="opt-hint hidden text-xs text-coral-dark font-display font-medium mt-2 text-center" role="alert">נא לבחור ' + p.optLabel + '</p>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+    icons();
+    observeReveal(grid.querySelectorAll('.reveal'));
+  }
+
+  function setFilter(f) {
+    currentFilter = f;
+    document.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.filter === f)); });
+    renderGrid();
+  }
+
+  /* ---------- Cart ---------- */
+  function shipKey() { var r = document.querySelector('input[name="ship"]:checked'); return r ? r.value : 'pickup'; }
+  function subtotal() { return cart.reduce(function (s, l) { return s + byId(l.id).price * l.qty; }, 0); }
+  function count() { return cart.reduce(function (s, l) { return s + l.qty; }, 0); }
+
+  function addToCart(id, opt) {
+    var line = cart.filter(function (l) { return l.id === id && l.opt === opt; })[0];
+    if (line) line.qty += 1; else cart.push({ id: id, opt: opt, qty: 1 });
+    save(); renderCart(true);
+  }
+
+  function renderCart(bump) {
+    var n = count(), badge = $('cartCount');
+    badge.textContent = n;
+    badge.classList.toggle('hidden', n === 0);
+    $('cartBtn').setAttribute('aria-label', 'פתיחת עגלת הקניות, ' + n + ' פריטים');
+    if (bump) { badge.classList.remove('badge-bump'); void badge.offsetWidth; badge.classList.add('badge-bump'); }
+
+    $('cartEmpty').classList.toggle('hidden', n > 0);
+    $('cartFilled').classList.toggle('hidden', n === 0);
+
+    $('cartItems').innerHTML = cart.map(function (l, i) {
+      var p = byId(l.id);
+      return '' +
+      '<li class="flex gap-3 bg-white rounded-2xl p-3">' +
+        '<div class="w-20 h-20 rounded-xl overflow-hidden shrink-0" style="background:' + p.tone + '">' + media(p, 'w-3/4') + '</div>' +
+        '<div class="flex-1 min-w-0 flex flex-col">' +
+          '<div class="flex items-start justify-between gap-2">' +
+            '<div class="min-w-0"><p class="font-display font-bold truncate" dir="ltr">' + esc(p.name) + '</p>' +
+            '<p class="text-xs text-navy-soft">' + p.optLabel + ': ' + esc(l.opt) + '</p></div>' +
+            '<button class="rm p-1.5 -me-1 rounded-full hover:bg-navy/5 text-navy-soft" data-i="' + i + '" aria-label="הסרת ' + esc(p.name) + ' מהעגלה"><i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i></button>' +
+          '</div>' +
+          '<div class="mt-auto flex items-center justify-between">' +
+            '<div class="flex items-center border border-navy/15 rounded-full">' +
+              '<button class="qty w-8 h-8 flex items-center justify-center" data-i="' + i + '" data-d="1" aria-label="הוספת יחידה"><i data-lucide="plus" class="w-3.5 h-3.5" aria-hidden="true"></i></button>' +
+              '<span class="w-7 text-center font-display font-bold text-sm" aria-live="polite">' + l.qty + '</span>' +
+              '<button class="qty w-8 h-8 flex items-center justify-center" data-i="' + i + '" data-d="-1" aria-label="הורדת יחידה"><i data-lucide="minus" class="w-3.5 h-3.5" aria-hidden="true"></i></button>' +
+            '</div>' +
+            '<p class="font-display font-black">' + fmt(p.price * l.qty) + '</p>' +
+          '</div>' +
+        '</div>' +
+      '</li>';
+    }).join('');
+    icons();
+    renderTotals();
+  }
+
+  function renderTotals() {
+    var s = subtotal(), sh = SHIPPING[shipKey()];
+    $('subtotal').textContent = fmt(s);
+    $('shipCost').textContent = fmt(sh.price);
+    $('total').textContent = fmt(s + sh.price);
+  }
+
+  function orderLines() {
+    return cart.map(function (l) {
+      var p = byId(l.id);
+      return p.name + ' | ' + p.optLabel + ': ' + l.opt + ' | כמות: ' + l.qty + ' | ' + fmt(p.price * l.qty);
+    });
+  }
+
+  /* ---------- Drawer ---------- */
+  var lastFocus = null;
+  function showStep(step) {
+    $('stepCart').classList.toggle('hidden', step !== 'cart');
+    $('stepCheckout').classList.toggle('hidden', step !== 'checkout');
+    $('stepDone').classList.toggle('hidden', step !== 'done');
+    $('backBtn').classList.toggle('hidden', step !== 'checkout');
+    $('drawerTitle').textContent = step === 'cart' ? 'העגלה שלי' : step === 'checkout' ? 'פרטים למשלוח' : 'אישור הזמנה';
+  }
+  function openCart() {
+    lastFocus = document.activeElement;
+    showStep('cart');
+    $('drawer').classList.add('open'); $('overlay').classList.add('open');
+    $('drawer').setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { $('closeCart').focus(); }, 50);
+  }
+  function closeCart() {
+    $('drawer').classList.remove('open'); $('overlay').classList.remove('open');
+    $('drawer').setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+
+  function fillSummary() {
+    var s = subtotal(), sh = SHIPPING[shipKey()];
+    $('summaryItems').innerHTML = cart.map(function (l) {
+      var p = byId(l.id);
+      return '<li class="flex justify-between gap-3"><span><span dir="ltr">' + esc(p.name) + '</span> · ' + esc(l.opt) + ' × ' + l.qty + '</span><span>' + fmt(p.price * l.qty) + '</span></li>';
+    }).join('');
+    $('sumSubtotal').textContent = fmt(s);
+    $('sumShipLabel').textContent = sh.label;
+    $('sumShip').textContent = fmt(sh.price);
+    $('sumTotal').textContent = fmt(s + sh.price);
+  }
+
+  /* ---------- Toast ---------- */
+  var toastT;
+  function toast(msg) {
+    var t = $('toastInner');
+    t.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5 text-coral" aria-hidden="true"></i><span>' + esc(msg) + '</span>';
+    icons();
+    t.classList.remove('opacity-0', 'translate-y-4');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { t.classList.add('opacity-0', 'translate-y-4'); }, 2200);
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
+  function observeReveal(nodes) {
+    nodes.forEach(function (n) { if (io) io.observe(n); else n.classList.add('in'); });
+  }
+
+  /* ---------- Init ---------- */
+  window.addEventListener('DOMContentLoaded', function () {
+    mountLogo();
+    document.querySelectorAll('[data-art]').forEach(function (el) { el.innerHTML = ART[el.dataset.art]; });
+    load();
+    renderGrid();
+    renderCart(false);
+    observeReveal(document.querySelectorAll('.reveal'));
+    icons();
+
+    // Header background on scroll
+    var header = $('siteHeader');
+    function onScroll() {
+      var s = window.scrollY > 10;
+      header.classList.toggle('bg-cream/90', s);
+      header.classList.toggle('backdrop-blur-md', s);
+      header.classList.toggle('shadow-[0_1px_0_rgba(20,33,61,0.08)]', s);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    // Mobile menu
+    var menuBtn = $('menuBtn'), menu = $('mobileMenu');
+    function setMenu(open) {
+      menu.classList.toggle('hidden', !open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'סגירת תפריט' : 'פתיחת תפריט');
+      if (open) header.classList.add('bg-cream/90', 'backdrop-blur-md'); else onScroll();
+    }
+    menuBtn.addEventListener('click', function () { setMenu(menu.classList.contains('hidden')); });
+    document.querySelectorAll('.mobile-link').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 768) setMenu(false); });
+
+    // Category links
+    document.querySelectorAll('.nav-cat').forEach(function (a) {
+      a.addEventListener('click', function () { setFilter(a.dataset.cat); });
+    });
+    document.querySelectorAll('.chip').forEach(function (c) {
+      c.addEventListener('click', function () { setFilter(c.dataset.filter); });
+    });
+
+    // Product interactions (delegated)
+    $('grid').addEventListener('click', function (e) {
+      var card = e.target.closest('.p-card'); if (!card) return;
+      var opt = e.target.closest('.opt');
+      if (opt) {
+        card.querySelectorAll('.opt').forEach(function (o) { o.setAttribute('aria-pressed', String(o === opt)); });
+        card.querySelector('.opt-hint').classList.add('hidden');
+        return;
+      }
+      var btn = e.target.closest('.add-btn');
+      if (btn) {
+        var sel = card.querySelector('.opt[aria-pressed="true"]');
+        if (!sel) {
+          card.querySelector('.opt-hint').classList.remove('hidden');
+          card.querySelectorAll('.opt').forEach(function (o) { o.classList.remove('shake'); void o.offsetWidth; o.classList.add('shake'); });
+          return;
+        }
+        var p = byId(card.dataset.id);
+        addToCart(p.id, sel.dataset.opt);
+        var label = btn.querySelector('span');
+        btn.classList.add('added'); label.textContent = 'נוסף לעגלה ✓';
+        setTimeout(function () { btn.classList.remove('added'); label.textContent = 'הוספה לעגלה'; }, 1400);
+        toast(p.name + ' נוסף לעגלה');
+      }
+    });
+
+    // Cart drawer
+    $('cartBtn').addEventListener('click', openCart);
+    $('closeCart').addEventListener('click', closeCart);
+    $('overlay').addEventListener('click', closeCart);
+    $('emptyShop').addEventListener('click', function () { closeCart(); location.hash = '#shop'; });
+    $('backBtn').addEventListener('click', function () { showStep('cart'); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if ($('drawer').classList.contains('open')) closeCart(); else setMenu(false);
+    });
+
+    $('cartItems').addEventListener('click', function (e) {
+      var q = e.target.closest('.qty'), r = e.target.closest('.rm');
+      if (q) {
+        var l = cart[+q.dataset.i]; l.qty += +q.dataset.d;
+        if (l.qty < 1) cart.splice(+q.dataset.i, 1);
+        save(); renderCart(false);
+      } else if (r) {
+        cart.splice(+r.dataset.i, 1); save(); renderCart(false);
+      }
+    });
+    document.querySelectorAll('input[name="ship"]').forEach(function (r) { r.addEventListener('change', renderTotals); });
+
+    $('toCheckout').addEventListener('click', function () {
+      if (!cart.length) return;
+      fillSummary(); showStep('checkout');
+      setTimeout(function () { $('fName').focus(); }, 50);
+    });
+
+    // Checkout submit -> Formspree
+    var form = $('checkoutForm');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = $('formError'); err.classList.add('hidden');
+      var name = $('fName').value.trim(), phone = $('fPhone').value.trim(), email = $('fEmail').value.trim();
+      var address = $('fAddress').value.trim(), city = $('fCity').value.trim();
+      function fail(msg, el) { err.textContent = msg; err.classList.remove('hidden'); if (el) el.focus(); }
+      if (!name) return fail('נא למלא שם מלא.', $('fName'));
+      if (!/^[0-9+\-\s()]{9,15}$/.test(phone)) return fail('נא להזין מספר טלפון תקין.', $('fPhone'));
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('נא להזין כתובת אימייל תקינה.', $('fEmail'));
+      if (!address) return fail('נא למלא כתובת.', $('fAddress'));
+      if (!city) return fail('נא למלא עיר.', $('fCity'));
+      if (!cart.length) return fail('העגלה ריקה.');
+
+      var s = subtotal(), sh = SHIPPING[shipKey()];
+      var orderId = 'VB-' + Date.now().toString().slice(-6);
+      var pay = form.querySelector('input[name="payment"]:checked').value;
+      $('fOrderId').value = orderId;
+      $('fItems').value = orderLines().join('\n');
+      $('fShipping').value = sh.label + ' (' + fmt(sh.price) + ')';
+      $('fSubtotal').value = fmt(s);
+      $('fTotal').value = fmt(s + sh.price);
+      $('fReplyTo').value = email;
+      $('fSubject').value = 'הזמנה חדשה ' + orderId + ' מ־Vakrat Brands';
+
+      var btn = $('submitOrder'), lbl = $('submitLabel');
+      btn.disabled = true; lbl.textContent = 'שולח...';
+
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        .then(function (res) { if (!res.ok) throw new Error('bad'); })
+        .then(function () {
+          $('doneOrderId').textContent = orderId;
+          $('doneItems').innerHTML = $('summaryItems').innerHTML;
+          $('doneShipLabel').textContent = sh.label;
+          $('doneShip').textContent = fmt(sh.price);
+          $('doneTotal').textContent = fmt(s + sh.price);
+          $('donePay').textContent = pay;
+          cart = []; save(); renderCart(false); form.reset();
+          showStep('done');
+        })
+        .catch(function () { fail('משהו השתבש בשליחה. נסו שוב בעוד רגע.'); })
+        .then(function () { btn.disabled = false; lbl.textContent = 'שליחת ההזמנה'; });
+    });
+
+    $('doneClose').addEventListener('click', closeCart);
+  });
+  </script>
+</body>
+</html>
