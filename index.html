@@ -16,7 +16,8 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Vakrat Brands | לא צריך לקרוע את הכיס בשביל להתלבש בסטייל" />
   <meta name="twitter:description" content="נעליים, ביגוד ושעונים טרנדיים. כל הנעליים ב־300 ₪." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213D'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23F4EDE0'%3EVB%3C/text%3E%3Ccircle cx='50' cy='16' r='5' fill='%23FF6B5B'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="logo-mark.png" />
+  <link rel="apple-touch-icon" href="logo-mark.png" />
 
   <script type="application/ld+json">
   {
@@ -482,7 +483,7 @@
           אם ריק או שהתמונה לא נטענת, מוצג איור ברירת מחדל.
      LOGO_SRC: נתיב לקובץ הלוגו בריפו. אם לא נמצא, מוצג לוגו VB.
      ========================================================= */
-  var LOGO_SRC = 'logo.jpeg';
+  var LOGO_SRC = 'logo-mark.png'; // הסמל מתוך logo.jpeg
   var SHOE_PRICE = 300;
   var CLOTHING_PRICE = 320;
   var WATCH_PRICE = 700;
@@ -534,7 +535,7 @@
   /* ---------- Logo ---------- */
   function mountLogo() {
     document.querySelectorAll('.logo-slot').forEach(function (slot) {
-      slot.classList.add('inline-block', 'rounded-2xl', 'overflow-hidden', 'shrink-0');
+      slot.classList.add('inline-block', 'rounded-2xl', 'overflow-hidden', 'shrink-0', 'ring-1', 'ring-navy/10');
       slot.innerHTML = LOGO_SVG;
       if (!LOGO_SRC) return;
       var img = new Image();
