@@ -1,4 +1,50 @@
 {
+  "categories": [
+    {
+      "id": "shoes",
+      "label": "נעליים",
+      "art": "shoe",
+      "optLabel": "מידה",
+      "opts": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ]
+    },
+    {
+      "id": "clothing",
+      "label": "ביגוד",
+      "art": "shirt",
+      "optLabel": "מידה",
+      "opts": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "id": "watches",
+      "label": "שעונים",
+      "art": "watch",
+      "optLabel": "צבע",
+      "opts": [
+        "כסוף",
+        "שחור"
+      ]
+    }
+  ],
+  "settings": {
+    "shipPickup": 20,
+    "shipHome": 50
+  },
+  "texts": {},
   "products": [
     {
       "id": "shoe-runner",

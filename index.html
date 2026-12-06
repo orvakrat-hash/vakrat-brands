@@ -118,7 +118,7 @@
 <body class="font-body antialiased">
 
   <!-- ============ Header ============ -->
-  <header id="siteHeader" class="fixed top-0 inset-x-0 z-40 transition-colors duration-300">
+  <header id="siteHeader" data-tg="תפריט עליון" class="fixed top-0 inset-x-0 z-40 transition-colors duration-300">
     <nav class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-2.5 shrink-0" aria-label="Vakrat Brands, לעמוד הבית">
         <span class="logo-slot w-10 h-10 sm:w-11 sm:h-11"></span>
@@ -129,7 +129,7 @@
         <li><a href="#shop" data-cat="shoes" class="nav-cat hover:text-coral-dark transition-colors">נעליים</a></li>
         <li><a href="#shop" data-cat="clothing" class="nav-cat hover:text-coral-dark transition-colors">ביגוד</a></li>
         <li><a href="#shop" data-cat="watches" class="nav-cat hover:text-coral-dark transition-colors">שעונים</a></li>
-        <li><a href="#about" class="hover:text-coral-dark transition-colors">קצת עלינו</a></li>
+        <li><a href="#about" class="hover:text-coral-dark transition-colors"><span data-t="nav.about" data-tl="קישור 'קצת עלינו'">קצת עלינו</span></a></li>
       </ul>
 
       <div class="flex items-center gap-1">
@@ -148,7 +148,7 @@
         <li><a href="#shop" data-cat="shoes" class="nav-cat mobile-link block py-3 border-b border-navy/10">נעליים</a></li>
         <li><a href="#shop" data-cat="clothing" class="nav-cat mobile-link block py-3 border-b border-navy/10">ביגוד</a></li>
         <li><a href="#shop" data-cat="watches" class="nav-cat mobile-link block py-3 border-b border-navy/10">שעונים</a></li>
-        <li><a href="#about" class="mobile-link block py-3">קצת עלינו</a></li>
+        <li><a href="#about" class="mobile-link block py-3"><span data-t="nav.about" data-tl="קישור 'קצת עלינו'">קצת עלינו</span></a></li>
       </ul>
     </div>
   </header>
@@ -156,7 +156,7 @@
   <main id="top">
 
     <!-- ============ Hero ============ -->
-    <section class="relative overflow-hidden pt-28 sm:pt-36 pb-16 sm:pb-24">
+    <section data-tg="עמוד הבית" class="relative overflow-hidden pt-28 sm:pt-36 pb-16 sm:pb-24">
       <div class="absolute -top-32 -start-32 w-[420px] h-[420px] rounded-full bg-coral/20 blur-3xl" aria-hidden="true"></div>
       <div class="absolute top-40 -end-40 w-[380px] h-[380px] rounded-full bg-navy/10 blur-3xl" aria-hidden="true"></div>
 
@@ -164,26 +164,26 @@
         <div class="lg:col-span-7">
           <p class="hero-in inline-flex items-center gap-2 bg-white/70 border border-navy/10 rounded-full px-4 py-1.5 text-sm font-display font-medium mb-7">
             <span class="w-2 h-2 rounded-full bg-coral"></span>
-            הקולקציה החדשה כבר באתר
+            <span data-t="hero.badge" data-tl="תג מעל הכותרת">הקולקציה החדשה כבר באתר</span>
           </p>
           <h1 class="hero-in d1 font-display font-black text-[2.6rem] leading-[1.08] sm:text-6xl lg:text-7xl tracking-tight mb-6">
-            לא צריך לקרוע את הכיס
+            <span data-t="hero.title1" data-tl="כותרת ראשית, חלק 1">לא צריך לקרוע את הכיס</span>
             <span class="relative inline-block">
-              בשביל להתלבש
+              <span data-t="hero.title2" data-tl="כותרת ראשית, חלק 2 (עם קו תחתון)">בשביל להתלבש</span>
               <svg class="absolute -bottom-2 start-0 w-full h-3 text-coral" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 50 2, 150 2, 198 8" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
             </span>
-            בסטייל
+            <span data-t="hero.title3" data-tl="כותרת ראשית, חלק 3">בסטייל</span>
           </h1>
-          <p class="hero-in d2 text-lg sm:text-xl text-navy-soft leading-relaxed max-w-xl mb-9">
+          <p data-t="hero.sub" data-tl="תת־כותרת" data-tm class="hero-in d2 text-lg sm:text-xl text-navy-soft leading-relaxed max-w-xl mb-9">
             זה הזמן לשדרג את הסטייל שלך עם הבגדים, הנעליים והשעונים הכי טרנדיים היום
           </p>
           <div class="hero-in d3 flex flex-col sm:flex-row gap-3">
             <a href="#shop" class="group inline-flex justify-center items-center gap-2 bg-coral hover:bg-coral-dark text-navy font-display font-bold text-lg px-8 py-4 rounded-full transition-colors shadow-[0_12px_30px_-10px_rgba(255,107,91,.7)]">
-              לקטלוג המלא
+              <span data-t="hero.cta1" data-tl="כפתור ראשי">לקטלוג המלא</span>
               <i data-lucide="arrow-left" class="w-5 h-5 transition-transform group-hover:-translate-x-1" aria-hidden="true"></i>
             </a>
             <a href="#shop" data-cat="shoes" class="nav-cat inline-flex justify-center items-center gap-2 border-2 border-navy/80 hover:bg-navy hover:text-cream font-display font-bold text-lg px-8 py-4 rounded-full transition-colors">
-              כל הנעליים ב־300 ₪
+              <span data-t="hero.cta2" data-tl="כפתור משני">כל הנעליים ב־300 ₪</span>
             </a>
           </div>
         </div>
@@ -198,38 +198,35 @@
             <p class="absolute bottom-6 inset-x-0 text-center font-display font-black text-cream/90 text-sm tracking-[0.3em]" dir="ltr">VAKRAT BRANDS</p>
           </div>
           <div class="hero-in d3 absolute top-6 start-0 bg-cream rounded-2xl shadow-xl px-4 py-3 border border-navy/10">
-            <p class="text-xs text-navy-soft">כל הנעליים</p>
-            <p class="font-display font-black text-2xl">300 ₪</p>
+            <p data-t="hero.card1" data-tl="כרטיס צף, שורה עליונה" class="text-xs text-navy-soft">כל הנעליים</p>
+            <p data-t="hero.card1price" data-tl="כרטיס צף, מחיר" class="font-display font-black text-2xl">300 ₪</p>
           </div>
           <div class="hero-in d3 absolute bottom-0 end-0 bg-coral rounded-2xl shadow-xl px-4 py-3 flex items-center gap-2">
             <div class="w-8 text-navy" data-art="watch"></div>
-            <p class="font-display font-bold text-navy text-sm">שעונים חדשים</p>
+            <p data-t="hero.card2" data-tl="כרטיס צף שני" class="font-display font-bold text-navy text-sm">שעונים חדשים</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============ Marquee ============ -->
-    <div class="bg-navy text-cream py-4 overflow-hidden" aria-hidden="true">
+    <div data-tg="פס רץ" class="bg-navy text-cream py-4 overflow-hidden" aria-hidden="true">
       <div class="marquee flex gap-10 whitespace-nowrap font-display font-bold text-lg w-max">
-        <span>נעליים</span><span class="text-coral">●</span><span>ביגוד</span><span class="text-coral">●</span><span>שעונים</span><span class="text-coral">●</span><span>תשלום בביט או במזומן</span><span class="text-coral">●</span><span>משלוח לכל הארץ</span><span class="text-coral">●</span>
-        <span>נעליים</span><span class="text-coral">●</span><span>ביגוד</span><span class="text-coral">●</span><span>שעונים</span><span class="text-coral">●</span><span>תשלום בביט או במזומן</span><span class="text-coral">●</span><span>משלוח לכל הארץ</span><span class="text-coral">●</span>
+        <div class="flex gap-10"><span class="mq-cats" style="display:contents"></span><span data-t="marq.a" data-tl="פס רץ, משפט 1">תשלום בביט או במזומן</span><span class="text-coral">●</span><span data-t="marq.b" data-tl="פס רץ, משפט 2">משלוח לכל הארץ</span><span class="text-coral">●</span></div>
+        <div class="flex gap-10"><span class="mq-cats" style="display:contents"></span><span data-t="marq.a" data-tl="פס רץ, משפט 1">תשלום בביט או במזומן</span><span class="text-coral">●</span><span data-t="marq.b" data-tl="פס רץ, משפט 2">משלוח לכל הארץ</span><span class="text-coral">●</span></div>
       </div>
     </div>
 
     <!-- ============ Shop ============ -->
-    <section id="shop" class="py-20 sm:py-28 scroll-mt-20">
+    <section id="shop" data-tg="קטלוג" class="py-20 sm:py-28 scroll-mt-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="reveal flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
           <div>
-            <p class="text-coral-dark font-display font-bold text-sm mb-2">הקטלוג</p>
-            <h2 class="font-display font-black text-4xl sm:text-5xl tracking-tight">הקולקציה שלנו</h2>
+            <p data-t="shop.eyebrow" data-tl="כותרת קטנה מעל הקטלוג" class="text-coral-dark font-display font-bold text-sm mb-2">הקטלוג</p>
+            <h2 data-t="shop.title" data-tl="כותרת הקטלוג" class="font-display font-black text-4xl sm:text-5xl tracking-tight">הקולקציה שלנו</h2>
           </div>
-          <div class="flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 md:mx-0 md:px-0" role="group" aria-label="סינון לפי קטגוריה">
-            <button class="chip shrink-0 px-5 py-2.5 rounded-full border-2 border-navy/80 font-display font-bold transition-colors" data-filter="all" aria-pressed="true">הכל</button>
-            <button class="chip shrink-0 px-5 py-2.5 rounded-full border-2 border-navy/80 font-display font-bold transition-colors" data-filter="shoes" aria-pressed="false">נעליים</button>
-            <button class="chip shrink-0 px-5 py-2.5 rounded-full border-2 border-navy/80 font-display font-bold transition-colors" data-filter="clothing" aria-pressed="false">ביגוד</button>
-            <button class="chip shrink-0 px-5 py-2.5 rounded-full border-2 border-navy/80 font-display font-bold transition-colors" data-filter="watches" aria-pressed="false">שעונים</button>
+          <div id="chips" class="flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 md:mx-0 md:px-0" role="group" aria-label="סינון לפי קטגוריה">
+            <button class="chip shrink-0 px-5 py-2.5 rounded-full border-2 border-navy/80 font-display font-bold transition-colors" data-filter="all" aria-pressed="true"><span data-t="shop.all" data-tl="כפתור סינון 'הכל'">הכל</span></button>
           </div>
         </div>
 
@@ -238,48 +235,48 @@
     </section>
 
     <!-- ============ Shipping info ============ -->
-    <section class="pb-20 sm:pb-28">
+    <section data-tg="משלוח ותשלום" class="pb-20 sm:pb-28">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="reveal grid md:grid-cols-3 gap-5">
           <div class="bg-white/60 border border-navy/10 rounded-3xl p-7">
             <i data-lucide="map-pin" class="w-8 h-8 text-coral-dark mb-4" aria-hidden="true"></i>
-            <h3 class="font-display font-bold text-xl mb-1">איסוף מנקודת חלוקה</h3>
-            <p class="font-display font-black text-2xl">20 ₪</p>
+            <h3 data-t="ship.pickup" data-tl="שם אפשרות המשלוח: איסוף" class="font-display font-bold text-xl mb-1">איסוף מנקודת חלוקה</h3>
+            <p data-ship-price="pickup" class="font-display font-black text-2xl">20 ₪</p>
           </div>
           <div class="bg-white/60 border border-navy/10 rounded-3xl p-7">
             <i data-lucide="truck" class="w-8 h-8 text-coral-dark mb-4" aria-hidden="true"></i>
-            <h3 class="font-display font-bold text-xl mb-1">משלוח עד הבית</h3>
-            <p class="font-display font-black text-2xl">50 ₪</p>
+            <h3 data-t="ship.home" data-tl="שם אפשרות המשלוח: עד הבית" class="font-display font-bold text-xl mb-1">משלוח עד הבית</h3>
+            <p data-ship-price="home" class="font-display font-black text-2xl">50 ₪</p>
           </div>
           <div class="bg-navy text-cream rounded-3xl p-7">
             <i data-lucide="wallet" class="w-8 h-8 text-coral mb-4" aria-hidden="true"></i>
-            <h3 class="font-display font-bold text-xl mb-1">תשלום נוח</h3>
-            <p class="font-display font-black text-2xl">Bit / מזומן</p>
+            <h3 data-t="pay.title" data-tl="כרטיס תשלום, כותרת" class="font-display font-bold text-xl mb-1">תשלום נוח</h3>
+            <p data-t="pay.value" data-tl="כרטיס תשלום, טקסט" class="font-display font-black text-2xl">Bit / מזומן</p>
           </div>
         </div>
         <div class="reveal mt-5 flex items-start gap-3 bg-coral/15 border-2 border-coral rounded-2xl p-5">
           <i data-lucide="message-square-text" class="w-6 h-6 text-coral-dark shrink-0 mt-0.5" aria-hidden="true"></i>
-          <p class="font-display font-medium text-lg">לאחר כמה ימים מביצוע ההזמנה תשלח אליכם הודעה בSMS/אימייל מדואר ישראל לבחירת נקודת איסוף</p>
+          <p class="font-display font-medium text-lg"><span data-t="note.post" data-tl="הודעת דואר ישראל (מופיעה בכמה מקומות)" data-tm>לאחר כמה ימים מביצוע ההזמנה תשלח אליכם הודעה בSMS/אימייל מדואר ישראל לבחירת נקודת איסוף</span></p>
         </div>
       </div>
     </section>
 
     <!-- ============ About ============ -->
-    <section id="about" class="py-20 sm:py-28 bg-navy text-cream scroll-mt-20 relative overflow-hidden">
+    <section id="about" data-tg="קצת עלינו" class="py-20 sm:py-28 bg-navy text-cream scroll-mt-20 relative overflow-hidden">
       <div class="absolute -bottom-40 -start-40 w-[480px] h-[480px] rounded-full bg-coral/20 blur-3xl" aria-hidden="true"></div>
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
         <div class="reveal lg:col-span-4">
-          <p class="text-coral font-display font-bold text-sm mb-3">קצת עלינו</p>
-          <h2 class="font-display font-black text-4xl sm:text-5xl tracking-tight leading-tight">הסיפור של<br /><span dir="ltr">Vakrat Brands</span></h2>
+          <p data-t="about.eyebrow" data-tl="כותרת קטנה" class="text-coral font-display font-bold text-sm mb-3">קצת עלינו</p>
+          <h2 class="font-display font-black text-4xl sm:text-5xl tracking-tight leading-tight"><span data-t="about.title" data-tl="כותרת, לפני שם המותג">הסיפור של</span><br /><span dir="ltr">Vakrat Brands</span></h2>
         </div>
         <div class="reveal lg:col-span-8">
-          <p class="text-xl sm:text-2xl leading-relaxed text-cream/90">
+          <p data-t="about.body" data-tl="הטקסט המלא" data-tm class="text-xl sm:text-2xl leading-relaxed text-cream/90">
             אנחנו עסק קטן ומתפתח שנבנה מתוך אהבה לסטייל ורצון להביא ללקוחות שלנו מוצרים איכותיים במחירים מעולים. אנחנו עדיין בתחילת הדרך, אבל עובדים כל יום כדי לגדול, להשתפר ולבנות לעצמנו שם בתחום. מבחינתנו, כל לקוח הוא חלק מהדרך שלנו – ולכן אנחנו שמים דגש על שירות אישי, אמינות וחוויית קנייה טובה.
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
-            <span class="inline-flex items-center gap-2 border border-cream/20 rounded-full px-4 py-2"><i data-lucide="heart-handshake" class="w-4 h-4 text-coral" aria-hidden="true"></i>שירות אישי</span>
-            <span class="inline-flex items-center gap-2 border border-cream/20 rounded-full px-4 py-2"><i data-lucide="shield-check" class="w-4 h-4 text-coral" aria-hidden="true"></i>אמינות</span>
-            <span class="inline-flex items-center gap-2 border border-cream/20 rounded-full px-4 py-2"><i data-lucide="sparkles" class="w-4 h-4 text-coral" aria-hidden="true"></i>חוויית קנייה טובה</span>
+            <span class="inline-flex items-center gap-2 border border-cream/20 rounded-full px-4 py-2"><i data-lucide="heart-handshake" class="w-4 h-4 text-coral" aria-hidden="true"></i><span data-t="about.c1" data-tl="תגית 1">שירות אישי</span></span>
+            <span class="inline-flex items-center gap-2 border border-cream/20 rounded-full px-4 py-2"><i data-lucide="shield-check" class="w-4 h-4 text-coral" aria-hidden="true"></i><span data-t="about.c2" data-tl="תגית 2">אמינות</span></span>
+            <span class="inline-flex items-center gap-2 border border-cream/20 rounded-full px-4 py-2"><i data-lucide="sparkles" class="w-4 h-4 text-coral" aria-hidden="true"></i><span data-t="about.c3" data-tl="תגית 3">חוויית קנייה טובה</span></span>
           </div>
         </div>
       </div>
@@ -287,7 +284,7 @@
   </main>
 
   <!-- ============ Footer ============ -->
-  <footer class="py-12 border-t border-navy/10">
+  <footer data-tg="פוטר" class="py-12 border-t border-navy/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
       <a href="#top" class="flex items-center gap-2.5" aria-label="Vakrat Brands, לראש העמוד">
         <span class="logo-slot w-10 h-10"></span>
@@ -297,9 +294,9 @@
         <li><a href="#shop" data-cat="shoes" class="nav-cat hover:text-navy">נעליים</a></li>
         <li><a href="#shop" data-cat="clothing" class="nav-cat hover:text-navy">ביגוד</a></li>
         <li><a href="#shop" data-cat="watches" class="nav-cat hover:text-navy">שעונים</a></li>
-        <li><a href="#about" class="hover:text-navy">קצת עלינו</a></li>
+        <li><a href="#about" class="hover:text-navy"><span data-t="nav.about" data-tl="קישור 'קצת עלינו'">קצת עלינו</span></a></li>
       </ul>
-      <p class="text-sm text-navy-soft">© 2026 <span dir="ltr">Vakrat Brands</span></p>
+      <p class="text-sm text-navy-soft"><span data-t="footer.copy" data-tl="זכויות יוצרים">© 2026</span> <span dir="ltr">Vakrat Brands</span></p>
     </div>
   </footer>
 
@@ -310,7 +307,7 @@
 
   <!-- ============ Cart drawer ============ -->
   <div id="overlay" class="fixed inset-0 z-50 bg-navy/50 backdrop-blur-sm"></div>
-  <aside id="drawer" class="fixed top-0 bottom-0 left-0 z-50 w-full sm:w-[440px] bg-cream shadow-2xl flex flex-col" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <aside id="drawer" data-tg="עגלה והזמנה" class="fixed top-0 bottom-0 left-0 z-50 w-full sm:w-[440px] bg-cream shadow-2xl flex flex-col" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
     <div class="flex items-center justify-between px-5 h-16 border-b border-navy/10 shrink-0">
       <button id="backBtn" class="hidden p-2 -ms-2 rounded-full hover:bg-navy/5" aria-label="חזרה לעגלה">
         <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i>
@@ -327,9 +324,9 @@
         <div class="w-20 h-20 rounded-full bg-navy/5 flex items-center justify-center mb-5">
           <i data-lucide="shopping-bag" class="w-9 h-9 text-navy-soft" aria-hidden="true"></i>
         </div>
-        <p class="font-display font-bold text-xl mb-2">העגלה שלך ריקה</p>
-        <p class="text-navy-soft mb-6">שווה להציץ בקולקציה החדשה</p>
-        <button id="emptyShop" class="bg-coral hover:bg-coral-dark text-navy font-display font-bold px-6 py-3 rounded-full transition-colors">לקטלוג</button>
+        <p data-t="cart.empty" data-tl="עגלה ריקה, כותרת" class="font-display font-bold text-xl mb-2">העגלה שלך ריקה</p>
+        <p data-t="cart.empty2" data-tl="עגלה ריקה, משפט" class="text-navy-soft mb-6">שווה להציץ בקולקציה החדשה</p>
+        <button id="emptyShop" data-t="cart.emptyBtn" data-tl="עגלה ריקה, כפתור" class="bg-coral hover:bg-coral-dark text-navy font-display font-bold px-6 py-3 rounded-full transition-colors">לקטלוג</button>
       </div>
 
       <div id="cartFilled" class="flex-1 flex flex-col min-h-0">
@@ -337,38 +334,38 @@
 
         <div class="border-t border-navy/10 px-5 py-5 space-y-4 shrink-0 bg-cream">
           <fieldset>
-            <legend class="font-display font-bold mb-2">אפשרות משלוח</legend>
+            <legend data-t="cart.shipTitle" data-tl="כותרת בחירת משלוח" class="font-display font-bold mb-2">אפשרות משלוח</legend>
             <div class="grid grid-cols-1 gap-2">
               <label class="radio-card flex items-center justify-between rounded-xl px-4 py-3">
                 <span class="flex items-center gap-3">
                   <input type="radio" name="ship" value="pickup" class="accent-[#14213D] w-4 h-4" checked />
-                  <span class="font-display font-medium">איסוף מנקודת חלוקה</span>
+                  <span data-t="ship.pickup" data-tl="שם אפשרות המשלוח: איסוף" class="font-display font-medium">איסוף מנקודת חלוקה</span>
                 </span>
-                <span class="font-display font-bold">20 ₪</span>
+                <span data-ship-price="pickup" class="font-display font-bold">20 ₪</span>
               </label>
               <label class="radio-card flex items-center justify-between rounded-xl px-4 py-3">
                 <span class="flex items-center gap-3">
                   <input type="radio" name="ship" value="home" class="accent-[#14213D] w-4 h-4" />
-                  <span class="font-display font-medium">משלוח עד הבית</span>
+                  <span data-t="ship.home" data-tl="שם אפשרות המשלוח: עד הבית" class="font-display font-medium">משלוח עד הבית</span>
                 </span>
-                <span class="font-display font-bold">50 ₪</span>
+                <span data-ship-price="home" class="font-display font-bold">50 ₪</span>
               </label>
             </div>
           </fieldset>
 
           <p class="flex items-start gap-2 bg-coral/15 border border-coral rounded-xl p-3 text-sm font-display font-medium">
             <i data-lucide="info" class="w-4 h-4 text-coral-dark shrink-0 mt-0.5" aria-hidden="true"></i>
-            לאחר כמה ימים מביצוע ההזמנה תשלח אליכם הודעה בSMS/אימייל מדואר ישראל לבחירת נקודת איסוף
+            <span data-t="note.post" data-tl="הודעת דואר ישראל (מופיעה בכמה מקומות)" data-tm>לאחר כמה ימים מביצוע ההזמנה תשלח אליכם הודעה בSMS/אימייל מדואר ישראל לבחירת נקודת איסוף</span>
           </p>
 
           <dl class="space-y-1.5">
-            <div class="flex justify-between text-navy-soft"><dt>סכום ביניים</dt><dd id="subtotal" class="font-display font-medium">0 ₪</dd></div>
-            <div class="flex justify-between text-navy-soft"><dt>משלוח</dt><dd id="shipCost" class="font-display font-medium">20 ₪</dd></div>
-            <div class="flex justify-between text-xl pt-1.5 border-t border-navy/10"><dt class="font-display font-bold">סה״כ לתשלום</dt><dd id="total" class="font-display font-black">0 ₪</dd></div>
+            <div class="flex justify-between text-navy-soft"><dt data-t="cart.subtotal" data-tl="'סכום ביניים'">סכום ביניים</dt><dd id="subtotal" class="font-display font-medium">0 ₪</dd></div>
+            <div class="flex justify-between text-navy-soft"><dt data-t="cart.shipping" data-tl="'משלוח' בעגלה">משלוח</dt><dd id="shipCost" class="font-display font-medium">20 ₪</dd></div>
+            <div class="flex justify-between text-xl pt-1.5 border-t border-navy/10"><dt data-t="cart.total" data-tl="'סה״כ לתשלום'" class="font-display font-bold">סה״כ לתשלום</dt><dd id="total" class="font-display font-black">0 ₪</dd></div>
           </dl>
 
           <button id="toCheckout" class="w-full bg-coral hover:bg-coral-dark text-navy font-display font-bold text-lg py-4 rounded-full transition-colors flex items-center justify-center gap-2">
-            להמשך הזמנה
+            <span data-t="cart.next" data-tl="כפתור המשך הזמנה">להמשך הזמנה</span>
             <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
           </button>
         </div>
@@ -379,32 +376,32 @@
     <div id="stepCheckout" class="flex-1 overflow-y-auto hidden">
       <form id="checkoutForm" action="https://formspree.io/f/xkjbnwbl" method="POST" novalidate class="px-5 py-5 space-y-4">
         <div>
-          <label for="fName" class="block font-display font-medium mb-1.5">שם מלא</label>
+          <label for="fName" class="block font-display font-medium mb-1.5" data-t="form.fName" data-tl="שדה: שם מלא">שם מלא</label>
           <input id="fName" name="name" type="text" class="field" autocomplete="name" placeholder="ישראל ישראלי" required />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label for="fPhone" class="block font-display font-medium mb-1.5">טלפון</label>
+            <label for="fPhone" class="block font-display font-medium mb-1.5" data-t="form.fPhone" data-tl="שדה: טלפון">טלפון</label>
             <input id="fPhone" name="phone" type="tel" dir="ltr" class="field text-end" autocomplete="tel" inputmode="tel" placeholder="050-0000000" required />
           </div>
           <div>
-            <label for="fEmail" class="block font-display font-medium mb-1.5">אימייל</label>
+            <label for="fEmail" class="block font-display font-medium mb-1.5" data-t="form.fEmail" data-tl="שדה: אימייל">אימייל</label>
             <input id="fEmail" name="email" type="email" dir="ltr" class="field text-end" autocomplete="email" placeholder="name@email.com" required />
           </div>
         </div>
         <div class="grid grid-cols-3 gap-4">
           <div class="col-span-2">
-            <label for="fAddress" class="block font-display font-medium mb-1.5">כתובת</label>
+            <label for="fAddress" class="block font-display font-medium mb-1.5" data-t="form.fAddress" data-tl="שדה: כתובת">כתובת</label>
             <input id="fAddress" name="address" type="text" class="field" autocomplete="street-address" placeholder="רחוב ומספר" required />
           </div>
           <div>
-            <label for="fCity" class="block font-display font-medium mb-1.5">עיר</label>
+            <label for="fCity" class="block font-display font-medium mb-1.5" data-t="form.fCity" data-tl="שדה: עיר">עיר</label>
             <input id="fCity" name="city" type="text" class="field" autocomplete="address-level2" placeholder="עיר" required />
           </div>
         </div>
 
         <fieldset>
-          <legend class="font-display font-medium mb-1.5">אמצעי תשלום</legend>
+          <legend data-t="form.pay" data-tl="שדה: אמצעי תשלום" class="font-display font-medium mb-1.5">אמצעי תשלום</legend>
           <div class="grid grid-cols-2 gap-2">
             <label class="radio-card flex items-center gap-3 rounded-xl px-4 py-3">
               <input type="radio" name="payment" value="Bit" class="accent-[#14213D] w-4 h-4" checked />
@@ -419,14 +416,14 @@
 
         <p class="flex items-start gap-2 bg-coral/15 border border-coral rounded-xl p-3 text-sm font-display font-medium">
           <i data-lucide="info" class="w-4 h-4 text-coral-dark shrink-0 mt-0.5" aria-hidden="true"></i>
-          לאחר כמה ימים מביצוע ההזמנה תשלח אליכם הודעה בSMS/אימייל מדואר ישראל לבחירת נקודת איסוף
+          <span data-t="note.post" data-tl="הודעת דואר ישראל (מופיעה בכמה מקומות)" data-tm>לאחר כמה ימים מביצוע ההזמנה תשלח אליכם הודעה בSMS/אימייל מדואר ישראל לבחירת נקודת איסוף</span>
         </p>
 
         <div class="bg-white/70 border border-navy/10 rounded-2xl p-4">
-          <p class="font-display font-bold mb-2">סיכום הזמנה</p>
+          <p data-t="form.summary" data-tl="כותרת סיכום הזמנה" class="font-display font-bold mb-2">סיכום הזמנה</p>
           <ul id="summaryItems" class="space-y-1 text-sm text-navy-soft mb-3"></ul>
           <dl class="space-y-1 text-sm border-t border-navy/10 pt-2">
-            <div class="flex justify-between"><dt>סכום ביניים</dt><dd id="sumSubtotal"></dd></div>
+            <div class="flex justify-between"><dt data-t="cart.subtotal" data-tl="'סכום ביניים'">סכום ביניים</dt><dd id="sumSubtotal"></dd></div>
             <div class="flex justify-between"><dt id="sumShipLabel">משלוח</dt><dd id="sumShip"></dd></div>
             <div class="flex justify-between text-lg font-display font-black pt-1"><dt>סה״כ</dt><dd id="sumTotal"></dd></div>
           </dl>
@@ -456,8 +453,8 @@
       <div class="w-20 h-20 mx-auto rounded-full bg-coral flex items-center justify-center mb-6">
         <i data-lucide="check" class="w-10 h-10 text-navy" aria-hidden="true"></i>
       </div>
-      <h3 class="font-display font-black text-3xl mb-2">תודה! ההזמנה התקבלה</h3>
-      <p class="text-navy-soft mb-1">מספר הזמנה</p>
+      <h3 data-t="done.title" data-tl="אישור הזמנה, כותרת" class="font-display font-black text-3xl mb-2">תודה! ההזמנה התקבלה</h3>
+      <p data-t="done.num" data-tl="אישור הזמנה, "מספר הזמנה"" class="text-navy-soft mb-1">מספר הזמנה</p>
       <p id="doneOrderId" class="font-display font-black text-2xl mb-6" dir="ltr"></p>
       <div class="bg-white/70 border border-navy/10 rounded-2xl p-4 text-start mb-6">
         <ul id="doneItems" class="space-y-1 text-sm text-navy-soft mb-3"></ul>
@@ -467,10 +464,10 @@
       </div>
       <p class="flex items-start gap-2 bg-coral/15 border border-coral rounded-xl p-3 text-sm font-display font-medium text-start mb-6">
         <i data-lucide="info" class="w-4 h-4 text-coral-dark shrink-0 mt-0.5" aria-hidden="true"></i>
-        לאחר כמה ימים מביצוע ההזמנה תשלח אליכם הודעה בSMS/אימייל מדואר ישראל לבחירת נקודת איסוף
+        <span data-t="note.post" data-tl="הודעת דואר ישראל (מופיעה בכמה מקומות)" data-tm>לאחר כמה ימים מביצוע ההזמנה תשלח אליכם הודעה בSMS/אימייל מדואר ישראל לבחירת נקודת איסוף</span>
       </p>
-      <p class="text-navy-soft mb-6">ניצור איתך קשר בקרוב לאישור ההזמנה ולתשלום.</p>
-      <button id="doneClose" class="bg-navy text-cream font-display font-bold px-8 py-3 rounded-full">חזרה לחנות</button>
+      <p data-t="done.msg" data-tl="אישור הזמנה, הודעה" data-tm class="text-navy-soft mb-6">ניצור איתך קשר בקרוב לאישור ההזמנה ולתשלום.</p>
+      <button id="doneClose" data-t="done.btn" data-tl="אישור הזמנה, כפתור חזרה" class="bg-navy text-cream font-display font-bold px-8 py-3 rounded-full">חזרה לחנות</button>
     </div>
   </aside>
 
@@ -493,6 +490,13 @@
   };
   var SHOE_SIZES = ['38','39','40','41','42','43','44','45'];
   var CLOTH_SIZES = ['S','M','L','XL','XXL'];
+  /* קטגוריות (נערכות דרך admin.html). art: shoe / shirt / watch / box */
+  var CATEGORIES = [
+    { id: 'shoes',    label: 'נעליים', art: 'shoe',  optLabel: 'מידה', opts: SHOE_SIZES },
+    { id: 'clothing', label: 'ביגוד',  art: 'shirt', optLabel: 'מידה', opts: CLOTH_SIZES },
+    { id: 'watches',  label: 'שעונים', art: 'watch', optLabel: 'צבע',  opts: ['כסוף','שחור'] }
+  ];
+  var TEXTS = {};
 
   var PRODUCTS = [
     { id: 'shoe-runner',  cat: 'shoes',    name: 'Vakrat Runner',      desc: 'סניקרס ריצה קלילות',     price: SHOE_PRICE, opts: SHOE_SIZES, optLabel: 'מידה', tone: '#E9DCC6', img: '' },
@@ -508,13 +512,15 @@
     { id: 'w-classic',    cat: 'watches',  name: 'Classic Gold',       desc: 'שעון קלאסי',             price: WATCH_PRICE, opts: ['זהב','רוז גולד'], optLabel: 'צבע', tone: '#F7E1DC', img: '' }
   ];
 
-  var CAT_LABEL = { shoes: 'נעליים', clothing: 'ביגוד', watches: 'שעונים' };
-  var CAT_ART   = { shoes: 'shoe', clothing: 'shirt', watches: 'watch' };
+  function catById(id) { for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].id === id) return CATEGORIES[i]; return null; }
+  function catLabel(id) { var c = catById(id); return c ? c.label : ''; }
+  function catArt(id) { var c = catById(id); return (c && ART[c.art]) ? c.art : 'box'; }
 
   /* Inline illustrations (no external images needed) */
   var ART = {
     shoe: '<svg viewBox="0 0 200 110" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 74c0-10 6-20 14-24l22-10c6-3 10-10 12-18l2-8c1-4 5-6 9-5l10 3c4 1 6 5 6 9 0 6 5 11 11 11h8c22 0 42 8 58 22l12 10c6 5 9 12 9 20v4H14V74Z" fill="currentColor" opacity=".95"/><path d="M14 88h172v6c0 4-3 7-7 7H21c-4 0-7-3-7-7v-6Z" fill="#FF6B5B"/><path d="M66 44l10 4M60 54l12 4M54 64l12 4" stroke="#F4EDE0" stroke-width="4" stroke-linecap="round" opacity=".6"/></svg>',
     shirt: '<svg viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M70 14l-46 22c-6 3-8 9-6 15l12 30c2 5 8 8 13 6l13-5v84c0 5 4 9 9 9h70c5 0 9-4 9-9V82l13 5c5 2 11-1 13-6l12-30c2-6 0-12-6-15L130 14c-6 14-18 22-30 22S76 28 70 14Z" fill="currentColor" opacity=".95"/><path d="M76 16c5 10 14 16 24 16s19-6 24-16" stroke="#FF6B5B" stroke-width="6" stroke-linecap="round"/></svg>',
+    box: '<svg viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M100 14 24 50v80l76 36 76-36V50L100 14Z" fill="currentColor" opacity=".95"/><path d="M24 50l76 36 76-36M100 86v80" stroke="#F4EDE0" stroke-width="6" stroke-linejoin="round" opacity=".7"/><circle cx="100" cy="86" r="7" fill="#FF6B5B"/></svg>',
     watch: '<svg viewBox="0 0 120 200" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="36" y="4" width="48" height="52" rx="10" fill="currentColor" opacity=".85"/><rect x="36" y="144" width="48" height="52" rx="10" fill="currentColor" opacity=".85"/><circle cx="60" cy="100" r="46" fill="currentColor"/><circle cx="60" cy="100" r="36" fill="#F4EDE0"/><path d="M60 100V76M60 100l16 10" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="100" r="4" fill="#FF6B5B"/><rect x="104" y="94" width="8" height="12" rx="3" fill="currentColor"/></svg>'
   };
   var LOGO_SVG = '<svg viewBox="0 0 64 64" class="w-full h-full" role="img" aria-label="Vakrat Brands"><rect width="64" height="64" rx="16" fill="#14213D"/><text x="32" y="41" font-family="Heebo, Arial, sans-serif" font-weight="900" font-size="24" text-anchor="middle" fill="#F4EDE0" letter-spacing="-1">VB</text><circle cx="50" cy="15" r="5" fill="#FF6B5B"/></svg>';
@@ -527,7 +533,7 @@
   function icons() { if (window.lucide) lucide.createIcons(); }
 
   function media(p, size) {
-    var art = '<div class="w-full h-full flex items-center justify-center"><div class="' + (size || 'w-3/5') + ' text-navy">' + ART[CAT_ART[p.cat]] + '</div></div>';
+    var art = '<div class="w-full h-full flex items-center justify-center"><div class="' + (size || 'w-3/5') + ' text-navy">' + ART[catArt(p.cat)] + '</div></div>';
     if (!p.img) return art;
     return '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" class="w-full h-full object-cover" onerror="this.outerHTML=this.dataset.fallback" data-fallback="' + esc(art) + '" />';
   }
@@ -563,7 +569,7 @@
       return '' +
       '<article class="p-card reveal bg-white rounded-3xl overflow-hidden flex flex-col" style="transition-delay:' + (i % 4) * 70 + 'ms" data-id="' + p.id + '">' +
         '<div class="p-media relative aspect-[4/3.4]" style="background:' + p.tone + '">' + media(p) +
-          '<span class="absolute top-3 start-3 bg-cream/90 backdrop-blur text-xs font-display font-bold px-3 py-1 rounded-full">' + CAT_LABEL[p.cat] + '</span>' +
+          '<span class="absolute top-3 start-3 bg-cream/90 backdrop-blur text-xs font-display font-bold px-3 py-1 rounded-full">' + esc(catLabel(p.cat)) + '</span>' +
         '</div>' +
         '<div class="p-5 flex flex-col flex-1">' +
           '<div class="flex items-start justify-between gap-3 mb-1">' +
@@ -585,6 +591,7 @@
   }
 
   function setFilter(f) {
+    if (f !== 'all' && !catById(f)) f = 'all';
     currentFilter = f;
     document.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.filter === f)); });
     renderGrid();
@@ -706,8 +713,49 @@
     nodes.forEach(function (n) { if (io) io.observe(n); else n.classList.add('in'); });
   }
 
+  /* ---------- Categories / texts / settings ---------- */
+  function buildCats() {
+    ['header nav > ul', '#mobileMenu ul', 'footer ul'].forEach(function (sel) {
+      var ul = document.querySelector(sel); if (!ul) return;
+      var first = ul.querySelector('a[data-cat]');
+      var cls = first ? first.className : 'nav-cat';
+      ul.querySelectorAll('li').forEach(function (li) { if (li.querySelector('a[data-cat]')) li.remove(); });
+      var anchor = ul.firstElementChild;
+      CATEGORIES.forEach(function (c) {
+        var li = document.createElement('li');
+        li.innerHTML = '<a href="#shop" data-cat="' + esc(c.id) + '" class="' + esc(cls) + '">' + esc(c.label) + '</a>';
+        ul.insertBefore(li, anchor);
+      });
+    });
+    var chips = $('chips');
+    chips.querySelectorAll('.chip').forEach(function (c) { if (c.dataset.filter !== 'all') c.remove(); });
+    CATEGORIES.forEach(function (c) {
+      var b = document.createElement('button');
+      b.className = 'chip shrink-0 px-5 py-2.5 rounded-full border-2 border-navy/80 font-display font-bold transition-colors';
+      b.dataset.filter = c.id; b.setAttribute('aria-pressed', 'false'); b.textContent = c.label;
+      chips.appendChild(b);
+    });
+    document.querySelectorAll('.mq-cats').forEach(function (m) {
+      m.innerHTML = CATEGORIES.map(function (c) { return '<span>' + esc(c.label) + '</span><span class="text-coral">●</span>'; }).join('');
+    });
+  }
+  function applyTexts() {
+    Object.keys(TEXTS).forEach(function (k) {
+      var v = TEXTS[k]; if (typeof v !== 'string' || !v.trim()) return;
+      if (k === 'meta.title') { document.title = v; return; }
+      if (k === 'meta.desc') { var m = document.querySelector('meta[name="description"]'); if (m) m.setAttribute('content', v); return; }
+      document.querySelectorAll('[data-t]').forEach(function (el) { if (el.getAttribute('data-t') === k) el.textContent = v; });
+    });
+    if (TEXTS['ship.pickup'] && TEXTS['ship.pickup'].trim()) SHIPPING.pickup.label = TEXTS['ship.pickup'].trim();
+    if (TEXTS['ship.home'] && TEXTS['ship.home'].trim()) SHIPPING.home.label = TEXTS['ship.home'].trim();
+  }
+  function applyShipPrices() {
+    document.querySelectorAll('[data-ship-price]').forEach(function (el) { el.textContent = fmt(SHIPPING[el.dataset.shipPrice].price); });
+  }
+
   /* ---------- Init ---------- */
   function boot() {
+    buildCats(); applyTexts(); applyShipPrices();
     mountLogo();
     document.querySelectorAll('[data-art]').forEach(function (el) { el.innerHTML = ART[el.dataset.art]; });
     load();
@@ -857,6 +905,17 @@
     fetch('products.json?v=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) {
+        if (d && Array.isArray(d.categories) && d.categories.length) {
+          CATEGORIES = d.categories.filter(function (c) { return c && c.id && c.label; }).map(function (c) {
+            return { id: String(c.id), label: String(c.label), art: c.art || 'box', optLabel: c.optLabel || 'מידה', opts: c.opts || [] };
+          });
+        }
+        if (d && d.texts && typeof d.texts === 'object') TEXTS = d.texts;
+        if (d && d.settings) {
+          var sp = Number(d.settings.shipPickup), sh = Number(d.settings.shipHome);
+          if (sp >= 0 && d.settings.shipPickup !== '' && d.settings.shipPickup != null) SHIPPING.pickup.price = sp;
+          if (sh >= 0 && d.settings.shipHome !== '' && d.settings.shipHome != null) SHIPPING.home.price = sh;
+        }
         if (d && Array.isArray(d.products)) {
           PRODUCTS = d.products.filter(function (p) { return p && p.id && !p.hidden; }).map(function (p) {
             p.price = Number(p.price) || 0; p.opts = p.opts || []; p.tone = p.tone || '#F4EDE0'; p.img = p.img || '';

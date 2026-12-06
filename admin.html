@@ -71,6 +71,19 @@
     .toast.err div { background:var(--coral2); color:#fff; }
     .dirty { position:fixed; bottom:16px; inset-inline:16px; z-index:30; display:flex; justify-content:center; }
     .dirty .in { background:var(--navy); color:var(--cream); border-radius:999px; padding:8px 8px 8px 20px; display:flex; align-items:center; gap:12px; box-shadow:0 12px 30px -8px rgba(20,33,61,.5); }
+    .mtabs { display:flex; gap:4px; margin:18px 0 0; border-bottom:2px solid var(--line); overflow-x:auto; }
+    .mt { background:none; border:0; padding:10px 18px; font-weight:900; font-size:16px; cursor:pointer; color:var(--navy2); border-bottom:3px solid transparent; margin-bottom:-2px; white-space:nowrap; }
+    .mt[aria-selected="true"] { color:var(--navy); border-bottom-color:var(--coral); }
+    .grp { margin:22px 0 8px; font-size:17px; font-weight:900; display:flex; align-items:center; gap:8px; }
+    .grp::after { content:""; flex:1; height:1px; background:var(--line); }
+    .tf { background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 14px 14px; margin-bottom:10px; }
+    .tf label { margin:0 0 4px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .tf textarea { min-height:90px; resize:vertical; }
+    .rst { background:none; border:0; color:var(--coral2); font-weight:700; cursor:pointer; font-size:13px; padding:0; }
+    .crow { background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px 14px; margin-bottom:10px; display:grid; grid-template-columns:1.2fr 1fr 1fr 1.6fr auto; gap:10px; align-items:end; }
+    .crow label { margin:0 0 4px; font-size:12px; }
+    .crow .acts { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+    @media (max-width:820px) { .crow { grid-template-columns:1fr 1fr; } .crow .acts { grid-column:1/-1; } }
     :focus-visible { outline:2.5px solid var(--coral); outline-offset:2px; }
   </style>
 </head>
@@ -115,17 +128,45 @@
 
   <!-- App -->
   <section id="app" class="hidden">
-    <div class="bar">
-      <div class="tabs" role="group" aria-label="סינון">
-        <button class="tab" data-f="all" aria-pressed="true">הכל</button>
-        <button class="tab" data-f="shoes" aria-pressed="false">נעליים</button>
-        <button class="tab" data-f="clothing" aria-pressed="false">ביגוד</button>
-        <button class="tab" data-f="watches" aria-pressed="false">שעונים</button>
-      </div>
-      <span class="grow"></span>
-      <button id="addBtn" class="btn btn-primary">+ מוצר חדש</button>
+    <div class="mtabs" role="tablist">
+      <button class="mt" role="tab" data-p="products" aria-selected="true">מוצרים</button>
+      <button class="mt" role="tab" data-p="cats" aria-selected="false">קטגוריות</button>
+      <button class="mt" role="tab" data-p="texts" aria-selected="false">טקסטים באתר</button>
+      <button class="mt" role="tab" data-p="ship" aria-selected="false">משלוח</button>
     </div>
-    <div id="list" class="grid"></div>
+
+    <div id="panel-products">
+      <div class="bar">
+        <div id="ftabs" class="tabs" role="group" aria-label="סינון"></div>
+        <span class="grow"></span>
+        <button id="addBtn" class="btn btn-primary">+ מוצר חדש</button>
+      </div>
+      <div id="list" class="grid"></div>
+    </div>
+
+    <div id="panel-cats" class="hidden">
+      <div class="bar">
+        <p class="hint grow" style="margin:0">הקטגוריות מופיעות בתפריט, בכפתורי הסינון, בפוטר ובפס הרץ. אפשר להוסיף, לשנות שם, לסדר ולמחוק.</p>
+        <button id="addCat" class="btn btn-primary">+ קטגוריה חדשה</button>
+      </div>
+      <div id="catList"></div>
+    </div>
+
+    <div id="panel-texts" class="hidden">
+      <p class="hint" style="margin:16px 0 0">שינוי כאן מחליף את הכיתוב באתר. שדה ריק או זהה לברירת המחדל חוזר לטקסט המקורי.</p>
+      <div id="textList"></div>
+    </div>
+
+    <div id="panel-ship" class="hidden">
+      <div class="card" style="margin-top:16px;max-width:520px">
+        <h2 style="margin:0 0 4px;font-weight:900;font-size:20px">מחירי משלוח</h2>
+        <p class="hint">המחירים מתעדכנים בעגלה, בסכום הכולל ובהזמנה שנשלחת אליך. את שמות אפשרויות המשלוח אפשר לשנות בלשונית "טקסטים".</p>
+        <label for="sPickup">איסוף מנקודת חלוקה (₪)</label>
+        <input id="sPickup" class="field" type="number" min="0" step="1" />
+        <label for="sHome">משלוח עד הבית (₪)</label>
+        <input id="sHome" class="field" type="number" min="0" step="1" />
+      </div>
+    </div>
   </section>
 </div>
 
@@ -152,11 +193,7 @@
     <div class="row">
       <div>
         <label for="pCat">קטגוריה</label>
-        <select id="pCat" class="field">
-          <option value="shoes">נעליים</option>
-          <option value="clothing">ביגוד</option>
-          <option value="watches">שעונים</option>
-        </select>
+        <select id="pCat" class="field"></select>
       </div>
       <div>
         <label for="pPrice">מחיר (₪)</label>
@@ -217,28 +254,42 @@
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var CATS = { shoes: 'נעליים', clothing: 'ביגוד', watches: 'שעונים' };
   var IMG_RE = /\.(png|jpe?g|webp|gif|avif|svg)$/i;
+  var ARTS = { shoe: 'נעל', shirt: 'בגד', watch: 'שעון', box: 'כללי' };
+  var DEF_CATS = [
+    { id: 'shoes', label: 'נעליים', art: 'shoe', optLabel: 'מידה', opts: ['38','39','40','41','42','43','44','45'] },
+    { id: 'clothing', label: 'ביגוד', art: 'shirt', optLabel: 'מידה', opts: ['S','M','L','XL','XXL'] },
+    { id: 'watches', label: 'שעונים', art: 'watch', optLabel: 'צבע', opts: ['כסוף','שחור'] }
+  ];
 
-  var cfg = null;            // {repo, branch, token}
-  var state = { products: [], sha: null, orig: '' };
-  var repoImages = [];       // [{name, path}]
-  var pending = {};          // path -> {b64, name}  (uploads waiting to be published)
+  var cfg = null;
+  var state = { products: [], categories: [], texts: {}, settings: { shipPickup: 20, shipHome: 50 }, sha: null, orig: '' };
+  var textDefs = [];         // [{key,label,group,def,multi}] parsed from index.html
+  var textsErr = '';
+  var repoImages = [];
+  var pending = {};
   var filter = 'all';
-  var editing = null;        // index or -1 for new
+  var editing = null;
+  var panel = 'products';
 
   /* ---------- helpers ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
   var tt;
   function toast(msg, err) {
     var t = $('toast'); t.firstElementChild.textContent = msg; t.className = 'toast show' + (err ? ' err' : '');
-    clearTimeout(tt); tt = setTimeout(function () { t.className = 'toast'; }, 2800);
+    clearTimeout(tt); tt = setTimeout(function () { t.className = 'toast'; }, 3000);
   }
   function b64utf8(str) { return btoa(unescape(encodeURIComponent(str))); }
   function fromB64utf8(b) { return decodeURIComponent(escape(atob(b.replace(/\n/g, '')))); }
   function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function imgSrc(p) { return pending[p] ? 'data:image/jpeg;base64,' + pending[p].b64 : p; }
-  function snapshot() { return JSON.stringify(state.products); }
+  function payload() { return { categories: state.categories, settings: state.settings, texts: state.texts, products: state.products }; }
+  function snapshot() { return JSON.stringify(payload()); }
+  function dirty() { return snapshot() !== state.orig; }
+  function updateDirty() { $('dirty').classList.toggle('hidden', !dirty()); }
+  function catById(id) { for (var i = 0; i < state.categories.length; i++) if (state.categories[i].id === id) return state.categories[i]; return null; }
+  function catLabel(id) { var c = catById(id); return c ? c.label : id; }
+  function splitList(v) { return String(v).split(/[,،]/).map(function (x) { return x.trim(); }).filter(Boolean); }
 
   /* ---------- GitHub API ---------- */
   function api(path, opts) {
@@ -254,22 +305,44 @@
     });
   }
   function enc(p) { return p.split('/').map(encodeURIComponent).join('/'); }
+  function ref() { return '?ref=' + encodeURIComponent(cfg.branch); }
+
+  function parseIndex(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var defs = [], seen = {};
+    var title = doc.querySelector('title'), md = doc.querySelector('meta[name="description"]');
+    defs.push({ key: 'meta.title', label: 'כותרת הדף (בטאב ובגוגל)', group: 'כללי וגוגל', def: title ? title.textContent.trim() : '', multi: false });
+    defs.push({ key: 'meta.desc', label: 'תיאור האתר בגוגל', group: 'כללי וגוגל', def: md ? md.getAttribute('content') : '', multi: true });
+    doc.querySelectorAll('[data-t]').forEach(function (el) {
+      var k = el.getAttribute('data-t');
+      if (seen[k]) { if (!seen[k].label && el.dataset.tl) seen[k].label = el.dataset.tl; return; }
+      var g = el.closest('[data-tg]');
+      var d = { key: k, label: el.dataset.tl || '', group: g ? g.dataset.tg : 'כללי', def: el.textContent.replace(/\s+/g, ' ').trim(), multi: el.hasAttribute('data-tm') };
+      seen[k] = d; defs.push(d);
+    });
+    defs.forEach(function (d) { if (!d.label) d.label = d.key; if (d.def.length > 80) d.multi = true; });
+    return defs;
+  }
 
   function loadAll() {
-    return api('/contents/products.json?ref=' + encodeURIComponent(cfg.branch)).then(function (f) {
+    return api('/contents/products.json' + ref()).then(function (f) {
       state.sha = f.sha;
       var d = JSON.parse(fromB64utf8(f.content));
       state.products = Array.isArray(d.products) ? d.products : [];
+      state.categories = (Array.isArray(d.categories) && d.categories.length) ? d.categories : JSON.parse(JSON.stringify(DEF_CATS));
+      state.texts = (d.texts && typeof d.texts === 'object') ? d.texts : {};
+      state.settings = Object.assign({ shipPickup: 20, shipHome: 50 }, d.settings || {});
     }, function (e) {
-      if (/לא נמצא/.test(e.message)) { state.sha = null; state.products = []; return; }
+      if (/לא נמצא/.test(e.message)) { state.sha = null; state.products = []; state.categories = JSON.parse(JSON.stringify(DEF_CATS)); return; }
       throw e;
     }).then(function () {
       state.orig = snapshot();
-      return api('/contents/?ref=' + encodeURIComponent(cfg.branch));
-    }).then(function (root) {
+      return api('/contents/index.html' + ref()).then(function (f) { textDefs = parseIndex(fromB64utf8(f.content)); }, function () { textDefs = []; textsErr = 'לא הצלחתי לקרוא את index.html מהריפו, ולכן אי אפשר לערוך טקסטים כרגע.'; });
+    }).then(function () { return api('/contents/' + ref()); })
+    .then(function (root) {
       var imgs = root.filter(function (f) { return f.type === 'file' && IMG_RE.test(f.name) && !/^logo/i.test(f.name); });
       var dirs = root.filter(function (f) { return f.type === 'dir' && /^(images?|img|assets|products)$/i.test(f.name); });
-      return Promise.all(dirs.map(function (d) { return api('/contents/' + enc(d.path) + '?ref=' + encodeURIComponent(cfg.branch)).catch(function () { return []; }); }))
+      return Promise.all(dirs.map(function (d) { return api('/contents/' + enc(d.path) + ref()).catch(function () { return []; }); }))
         .then(function (subs) {
           subs.forEach(function (arr) { (arr || []).forEach(function (f) { if (f.type === 'file' && IMG_RE.test(f.name)) imgs.push(f); }); });
           repoImages = imgs.map(function (f) { return { name: f.name, path: f.path }; });
@@ -282,21 +355,15 @@
     if (sha) body.sha = sha;
     return api('/contents/' + enc(path), { method: 'PUT', body: JSON.stringify(body) });
   }
-  function existingSha(path) {
-    return api('/contents/' + enc(path) + '?ref=' + encodeURIComponent(cfg.branch)).then(function (f) { return f.sha; }, function () { return null; });
-  }
 
   /* ---------- session ---------- */
-  function saveSession() {
-    var s = JSON.stringify(cfg);
-    try { (( $('remember').checked) ? localStorage : sessionStorage).setItem('vb_admin', s); } catch (e) {}
-  }
+  function saveSession() { try { (($('remember').checked) ? localStorage : sessionStorage).setItem('vb_admin', JSON.stringify(cfg)); } catch (e) {} }
   function readSession() { try { return JSON.parse(sessionStorage.getItem('vb_admin') || localStorage.getItem('vb_admin') || 'null'); } catch (e) { return null; } }
   function clearSession() { try { sessionStorage.removeItem('vb_admin'); localStorage.removeItem('vb_admin'); } catch (e) {} }
 
   function showApp() {
     $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('logoutBtn').classList.remove('hidden');
-    render();
+    renderAll();
   }
   function connect(c, fromSession) {
     cfg = c; var btn = $('loginBtn'); btn.disabled = true; btn.textContent = 'מתחבר...'; $('loginErr').classList.add('hidden');
@@ -306,7 +373,6 @@
         $('loginErr').textContent = e.message; $('loginErr').classList.remove('hidden');
       }).then(function () { btn.disabled = false; btn.textContent = 'התחברות'; });
   }
-
   $('loginForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var c = { repo: $('repo').value.trim(), branch: $('branch').value.trim() || 'main', token: $('token').value.trim() };
@@ -318,9 +384,29 @@
     clearSession(); location.reload();
   });
 
-  /* ---------- list ---------- */
-  function dirty() { return snapshot() !== state.orig; }
-  function updateDirty() { $('dirty').classList.toggle('hidden', !dirty()); }
+  /* ---------- main tabs ---------- */
+  function showPanel(p) {
+    panel = p;
+    document.querySelectorAll('.mt').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.p === p)); });
+    ['products', 'cats', 'texts', 'ship'].forEach(function (k) { $('panel-' + k).classList.toggle('hidden', k !== p); });
+    if (p === 'products') { renderTabs(); render(); }
+    if (p === 'cats') renderCats();
+    if (p === 'texts') renderTexts();
+    if (p === 'ship') { $('sPickup').value = state.settings.shipPickup; $('sHome').value = state.settings.shipHome; }
+  }
+  document.querySelectorAll('.mt').forEach(function (b) { b.addEventListener('click', function () { showPanel(b.dataset.p); }); });
+  function renderAll() { showPanel(panel); updateDirty(); }
+
+  /* ---------- products ---------- */
+  function renderTabs() {
+    if (filter !== 'all' && !catById(filter)) filter = 'all';
+    var tabs = [{ id: 'all', label: 'הכל' }].concat(state.categories);
+    $('ftabs').innerHTML = tabs.map(function (c) { return '<button class="tab" data-f="' + esc(c.id) + '" aria-pressed="' + (c.id === filter) + '">' + esc(c.label) + '</button>'; }).join('');
+  }
+  $('ftabs').addEventListener('click', function (e) {
+    var t = e.target.closest('.tab'); if (!t) return;
+    filter = t.dataset.f; renderTabs(); render();
+  });
 
   function render() {
     var list = $('list'), shown = [];
@@ -331,7 +417,7 @@
       var m = p.img ? '<img src="' + esc(imgSrc(p.img)) + '" alt="" loading="lazy" />' : '<span>ללא תמונה</span>';
       return '<article class="p' + (p.hidden ? ' off' : '') + '">' +
         '<div class="m" style="background:' + esc(p.tone || '#F4EDE0') + '">' + m + '</div>' +
-        '<div class="b"><h3 dir="auto">' + esc(p.name) + '</h3><small>' + esc(CATS[p.cat] || p.cat) + ' · ' + Number(p.price).toLocaleString('he-IL') + ' ₪</small>' +
+        '<div class="b"><h3 dir="auto">' + esc(p.name) + '</h3><small>' + esc(catLabel(p.cat)) + ' · ' + Number(p.price).toLocaleString('he-IL') + ' ₪</small>' +
         (p.hidden ? '<div style="margin-top:6px"><span class="tag off">טיוטה, לא מוצג</span></div>' : '') + '</div>' +
         '<div class="a"><button class="btn btn-dark btn-sm" data-act="edit" data-i="' + i + '">עריכה</button>' +
         '<button class="btn btn-ghost btn-sm" data-act="up" data-i="' + i + '" aria-label="הזזה קדימה">▲</button>' +
@@ -340,7 +426,6 @@
     }).join('');
     updateDirty();
   }
-
   $('list').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-act]'); if (!b) return;
     var i = +b.dataset.i, a = b.dataset.act, arr = state.products;
@@ -348,23 +433,15 @@
     if (a === 'vis') arr[i].hidden = !arr[i].hidden;
     if (a === 'up' || a === 'down') {
       var d = a === 'up' ? -1 : 1, j = i + d;
-      // move relative to the nearest product in the same visible filter
       while (j >= 0 && j < arr.length && filter !== 'all' && arr[j].cat !== filter) j += d;
       if (j < 0 || j >= arr.length) return;
       var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
     }
     render();
   });
-  document.querySelectorAll('.tab').forEach(function (t) {
-    t.addEventListener('click', function () {
-      filter = t.dataset.f;
-      document.querySelectorAll('.tab').forEach(function (x) { x.setAttribute('aria-pressed', String(x === t)); });
-      render();
-    });
-  });
 
-  /* ---------- edit dialog ---------- */
-  var DEF_OPTS = { shoes: '38, 39, 40, 41, 42, 43, 44, 45', clothing: 'S, M, L, XL, XXL', watches: '' };
+  /* ---------- product dialog ---------- */
+  function catOpts(id) { var c = catById(id); return c ? { label: c.optLabel || 'מידה', opts: (c.opts || []).join(', ') } : { label: 'מידה', opts: '' }; }
   function setPrev(path) {
     $('pPrev').innerHTML = path ? '<img src="' + esc(imgSrc(path)) + '" alt="" />' : 'ללא תמונה';
     document.querySelectorAll('#repoImgs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.path === path)); });
@@ -377,11 +454,15 @@
   }
   function openEdit(i) {
     editing = i; var isNew = i < 0;
-    var p = isNew ? { cat: filter === 'all' ? 'shoes' : filter, name: '', desc: '', price: '', opts: null, optLabel: '', tone: '#F4EDE0', img: '', hidden: false } : state.products[i];
+    if (!state.categories.length) { toast('צריך לפחות קטגוריה אחת. אפשר להוסיף בלשונית "קטגוריות"', true); return; }
+    var firstCat = (filter !== 'all' && catById(filter)) ? filter : state.categories[0].id;
+    var p = isNew ? { cat: firstCat, name: '', desc: '', price: '', opts: null, optLabel: '', tone: '#F4EDE0', img: '', hidden: false } : state.products[i];
+    $('pCat').innerHTML = state.categories.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.label) + '</option>'; }).join('') + (catById(p.cat) ? '' : '<option value="' + esc(p.cat) + '">' + esc(p.cat) + ' (נמחקה)</option>');
     $('dlgTitle').textContent = isNew ? 'מוצר חדש' : 'עריכת מוצר';
     $('pName').value = p.name; $('pDesc').value = p.desc || ''; $('pCat').value = p.cat; $('pPrice').value = p.price;
-    $('pOptLabel').value = p.optLabel || (p.cat === 'watches' ? 'צבע' : 'מידה');
-    $('pOpts').value = p.opts ? p.opts.join(', ') : DEF_OPTS[p.cat];
+    var d = catOpts(p.cat);
+    $('pOptLabel').value = p.optLabel || d.label;
+    $('pOpts').value = p.opts ? p.opts.join(', ') : d.opts;
     $('pTone').value = /^#[0-9a-f]{6}$/i.test(p.tone) ? p.tone : '#F4EDE0';
     $('pImg').value = p.img || ''; $('pVisible').checked = !p.hidden;
     $('pDelete').classList.toggle('hidden', isNew);
@@ -390,11 +471,11 @@
   }
   $('addBtn').addEventListener('click', function () { openEdit(-1); });
   $('pCat').addEventListener('change', function () {
-    // suggest defaults only if the fields still hold another category's defaults
-    var o = $('pOpts').value.trim();
-    if (!o || Object.keys(DEF_OPTS).some(function (k) { return DEF_OPTS[k] === o; })) $('pOpts').value = DEF_OPTS[$('pCat').value];
-    var l = $('pOptLabel').value.trim();
-    if (!l || l === 'מידה' || l === 'צבע') $('pOptLabel').value = $('pCat').value === 'watches' ? 'צבע' : 'מידה';
+    var o = $('pOpts').value.trim(), l = $('pOptLabel').value.trim();
+    var isDefault = function (v, key) { return state.categories.some(function (c) { return (key === 'o' ? (c.opts || []).join(', ') : c.optLabel) === v; }); };
+    var d = catOpts($('pCat').value);
+    if (!o || isDefault(o, 'o')) $('pOpts').value = d.opts;
+    if (!l || isDefault(l, 'l')) $('pOptLabel').value = d.label;
   });
   $('pImg').addEventListener('input', function () { setPrev($('pImg').value.trim()); });
   $('pClearImg').addEventListener('click', function () { $('pImg').value = ''; setPrev(''); });
@@ -408,7 +489,6 @@
     state.products.splice(editing, 1); $('dlg').close(); render();
   });
 
-  // Image upload: resize in the browser to keep the site fast
   $('pFile').addEventListener('change', function () {
     var f = this.files[0]; this.value = ''; if (!f) return;
     var img = new Image(), url = URL.createObjectURL(f);
@@ -433,7 +513,8 @@
     var name = $('pName').value.trim(), price = Number($('pPrice').value);
     if (!name) { $('pName').focus(); return; }
     if (!(price >= 0) || $('pPrice').value === '') { $('pPrice').focus(); return; }
-    var opts = $('pOpts').value.split(/[,،]/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var opts = splitList($('pOpts').value);
+    if (!opts.length) { toast('נא להזין לפחות אפשרות אחת לבחירה (למשל מידה או צבע)', true); $('pOpts').focus(); return; }
     var isNew = editing < 0, old = isNew ? {} : state.products[editing];
     var id = old.id;
     if (!id) {
@@ -442,33 +523,115 @@
     }
     var p = { id: id, cat: $('pCat').value, name: name, desc: $('pDesc').value.trim(), price: price, opts: opts,
       optLabel: $('pOptLabel').value.trim() || 'מידה', tone: $('pTone').value, img: $('pImg').value.trim(), hidden: !$('pVisible').checked };
-    if (!opts.length) { toast('נא להזין לפחות אפשרות אחת לבחירה (למשל מידה או צבע)', true); $('pOpts').focus(); return; }
     if (isNew) state.products.push(p); else state.products[editing] = p;
-    $('dlg').close(); render();
+    $('dlg').close(); renderTabs(); render();
   });
+
+  /* ---------- categories ---------- */
+  function usage(id) { return state.products.filter(function (p) { return p.cat === id; }).length; }
+  function renderCats() {
+    $('catList').innerHTML = state.categories.map(function (c, i) {
+      return '<div class="crow" data-i="' + i + '">' +
+        '<div><label>שם הקטגוריה</label><input class="field" data-f="label" value="' + esc(c.label) + '" /></div>' +
+        '<div><label>אייקון ברירת מחדל</label><select class="field" data-f="art">' + Object.keys(ARTS).map(function (k) { return '<option value="' + k + '"' + (c.art === k ? ' selected' : '') + '>' + ARTS[k] + '</option>'; }).join('') + '</select></div>' +
+        '<div><label>שם האפשרות</label><input class="field" data-f="optLabel" value="' + esc(c.optLabel || '') + '" placeholder="מידה / צבע" /></div>' +
+        '<div><label>אפשרויות ברירת מחדל</label><input class="field" data-f="opts" value="' + esc((c.opts || []).join(', ')) + '" placeholder="S, M, L" /></div>' +
+        '<div class="acts"><span class="hint" style="margin:0">' + usage(c.id) + ' מוצרים</span>' +
+        '<button class="btn btn-ghost btn-sm" data-act="cup" aria-label="הזזה קדימה">▲</button>' +
+        '<button class="btn btn-ghost btn-sm" data-act="cdown" aria-label="הזזה אחורה">▼</button>' +
+        '<button class="btn btn-danger btn-sm" data-act="cdel">מחיקה</button></div></div>';
+    }).join('') || '<div class="card">אין קטגוריות. הוסיפו אחת עם "קטגוריה חדשה".</div>';
+    updateDirty();
+  }
+  $('addCat').addEventListener('click', function () {
+    var n = state.categories.length + 1, id = 'cat-' + Date.now().toString(36);
+    state.categories.push({ id: id, label: 'קטגוריה חדשה', art: 'box', optLabel: 'מידה', opts: ['S', 'M', 'L'] });
+    renderCats();
+    var last = $('catList').lastElementChild; if (last) { var f = last.querySelector('[data-f="label"]'); f.focus(); f.select(); }
+  });
+  $('catList').addEventListener('input', function (e) {
+    var el = e.target.closest('[data-f]'); if (!el) return;
+    var c = state.categories[+el.closest('.crow').dataset.i], f = el.dataset.f;
+    c[f] = f === 'opts' ? splitList(el.value) : el.value;
+    updateDirty();
+  });
+  $('catList').addEventListener('change', function (e) { var el = e.target.closest('[data-f]'); if (el && el.dataset.f === 'label' && !el.value.trim()) { el.value = 'קטגוריה'; state.categories[+el.closest('.crow').dataset.i].label = 'קטגוריה'; updateDirty(); } });
+  $('catList').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]'); if (!b) return;
+    var i = +b.closest('.crow').dataset.i, a = b.dataset.act, arr = state.categories;
+    if (a === 'cdel') {
+      var u = usage(arr[i].id);
+      if (u) { toast('יש ' + u + ' מוצרים בקטגוריה "' + arr[i].label + '". העבירו או מחקו אותם קודם', true); return; }
+      if (arr.length === 1) { toast('חייבת להישאר לפחות קטגוריה אחת', true); return; }
+      if (!confirm('למחוק את הקטגוריה "' + arr[i].label + '"?')) return;
+      arr.splice(i, 1);
+    } else {
+      var j = i + (a === 'cup' ? -1 : 1); if (j < 0 || j >= arr.length) return;
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    renderCats();
+  });
+
+  /* ---------- texts ---------- */
+  function renderTexts() {
+    var box = $('textList');
+    if (!textDefs.length) { box.innerHTML = '<div class="card" style="margin-top:16px">' + esc(textsErr || 'אין טקסטים לעריכה') + '</div>'; return; }
+    var groups = [], map = {};
+    textDefs.forEach(function (d) { if (!map[d.group]) { map[d.group] = []; groups.push(d.group); } map[d.group].push(d); });
+    box.innerHTML = groups.map(function (g) {
+      return '<h3 class="grp">' + esc(g) + '</h3>' + map[g].map(function (d) {
+        var cur = state.texts[d.key], over = typeof cur === 'string' && cur !== '';
+        var val = over ? cur : d.def, id = 't_' + d.key.replace(/\W/g, '_');
+        var inp = d.multi ? '<textarea class="field" id="' + id + '" data-k="' + esc(d.key) + '">' + esc(val) + '</textarea>'
+                          : '<input class="field" id="' + id + '" data-k="' + esc(d.key) + '" value="' + esc(val) + '" />';
+        return '<div class="tf"><label for="' + id + '"><span>' + esc(d.label) + '</span><button type="button" class="rst' + (over ? '' : ' hidden') + '" data-r="' + esc(d.key) + '">איפוס</button></label>' + inp + '</div>';
+      }).join('');
+    }).join('');
+    updateDirty();
+  }
+  function defOf(k) { for (var i = 0; i < textDefs.length; i++) if (textDefs[i].key === k) return textDefs[i].def; return ''; }
+  $('textList').addEventListener('input', function (e) {
+    var el = e.target.closest('[data-k]'); if (!el) return;
+    var k = el.dataset.k, v = el.value;
+    if (!v.trim() || v.trim() === defOf(k)) delete state.texts[k]; else state.texts[k] = v;
+    var r = el.closest('.tf').querySelector('.rst'); if (r) r.classList.toggle('hidden', !(k in state.texts));
+    updateDirty();
+  });
+  $('textList').addEventListener('focusout', function (e) {
+    var el = e.target.closest('[data-k]'); if (el && !el.value.trim()) el.value = defOf(el.dataset.k);
+  });
+  $('textList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-r]'); if (!b) return;
+    var k = b.dataset.r; delete state.texts[k];
+    var f = b.closest('.tf').querySelector('[data-k]'); f.value = defOf(k); b.classList.add('hidden'); updateDirty();
+  });
+
+  /* ---------- shipping ---------- */
+  function bindShip(id, key) {
+    $(id).addEventListener('input', function () { var v = this.value; state.settings[key] = v === '' ? '' : Number(v); updateDirty(); });
+    $(id).addEventListener('blur', function () { if (this.value === '') { this.value = key === 'shipPickup' ? 20 : 50; state.settings[key] = Number(this.value); updateDirty(); } });
+  }
+  bindShip('sPickup', 'shipPickup'); bindShip('sHome', 'shipHome');
 
   /* ---------- publish ---------- */
   function publish() {
     var btn = $('saveBtn'); btn.disabled = true; btn.textContent = 'מפרסם...';
     var used = {}; state.products.forEach(function (p) { if (p.img) used[p.img] = 1; });
     var uploads = Object.keys(pending).filter(function (k) { return used[k]; });
-
     var chain = Promise.resolve();
-    uploads.forEach(function (path) {
-      chain = chain.then(function () { return putFile(path, pending[path].b64, 'Add product image ' + path); });
-    });
+    uploads.forEach(function (path) { chain = chain.then(function () { return putFile(path, pending[path].b64, 'Add product image ' + path); }); });
     chain = chain.then(function () {
-      var body = b64utf8(JSON.stringify({ products: state.products }, null, 2) + '\n');
+      var body = b64utf8(JSON.stringify(payload(), null, 2) + '\n');
       return putFile('products.json', body, 'Update products via admin', state.sha);
     }).then(function (res) {
       state.sha = res.content.sha; state.orig = snapshot();
       uploads.forEach(function (k) { delete pending[k]; });
       repoImages = repoImages.concat(uploads.map(function (p) { return { name: p.split('/').pop(), path: p }; }));
-      render(); toast('פורסם! השינוי יופיע באתר בעוד כדקה');
+      updateDirty(); toast('פורסם! השינוי יופיע באתר בעוד כדקה');
     }).catch(function (e) {
       if (e.message === 'conflict') {
         toast('הקובץ השתנה בינתיים בגיטהאב. מרעננים ומנסים שוב', true);
-        return api('/contents/products.json?ref=' + encodeURIComponent(cfg.branch)).then(function (f) { state.sha = f.sha; });
+        return api('/contents/products.json' + ref()).then(function (f) { state.sha = f.sha; });
       }
       toast(e.message, true);
     }).then(function () { btn.disabled = false; btn.textContent = 'פרסום באתר'; });
@@ -477,7 +640,9 @@
   $('saveBtn').addEventListener('click', publish);
   $('discardBtn').addEventListener('click', function () {
     if (!confirm('לבטל את כל השינויים שלא פורסמו?')) return;
-    state.products = JSON.parse(state.orig); pending = {}; render();
+    var d = JSON.parse(state.orig);
+    state.products = d.products; state.categories = d.categories; state.texts = d.texts; state.settings = d.settings; pending = {};
+    renderAll();
   });
   window.addEventListener('beforeunload', function (e) { if (cfg && dirty()) { e.preventDefault(); e.returnValue = ''; } });
 
