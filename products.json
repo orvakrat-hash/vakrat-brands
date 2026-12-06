@@ -3,9 +3,9 @@
     {
       "id": "shoe-runner",
       "cat": "shoes",
-      "name": "Vakrat Runner",
-      "desc": "סניקרס ריצה קלילות",
-      "price": 300,
+      "name": "נעלי נומריס - אפורות שחורות",
+      "desc": "",
+      "price": 350,
       "opts": [
         "38",
         "39",
@@ -17,16 +17,16 @@
         "45"
       ],
       "optLabel": "מידה",
-      "tone": "#E9DCC6",
-      "img": "",
+      "tone": "#e9dcc6",
+      "img": "2000_6ac908b27598f.webp",
       "hidden": false
     },
     {
       "id": "shoe-urban",
       "cat": "shoes",
-      "name": "Urban Low",
-      "desc": "סניקרס נמוכות ליום־יום",
-      "price": 300,
+      "name": "נעלי נומריס - לבנות",
+      "desc": "",
+      "price": 350,
       "opts": [
         "38",
         "39",
@@ -38,8 +38,8 @@
         "45"
       ],
       "optLabel": "מידה",
-      "tone": "#DCE3EE",
-      "img": "",
+      "tone": "#dce3ee",
+      "img": "2000_6ac908b253e9c.webp",
       "hidden": false
     },
     {
@@ -60,27 +60,6 @@
       ],
       "optLabel": "מידה",
       "tone": "#F7E1DC",
-      "img": "",
-      "hidden": false
-    },
-    {
-      "id": "shoe-street",
-      "cat": "shoes",
-      "name": "Street High",
-      "desc": "סניקרס גבוהות",
-      "price": 300,
-      "opts": [
-        "38",
-        "39",
-        "40",
-        "41",
-        "42",
-        "43",
-        "44",
-        "45"
-      ],
-      "optLabel": "מידה",
-      "tone": "#E4E0D4",
       "img": "",
       "hidden": false
     },
