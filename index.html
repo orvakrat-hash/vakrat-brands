@@ -556,7 +556,7 @@
   function renderGrid() {
     var grid = $('grid');
     var list = PRODUCTS.filter(function (p) { return currentFilter === 'all' || p.cat === currentFilter; });
-    grid.innerHTML = list.map(function (p, i) {
+    grid.innerHTML = !list.length ? '<p class="col-span-full text-center text-navy-soft py-16">אין מוצרים להצגה כרגע</p>' : list.map(function (p, i) {
       var opts = p.opts.map(function (o) {
         return '<button type="button" class="opt min-w-[40px] h-10 px-2.5 rounded-lg font-display font-medium text-sm" data-opt="' + esc(o) + '" aria-pressed="false">' + esc(o) + '</button>';
       }).join('');
@@ -707,7 +707,7 @@
   }
 
   /* ---------- Init ---------- */
-  window.addEventListener('DOMContentLoaded', function () {
+  function boot() {
     mountLogo();
     document.querySelectorAll('[data-art]').forEach(function (el) { el.innerHTML = ART[el.dataset.art]; });
     load();
@@ -847,6 +847,25 @@
     });
 
     $('doneClose').addEventListener('click', closeCart);
+  }
+
+  /* טעינת המוצרים מ-products.json (נערך דרך admin.html). אם הקובץ חסר, נשארת הרשימה המובנית. */
+  window.addEventListener('DOMContentLoaded', function () {
+    var started = false;
+    function go() { if (started) return; started = true; boot(); }
+    var t = setTimeout(go, 2500);
+    fetch('products.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) {
+        if (d && Array.isArray(d.products)) {
+          PRODUCTS = d.products.filter(function (p) { return p && p.id && !p.hidden; }).map(function (p) {
+            p.price = Number(p.price) || 0; p.opts = p.opts || []; p.tone = p.tone || '#F4EDE0'; p.img = p.img || '';
+            p.optLabel = p.optLabel || 'מידה'; return p;
+          });
+        }
+      })
+      .catch(function () {})
+      .then(function () { clearTimeout(t); go(); });
   });
   </script>
 </body>

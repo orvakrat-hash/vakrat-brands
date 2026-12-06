@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ניהול תוכן | Vakrat Brands</title>
+  <link rel="icon" type="image/png" href="logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root { --cream:#F4EDE0; --navy:#14213D; --navy2:#2B3A5C; --coral:#FF6B5B; --coral2:#E8503F; --line:rgba(20,33,61,.15); }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--cream); color:var(--navy); font-family:'Assistant','Heebo',sans-serif; font-size:16px; line-height:1.5; }
+    h1,h2,h3,button,label,legend { font-family:'Heebo',sans-serif; }
+    .wrap { max-width:1100px; margin:0 auto; padding:0 16px 80px; }
+    header.top { position:sticky; top:0; z-index:20; background:rgba(244,237,224,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+    header.top .in { max-width:1100px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    header.top img { width:40px; height:40px; border-radius:12px; }
+    header.top h1 { font-size:18px; font-weight:900; margin:0; flex:1; min-width:140px; }
+    .btn { border:0; cursor:pointer; font-weight:700; font-size:15px; padding:10px 18px; border-radius:999px; transition:background .2s, transform .1s; }
+    .btn:active { transform:scale(.97); }
+    .btn:disabled { opacity:.5; cursor:not-allowed; }
+    .btn-primary { background:var(--coral); color:var(--navy); } .btn-primary:hover:not(:disabled) { background:var(--coral2); }
+    .btn-dark { background:var(--navy); color:var(--cream); }
+    .btn-ghost { background:transparent; border:1.5px solid var(--navy); color:var(--navy); }
+    .btn-danger { background:transparent; border:1.5px solid var(--coral2); color:var(--coral2); }
+    .btn-sm { padding:6px 12px; font-size:13px; }
+    .card { background:#fff; border-radius:20px; padding:20px; border:1px solid var(--line); }
+    .field { width:100%; background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; font-size:16px; color:var(--navy); font-family:inherit; }
+    .field:focus { outline:none; border-color:var(--navy); box-shadow:0 0 0 3px rgba(255,107,91,.25); }
+    label, legend { display:block; font-weight:700; font-size:14px; margin:12px 0 4px; }
+    .hint { font-size:13px; color:var(--navy2); margin:4px 0 0; }
+    .hidden { display:none !important; }
+    .login { max-width:520px; margin:48px auto; }
+    .login h2 { margin:0 0 4px; font-weight:900; }
+    .steps { background:rgba(255,107,91,.12); border:1px solid var(--coral); border-radius:14px; padding:12px 16px; font-size:14px; margin:12px 0; }
+    .steps ol { margin:6px 0 0; padding-inline-start:20px; }
+    .bar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:20px 0 12px; }
+    .bar .grow { flex:1; }
+    .tabs { display:flex; gap:6px; flex-wrap:wrap; }
+    .tab { background:transparent; border:1.5px solid var(--navy); color:var(--navy); padding:6px 14px; border-radius:999px; cursor:pointer; font-weight:700; }
+    .tab[aria-pressed="true"] { background:var(--navy); color:var(--cream); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; }
+    .p { background:#fff; border-radius:18px; overflow:hidden; border:1px solid var(--line); display:flex; flex-direction:column; }
+    .p.off { opacity:.55; }
+    .p .m { aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .p .m img { width:100%; height:100%; object-fit:cover; }
+    .p .m span { color:var(--navy2); font-size:13px; }
+    .p .b { padding:12px 14px; flex:1; }
+    .p .b h3 { margin:0; font-size:16px; font-weight:900; }
+    .p .b small { color:var(--navy2); }
+    .p .a { display:flex; gap:6px; padding:0 14px 14px; flex-wrap:wrap; }
+    .tag { display:inline-block; font-size:12px; font-weight:700; padding:2px 10px; border-radius:999px; background:var(--cream); }
+    .tag.off { background:var(--navy); color:var(--cream); }
+    dialog { border:0; border-radius:24px; padding:0; width:min(640px,calc(100% - 24px)); max-height:92vh; background:var(--cream); color:var(--navy); }
+    dialog::backdrop { background:rgba(20,33,61,.55); }
+    dialog form { padding:20px; overflow:auto; max-height:92vh; }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media (max-width:520px) { .row { grid-template-columns:1fr; } }
+    .imgs { display:grid; grid-template-columns:repeat(auto-fill,minmax(76px,1fr)); gap:8px; max-height:210px; overflow:auto; padding:2px; }
+    .imgs button { padding:0; border:2px solid transparent; border-radius:12px; overflow:hidden; background:#fff; cursor:pointer; aspect-ratio:1; }
+    .imgs button[aria-pressed="true"] { border-color:var(--coral); }
+    .imgs img { width:100%; height:100%; object-fit:cover; display:block; }
+    .preview { width:120px; height:120px; border-radius:14px; background:#fff; border:1px solid var(--line); overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--navy2); }
+    .preview img { width:100%; height:100%; object-fit:cover; }
+    .toast { position:fixed; bottom:20px; inset-inline:0; display:flex; justify-content:center; z-index:60; pointer-events:none; }
+    .toast div { background:var(--navy); color:var(--cream); padding:10px 20px; border-radius:999px; font-weight:700; opacity:0; transform:translateY(10px); transition:all .25s; }
+    .toast.show div { opacity:1; transform:none; }
+    .toast.err div { background:var(--coral2); color:#fff; }
+    .dirty { position:fixed; bottom:16px; inset-inline:16px; z-index:30; display:flex; justify-content:center; }
+    .dirty .in { background:var(--navy); color:var(--cream); border-radius:999px; padding:8px 8px 8px 20px; display:flex; align-items:center; gap:12px; box-shadow:0 12px 30px -8px rgba(20,33,61,.5); }
+    :focus-visible { outline:2.5px solid var(--coral); outline-offset:2px; }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <img src="logo-mark.png" alt="" />
+    <h1>ניהול תוכן · <span dir="ltr">Vakrat Brands</span></h1>
+    <a href="index.html" target="_blank" class="btn btn-ghost btn-sm" style="text-decoration:none">צפייה באתר</a>
+    <button id="logoutBtn" class="btn btn-ghost btn-sm hidden">התנתקות</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- Login -->
+  <section id="login" class="login card">
+    <h2>התחברות</h2>
+    <p class="hint">הדף הזה מעדכן את המוצרים בריפו שלך ב־GitHub. הגישה מוגנת בטוקן אישי שרק לך יש.</p>
+    <div class="steps">
+      <b>יצירת טוקן (פעם אחת):</b>
+      <ol>
+        <li>ב־GitHub: Settings ← Developer settings ← Personal access tokens ← <b>Fine-grained tokens</b> ← Generate new token</li>
+        <li>Repository access: Only select repositories ← הריפו של האתר</li>
+        <li>Permissions ← Repository permissions ← <b>Contents: Read and write</b></li>
+        <li>מעתיקים את הטוקן ומדביקים כאן</li>
+      </ol>
+    </div>
+    <form id="loginForm">
+      <label for="repo">ריפו</label>
+      <input id="repo" class="field" dir="ltr" value="orvakrat-hash/vakrat-brands" autocomplete="off" />
+      <label for="branch">ענף</label>
+      <input id="branch" class="field" dir="ltr" value="main" autocomplete="off" />
+      <label for="token">טוקן</label>
+      <input id="token" class="field" dir="ltr" type="password" placeholder="github_pat_..." autocomplete="off" />
+      <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="remember" /> זכור אותי במכשיר הזה</label>
+      <p id="loginErr" class="hint hidden" style="color:var(--coral2);font-weight:700" role="alert"></p>
+      <button class="btn btn-primary" style="width:100%;margin-top:14px;padding:14px" id="loginBtn">התחברות</button>
+    </form>
+  </section>
+
+  <!-- App -->
+  <section id="app" class="hidden">
+    <div class="bar">
+      <div class="tabs" role="group" aria-label="סינון">
+        <button class="tab" data-f="all" aria-pressed="true">הכל</button>
+        <button class="tab" data-f="shoes" aria-pressed="false">נעליים</button>
+        <button class="tab" data-f="clothing" aria-pressed="false">ביגוד</button>
+        <button class="tab" data-f="watches" aria-pressed="false">שעונים</button>
+      </div>
+      <span class="grow"></span>
+      <button id="addBtn" class="btn btn-primary">+ מוצר חדש</button>
+    </div>
+    <div id="list" class="grid"></div>
+  </section>
+</div>
+
+<!-- Save bar -->
+<div id="dirty" class="dirty hidden">
+  <div class="in">
+    <span>יש שינויים שלא פורסמו</span>
+    <button id="discardBtn" class="btn btn-ghost btn-sm" style="color:var(--cream);border-color:var(--cream)">ביטול</button>
+    <button id="saveBtn" class="btn btn-primary btn-sm">פרסום באתר</button>
+  </div>
+</div>
+
+<!-- Edit dialog -->
+<dialog id="dlg">
+  <form id="pform" method="dialog">
+    <h2 id="dlgTitle" style="margin:0 0 4px;font-weight:900">מוצר</h2>
+
+    <label for="pName">שם המוצר</label>
+    <input id="pName" class="field" required />
+
+    <label for="pDesc">תיאור קצר</label>
+    <input id="pDesc" class="field" />
+
+    <div class="row">
+      <div>
+        <label for="pCat">קטגוריה</label>
+        <select id="pCat" class="field">
+          <option value="shoes">נעליים</option>
+          <option value="clothing">ביגוד</option>
+          <option value="watches">שעונים</option>
+        </select>
+      </div>
+      <div>
+        <label for="pPrice">מחיר (₪)</label>
+        <input id="pPrice" class="field" type="number" min="0" step="1" required />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="pOptLabel">שם האפשרות</label>
+        <input id="pOptLabel" class="field" placeholder="מידה / צבע" />
+      </div>
+      <div>
+        <label for="pTone">צבע רקע לכרטיס</label>
+        <input id="pTone" class="field" type="color" style="height:44px;padding:4px" />
+      </div>
+    </div>
+
+    <label for="pOpts">אפשרויות לבחירה (מופרדות בפסיק)</label>
+    <input id="pOpts" class="field" dir="auto" placeholder="38, 39, 40, 41" />
+
+    <fieldset style="border:0;padding:0;margin:0">
+      <legend>תמונה</legend>
+      <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+        <div id="pPrev" class="preview">ללא תמונה</div>
+        <div style="flex:1;min-width:200px">
+          <label for="pImg" style="margin-top:0">נתיב / קישור</label>
+          <input id="pImg" class="field" dir="ltr" placeholder="images/my-photo.jpg" />
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <label class="btn btn-dark btn-sm" style="margin:0;cursor:pointer;display:inline-block">
+              העלאת תמונה חדשה
+              <input id="pFile" type="file" accept="image/*" class="hidden" />
+            </label>
+            <button type="button" id="pClearImg" class="btn btn-ghost btn-sm">הסרת תמונה</button>
+          </div>
+        </div>
+      </div>
+      <p class="hint">או בחירה מתמונות שכבר בריפו:</p>
+      <div id="repoImgs" class="imgs"></div>
+    </fieldset>
+
+    <label style="display:flex;gap:8px;align-items:center;font-weight:700;margin-top:16px">
+      <input type="checkbox" id="pVisible" checked /> מוצג באתר
+    </label>
+    <p class="hint">מוצר שלא מסומן נשמר כטיוטה ולא מוצג ללקוחות.</p>
+
+    <div style="display:flex;gap:8px;margin-top:20px;justify-content:flex-start;flex-wrap:wrap">
+      <button type="submit" id="pOk" class="btn btn-primary" value="ok">שמירת מוצר</button>
+      <button type="button" id="pCancel" class="btn btn-ghost">ביטול</button>
+      <span style="flex:1"></span>
+      <button type="button" id="pDelete" class="btn btn-danger">מחיקה</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" aria-live="polite"><div></div></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var CATS = { shoes: 'נעליים', clothing: 'ביגוד', watches: 'שעונים' };
+  var IMG_RE = /\.(png|jpe?g|webp|gif|avif|svg)$/i;
+
+  var cfg = null;            // {repo, branch, token}
+  var state = { products: [], sha: null, orig: '' };
+  var repoImages = [];       // [{name, path}]
+  var pending = {};          // path -> {b64, name}  (uploads waiting to be published)
+  var filter = 'all';
+  var editing = null;        // index or -1 for new
+
+  /* ---------- helpers ---------- */
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  var tt;
+  function toast(msg, err) {
+    var t = $('toast'); t.firstElementChild.textContent = msg; t.className = 'toast show' + (err ? ' err' : '');
+    clearTimeout(tt); tt = setTimeout(function () { t.className = 'toast'; }, 2800);
+  }
+  function b64utf8(str) { return btoa(unescape(encodeURIComponent(str))); }
+  function fromB64utf8(b) { return decodeURIComponent(escape(atob(b.replace(/\n/g, '')))); }
+  function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function imgSrc(p) { return pending[p] ? 'data:image/jpeg;base64,' + pending[p].b64 : p; }
+  function snapshot() { return JSON.stringify(state.products); }
+
+  /* ---------- GitHub API ---------- */
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + cfg.token, 'X-GitHub-Api-Version': '2022-11-28' }, opts.headers || {});
+    return fetch('https://api.github.com/repos/' + cfg.repo + path, opts).then(function (r) {
+      if (r.status === 401) throw new Error('הטוקן לא תקין או שפג תוקפו');
+      if (r.status === 403) throw new Error('אין הרשאה. ודאו שהטוקן כולל Contents: Read and write');
+      if (r.status === 404) throw new Error('לא נמצא. בדקו את שם הריפו, את הענף ואת הרשאות הטוקן');
+      if (r.status === 409 || r.status === 422) throw new Error('conflict');
+      if (!r.ok) throw new Error('שגיאת GitHub ' + r.status);
+      return r.json();
+    });
+  }
+  function enc(p) { return p.split('/').map(encodeURIComponent).join('/'); }
+
+  function loadAll() {
+    return api('/contents/products.json?ref=' + encodeURIComponent(cfg.branch)).then(function (f) {
+      state.sha = f.sha;
+      var d = JSON.parse(fromB64utf8(f.content));
+      state.products = Array.isArray(d.products) ? d.products : [];
+    }, function (e) {
+      if (/לא נמצא/.test(e.message)) { state.sha = null; state.products = []; return; }
+      throw e;
+    }).then(function () {
+      state.orig = snapshot();
+      return api('/contents/?ref=' + encodeURIComponent(cfg.branch));
+    }).then(function (root) {
+      var imgs = root.filter(function (f) { return f.type === 'file' && IMG_RE.test(f.name) && !/^logo/i.test(f.name); });
+      var dirs = root.filter(function (f) { return f.type === 'dir' && /^(images?|img|assets|products)$/i.test(f.name); });
+      return Promise.all(dirs.map(function (d) { return api('/contents/' + enc(d.path) + '?ref=' + encodeURIComponent(cfg.branch)).catch(function () { return []; }); }))
+        .then(function (subs) {
+          subs.forEach(function (arr) { (arr || []).forEach(function (f) { if (f.type === 'file' && IMG_RE.test(f.name)) imgs.push(f); }); });
+          repoImages = imgs.map(function (f) { return { name: f.name, path: f.path }; });
+        });
+    });
+  }
+
+  function putFile(path, contentB64, message, sha) {
+    var body = { message: message, content: contentB64, branch: cfg.branch };
+    if (sha) body.sha = sha;
+    return api('/contents/' + enc(path), { method: 'PUT', body: JSON.stringify(body) });
+  }
+  function existingSha(path) {
+    return api('/contents/' + enc(path) + '?ref=' + encodeURIComponent(cfg.branch)).then(function (f) { return f.sha; }, function () { return null; });
+  }
+
+  /* ---------- session ---------- */
+  function saveSession() {
+    var s = JSON.stringify(cfg);
+    try { (( $('remember').checked) ? localStorage : sessionStorage).setItem('vb_admin', s); } catch (e) {}
+  }
+  function readSession() { try { return JSON.parse(sessionStorage.getItem('vb_admin') || localStorage.getItem('vb_admin') || 'null'); } catch (e) { return null; } }
+  function clearSession() { try { sessionStorage.removeItem('vb_admin'); localStorage.removeItem('vb_admin'); } catch (e) {} }
+
+  function showApp() {
+    $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('logoutBtn').classList.remove('hidden');
+    render();
+  }
+  function connect(c, fromSession) {
+    cfg = c; var btn = $('loginBtn'); btn.disabled = true; btn.textContent = 'מתחבר...'; $('loginErr').classList.add('hidden');
+    return loadAll().then(function () { if (!fromSession) saveSession(); showApp(); })
+      .catch(function (e) {
+        cfg = null; if (fromSession) clearSession();
+        $('loginErr').textContent = e.message; $('loginErr').classList.remove('hidden');
+      }).then(function () { btn.disabled = false; btn.textContent = 'התחברות'; });
+  }
+
+  $('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var c = { repo: $('repo').value.trim(), branch: $('branch').value.trim() || 'main', token: $('token').value.trim() };
+    if (!/^[\w.-]+\/[\w.-]+$/.test(c.repo) || !c.token) { $('loginErr').textContent = 'נא למלא ריפו וטוקן'; $('loginErr').classList.remove('hidden'); return; }
+    connect(c, false);
+  });
+  $('logoutBtn').addEventListener('click', function () {
+    if (dirty() && !confirm('יש שינויים שלא פורסמו. להתנתק בכל זאת?')) return;
+    clearSession(); location.reload();
+  });
+
+  /* ---------- list ---------- */
+  function dirty() { return snapshot() !== state.orig; }
+  function updateDirty() { $('dirty').classList.toggle('hidden', !dirty()); }
+
+  function render() {
+    var list = $('list'), shown = [];
+    state.products.forEach(function (p, i) { if (filter === 'all' || p.cat === filter) shown.push(i); });
+    if (!shown.length) { list.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center">אין מוצרים בקטגוריה הזו. אפשר להוסיף עם "מוצר חדש".</div>'; updateDirty(); return; }
+    list.innerHTML = shown.map(function (i) {
+      var p = state.products[i];
+      var m = p.img ? '<img src="' + esc(imgSrc(p.img)) + '" alt="" loading="lazy" />' : '<span>ללא תמונה</span>';
+      return '<article class="p' + (p.hidden ? ' off' : '') + '">' +
+        '<div class="m" style="background:' + esc(p.tone || '#F4EDE0') + '">' + m + '</div>' +
+        '<div class="b"><h3 dir="auto">' + esc(p.name) + '</h3><small>' + esc(CATS[p.cat] || p.cat) + ' · ' + Number(p.price).toLocaleString('he-IL') + ' ₪</small>' +
+        (p.hidden ? '<div style="margin-top:6px"><span class="tag off">טיוטה, לא מוצג</span></div>' : '') + '</div>' +
+        '<div class="a"><button class="btn btn-dark btn-sm" data-act="edit" data-i="' + i + '">עריכה</button>' +
+        '<button class="btn btn-ghost btn-sm" data-act="up" data-i="' + i + '" aria-label="הזזה קדימה">▲</button>' +
+        '<button class="btn btn-ghost btn-sm" data-act="down" data-i="' + i + '" aria-label="הזזה אחורה">▼</button>' +
+        '<button class="btn btn-ghost btn-sm" data-act="vis" data-i="' + i + '">' + (p.hidden ? 'הצגה' : 'הסתרה') + '</button></div></article>';
+    }).join('');
+    updateDirty();
+  }
+
+  $('list').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]'); if (!b) return;
+    var i = +b.dataset.i, a = b.dataset.act, arr = state.products;
+    if (a === 'edit') return openEdit(i);
+    if (a === 'vis') arr[i].hidden = !arr[i].hidden;
+    if (a === 'up' || a === 'down') {
+      var d = a === 'up' ? -1 : 1, j = i + d;
+      // move relative to the nearest product in the same visible filter
+      while (j >= 0 && j < arr.length && filter !== 'all' && arr[j].cat !== filter) j += d;
+      if (j < 0 || j >= arr.length) return;
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    render();
+  });
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      filter = t.dataset.f;
+      document.querySelectorAll('.tab').forEach(function (x) { x.setAttribute('aria-pressed', String(x === t)); });
+      render();
+    });
+  });
+
+  /* ---------- edit dialog ---------- */
+  var DEF_OPTS = { shoes: '38, 39, 40, 41, 42, 43, 44, 45', clothing: 'S, M, L, XL, XXL', watches: '' };
+  function setPrev(path) {
+    $('pPrev').innerHTML = path ? '<img src="' + esc(imgSrc(path)) + '" alt="" />' : 'ללא תמונה';
+    document.querySelectorAll('#repoImgs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.path === path)); });
+  }
+  function fillRepoImgs() {
+    var all = repoImages.map(function (f) { return f.path; }).concat(Object.keys(pending));
+    $('repoImgs').innerHTML = all.length ? all.map(function (p) {
+      return '<button type="button" data-path="' + esc(p) + '" aria-pressed="false" title="' + esc(p) + '"><img src="' + esc(pending[p] ? imgSrc(p) : 'https://raw.githubusercontent.com/' + cfg.repo + '/' + cfg.branch + '/' + enc(p)) + '" alt="' + esc(p) + '" loading="lazy" /></button>';
+    }).join('') : '<span class="hint">אין עדיין תמונות בריפו</span>';
+  }
+  function openEdit(i) {
+    editing = i; var isNew = i < 0;
+    var p = isNew ? { cat: filter === 'all' ? 'shoes' : filter, name: '', desc: '', price: '', opts: null, optLabel: '', tone: '#F4EDE0', img: '', hidden: false } : state.products[i];
+    $('dlgTitle').textContent = isNew ? 'מוצר חדש' : 'עריכת מוצר';
+    $('pName').value = p.name; $('pDesc').value = p.desc || ''; $('pCat').value = p.cat; $('pPrice').value = p.price;
+    $('pOptLabel').value = p.optLabel || (p.cat === 'watches' ? 'צבע' : 'מידה');
+    $('pOpts').value = p.opts ? p.opts.join(', ') : DEF_OPTS[p.cat];
+    $('pTone').value = /^#[0-9a-f]{6}$/i.test(p.tone) ? p.tone : '#F4EDE0';
+    $('pImg').value = p.img || ''; $('pVisible').checked = !p.hidden;
+    $('pDelete').classList.toggle('hidden', isNew);
+    fillRepoImgs(); setPrev(p.img);
+    $('dlg').showModal();
+  }
+  $('addBtn').addEventListener('click', function () { openEdit(-1); });
+  $('pCat').addEventListener('change', function () {
+    // suggest defaults only if the fields still hold another category's defaults
+    var o = $('pOpts').value.trim();
+    if (!o || Object.keys(DEF_OPTS).some(function (k) { return DEF_OPTS[k] === o; })) $('pOpts').value = DEF_OPTS[$('pCat').value];
+    var l = $('pOptLabel').value.trim();
+    if (!l || l === 'מידה' || l === 'צבע') $('pOptLabel').value = $('pCat').value === 'watches' ? 'צבע' : 'מידה';
+  });
+  $('pImg').addEventListener('input', function () { setPrev($('pImg').value.trim()); });
+  $('pClearImg').addEventListener('click', function () { $('pImg').value = ''; setPrev(''); });
+  $('repoImgs').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-path]'); if (!b) return;
+    $('pImg').value = b.dataset.path; setPrev(b.dataset.path);
+  });
+  $('pCancel').addEventListener('click', function () { $('dlg').close(); });
+  $('pDelete').addEventListener('click', function () {
+    if (!confirm('למחוק את "' + state.products[editing].name + '"?')) return;
+    state.products.splice(editing, 1); $('dlg').close(); render();
+  });
+
+  // Image upload: resize in the browser to keep the site fast
+  $('pFile').addEventListener('change', function () {
+    var f = this.files[0]; this.value = ''; if (!f) return;
+    var img = new Image(), url = URL.createObjectURL(f);
+    img.onload = function () {
+      var max = 1200, r = Math.min(1, max / Math.max(img.width, img.height));
+      var c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+      var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      var data = c.toDataURL('image/jpeg', 0.86).split(',')[1];
+      var base = slug(f.name.replace(/\.[^.]+$/, '')) || 'photo';
+      var path = 'images/' + base + '-' + Date.now().toString(36) + '.jpg';
+      pending[path] = { b64: data };
+      $('pImg').value = path; fillRepoImgs(); setPrev(path);
+      toast('התמונה תועלה עם הפרסום');
+    };
+    img.onerror = function () { toast('לא ניתן לקרוא את הקובץ', true); };
+    img.src = url;
+  });
+
+  $('pform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('pName').value.trim(), price = Number($('pPrice').value);
+    if (!name) { $('pName').focus(); return; }
+    if (!(price >= 0) || $('pPrice').value === '') { $('pPrice').focus(); return; }
+    var opts = $('pOpts').value.split(/[,،]/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var isNew = editing < 0, old = isNew ? {} : state.products[editing];
+    var id = old.id;
+    if (!id) {
+      id = slug(name) || 'item'; var base = id, n = 2;
+      while (state.products.some(function (p) { return p.id === id; })) id = base + '-' + (n++);
+    }
+    var p = { id: id, cat: $('pCat').value, name: name, desc: $('pDesc').value.trim(), price: price, opts: opts,
+      optLabel: $('pOptLabel').value.trim() || 'מידה', tone: $('pTone').value, img: $('pImg').value.trim(), hidden: !$('pVisible').checked };
+    if (!opts.length) { toast('נא להזין לפחות אפשרות אחת לבחירה (למשל מידה או צבע)', true); $('pOpts').focus(); return; }
+    if (isNew) state.products.push(p); else state.products[editing] = p;
+    $('dlg').close(); render();
+  });
+
+  /* ---------- publish ---------- */
+  function publish() {
+    var btn = $('saveBtn'); btn.disabled = true; btn.textContent = 'מפרסם...';
+    var used = {}; state.products.forEach(function (p) { if (p.img) used[p.img] = 1; });
+    var uploads = Object.keys(pending).filter(function (k) { return used[k]; });
+
+    var chain = Promise.resolve();
+    uploads.forEach(function (path) {
+      chain = chain.then(function () { return putFile(path, pending[path].b64, 'Add product image ' + path); });
+    });
+    chain = chain.then(function () {
+      var body = b64utf8(JSON.stringify({ products: state.products }, null, 2) + '\n');
+      return putFile('products.json', body, 'Update products via admin', state.sha);
+    }).then(function (res) {
+      state.sha = res.content.sha; state.orig = snapshot();
+      uploads.forEach(function (k) { delete pending[k]; });
+      repoImages = repoImages.concat(uploads.map(function (p) { return { name: p.split('/').pop(), path: p }; }));
+      render(); toast('פורסם! השינוי יופיע באתר בעוד כדקה');
+    }).catch(function (e) {
+      if (e.message === 'conflict') {
+        toast('הקובץ השתנה בינתיים בגיטהאב. מרעננים ומנסים שוב', true);
+        return api('/contents/products.json?ref=' + encodeURIComponent(cfg.branch)).then(function (f) { state.sha = f.sha; });
+      }
+      toast(e.message, true);
+    }).then(function () { btn.disabled = false; btn.textContent = 'פרסום באתר'; });
+    return chain;
+  }
+  $('saveBtn').addEventListener('click', publish);
+  $('discardBtn').addEventListener('click', function () {
+    if (!confirm('לבטל את כל השינויים שלא פורסמו?')) return;
+    state.products = JSON.parse(state.orig); pending = {}; render();
+  });
+  window.addEventListener('beforeunload', function (e) { if (cfg && dirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* ---------- boot ---------- */
+  var s = readSession();
+  if (s && s.token) { $('repo').value = s.repo; $('branch').value = s.branch; connect(s, true); }
+})();
+</script>
+</body>
+</html>

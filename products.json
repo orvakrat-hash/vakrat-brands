@@ -1,0 +1,205 @@
+{
+  "products": [
+    {
+      "id": "shoe-runner",
+      "cat": "shoes",
+      "name": "Vakrat Runner",
+      "desc": "סניקרס ריצה קלילות",
+      "price": 300,
+      "opts": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "optLabel": "מידה",
+      "tone": "#E9DCC6",
+      "img": "",
+      "hidden": false
+    },
+    {
+      "id": "shoe-urban",
+      "cat": "shoes",
+      "name": "Urban Low",
+      "desc": "סניקרס נמוכות ליום־יום",
+      "price": 300,
+      "opts": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "optLabel": "מידה",
+      "tone": "#DCE3EE",
+      "img": "",
+      "hidden": false
+    },
+    {
+      "id": "shoe-court",
+      "cat": "shoes",
+      "name": "Court Classic",
+      "desc": "קלאסיקה לבנה ונקייה",
+      "price": 300,
+      "opts": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "optLabel": "מידה",
+      "tone": "#F7E1DC",
+      "img": "",
+      "hidden": false
+    },
+    {
+      "id": "shoe-street",
+      "cat": "shoes",
+      "name": "Street High",
+      "desc": "סניקרס גבוהות",
+      "price": 300,
+      "opts": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "optLabel": "מידה",
+      "tone": "#E4E0D4",
+      "img": "",
+      "hidden": false
+    },
+    {
+      "id": "cl-hoodie",
+      "cat": "clothing",
+      "name": "Essential Hoodie",
+      "desc": "קפוצ׳ון כותנה עבה",
+      "price": 320,
+      "opts": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "optLabel": "מידה",
+      "tone": "#DCE3EE",
+      "img": "",
+      "hidden": false
+    },
+    {
+      "id": "cl-tee",
+      "cat": "clothing",
+      "name": "Oversize Tee",
+      "desc": "טישרט אוברסייז",
+      "price": 320,
+      "opts": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "optLabel": "מידה",
+      "tone": "#F7E1DC",
+      "img": "",
+      "hidden": false
+    },
+    {
+      "id": "cl-jacket",
+      "cat": "clothing",
+      "name": "Navy Bomber",
+      "desc": "ג׳קט בומבר",
+      "price": 320,
+      "opts": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "optLabel": "מידה",
+      "tone": "#E9DCC6",
+      "img": "",
+      "hidden": false
+    },
+    {
+      "id": "cl-cargo",
+      "cat": "clothing",
+      "name": "Cargo Pants",
+      "desc": "מכנסי דגמ״ח",
+      "price": 320,
+      "opts": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "optLabel": "מידה",
+      "tone": "#E4E0D4",
+      "img": "",
+      "hidden": false
+    },
+    {
+      "id": "w-chrono",
+      "cat": "watches",
+      "name": "Chrono Navy",
+      "desc": "שעון כרונוגרף",
+      "price": 700,
+      "opts": [
+        "כסוף",
+        "שחור"
+      ],
+      "optLabel": "צבע",
+      "tone": "#DCE3EE",
+      "img": "",
+      "hidden": false
+    },
+    {
+      "id": "w-minimal",
+      "cat": "watches",
+      "name": "Minimal Steel",
+      "desc": "שעון מינימליסטי",
+      "price": 700,
+      "opts": [
+        "כסוף",
+        "זהב"
+      ],
+      "optLabel": "צבע",
+      "tone": "#E4E0D4",
+      "img": "",
+      "hidden": false
+    },
+    {
+      "id": "w-classic",
+      "cat": "watches",
+      "name": "Classic Gold",
+      "desc": "שעון קלאסי",
+      "price": 700,
+      "opts": [
+        "זהב",
+        "רוז גולד"
+      ],
+      "optLabel": "צבע",
+      "tone": "#F7E1DC",
+      "img": "",
+      "hidden": false
+    }
+  ]
+}
