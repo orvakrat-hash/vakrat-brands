@@ -13,7 +13,8 @@
         "42",
         "43",
         "44",
-        "45"
+        "45",
+        "46"
       ]
     },
     {
@@ -34,17 +35,17 @@
       "label": "שעונים",
       "art": "watch",
       "optLabel": "צבע",
-      "opts": [
-        "כסוף",
-        "שחור"
-      ]
+      "opts": []
     }
   ],
   "settings": {
     "shipPickup": 20,
     "shipHome": 50
   },
-  "texts": {},
+  "texts": {
+    "hero.card1price": "משלוח חינם בקנייה של 400 שקלים ומעלה",
+    "marq.b": "משלוחים לכל הארץ"
+  },
   "products": [
     {
       "id": "shoe-runner",
