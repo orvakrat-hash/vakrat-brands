@@ -102,6 +102,9 @@
     .radio-card { border: 1.5px solid rgba(20,33,61,.15); transition: all .2s ease; cursor: pointer; }
     .radio-card:has(input:checked) { border-color: #14213D; background: #fff; box-shadow: inset 0 0 0 1px #14213D; }
 
+    #siteHeader.over-hero { color: #F4EDE0; }
+    #siteHeader.over-hero #cartBtn:hover, #siteHeader.over-hero #menuBtn:hover { background: rgba(244,237,224,.14); }
+    #mobileMenu { color: #14213D; }
     :focus-visible { outline: 2.5px solid #FF6B5B; outline-offset: 3px; }
     .marquee { animation: marquee 28s linear infinite; }
     @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(50%); } }
@@ -156,17 +159,22 @@
   <main id="top">
 
     <!-- ============ Hero ============ -->
-    <section data-tg="עמוד הבית" class="relative overflow-hidden pt-28 sm:pt-36 pb-16 sm:pb-24">
-      <div class="absolute -top-32 -start-32 w-[420px] h-[420px] rounded-full bg-coral/20 blur-3xl" aria-hidden="true"></div>
-      <div class="absolute top-40 -end-40 w-[380px] h-[380px] rounded-full bg-navy/10 blur-3xl" aria-hidden="true"></div>
+    <section data-tg="עמוד הבית" class="hero relative overflow-hidden flex items-center min-h-[92svh] lg:min-h-[88vh] pt-28 sm:pt-32 pb-14 sm:pb-20 text-cream">
+      <!-- רקע: מניחים קובץ hero.jpg בתיקייה הראשית. בלעדיו מוצג רקע כחול כהה -->
+      <div class="absolute inset-0 bg-navy" aria-hidden="true">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('hero.jpg')"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-navy/70 via-navy/50 to-navy/85"></div>
+        <div class="absolute inset-0 bg-gradient-to-l from-navy/60 via-transparent to-transparent"></div>
+        <div class="absolute -top-32 -start-32 w-[420px] h-[420px] rounded-full bg-coral/15 blur-3xl"></div>
+      </div>
 
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-7">
-          <p class="hero-in inline-flex items-center gap-2 bg-white/70 border border-navy/10 rounded-full px-4 py-1.5 text-sm font-display font-medium mb-7">
+      <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="max-w-3xl">
+          <p class="hero-in inline-flex items-center gap-2 bg-cream/10 backdrop-blur-sm border border-cream/25 rounded-full px-4 py-1.5 text-sm font-display font-medium mb-7">
             <span class="w-2 h-2 rounded-full bg-coral"></span>
             <span data-t="hero.badge" data-tl="תג מעל הכותרת">הקולקציה החדשה כבר באתר</span>
           </p>
-          <h1 class="hero-in d1 font-display font-black text-[2.6rem] leading-[1.08] sm:text-6xl lg:text-7xl tracking-tight mb-6">
+          <h1 class="hero-in d1 font-display font-black text-[2.6rem] leading-[1.08] sm:text-6xl lg:text-7xl tracking-tight mb-6 text-cream [text-shadow:0_2px_24px_rgba(0,0,0,.35)]">
             <span data-t="hero.title1" data-tl="כותרת ראשית, חלק 1">לא צריך לקרוע את הכיס</span>
             <span class="relative inline-block">
               <span data-t="hero.title2" data-tl="כותרת ראשית, חלק 2 (עם קו תחתון)">בשביל להתלבש</span>
@@ -174,48 +182,59 @@
             </span>
             <span data-t="hero.title3" data-tl="כותרת ראשית, חלק 3">בסטייל</span>
           </h1>
-          <p data-t="hero.sub" data-tl="תת־כותרת" data-tm class="hero-in d2 text-lg sm:text-xl text-navy-soft leading-relaxed max-w-xl mb-9">
+          <p data-t="hero.sub" data-tl="תת־כותרת" data-tm class="hero-in d2 text-lg sm:text-xl text-cream/90 leading-relaxed max-w-xl mb-9 [text-shadow:0_1px_16px_rgba(0,0,0,.35)]">
             זה הזמן לשדרג את הסטייל שלך עם הבגדים, הנעליים והשעונים הכי טרנדיים היום
           </p>
-          <div class="hero-in d3 flex flex-col sm:flex-row gap-3">
-            <a href="#shop" class="group inline-flex justify-center items-center gap-2 bg-coral hover:bg-coral-dark text-navy font-display font-bold text-lg px-8 py-4 rounded-full transition-colors shadow-[0_12px_30px_-10px_rgba(255,107,91,.7)]">
+          <div class="hero-in d3 flex flex-col sm:flex-row gap-3 mb-10">
+            <a href="#shop" class="group inline-flex justify-center items-center gap-2 bg-coral hover:bg-coral-dark text-navy font-display font-bold text-lg px-8 py-4 rounded-full transition-colors shadow-[0_12px_30px_-10px_rgba(255,107,91,.8)]">
               <span data-t="hero.cta1" data-tl="כפתור ראשי">לקטלוג המלא</span>
               <i data-lucide="arrow-left" class="w-5 h-5 transition-transform group-hover:-translate-x-1" aria-hidden="true"></i>
             </a>
-            <a href="#shop" data-cat="shoes" class="nav-cat inline-flex justify-center items-center gap-2 border-2 border-navy/80 hover:bg-navy hover:text-cream font-display font-bold text-lg px-8 py-4 rounded-full transition-colors">
+            <a href="#shop" data-cat="shoes" class="nav-cat inline-flex justify-center items-center gap-2 border-2 border-cream/90 text-cream hover:bg-cream hover:text-navy font-display font-bold text-lg px-8 py-4 rounded-full transition-colors backdrop-blur-sm">
               <span data-t="hero.cta2" data-tl="כפתור משני">כל הנעליים ב־300 ₪</span>
             </a>
           </div>
-        </div>
-
-        <!-- Hero visual -->
-        <div class="lg:col-span-5 relative h-[340px] sm:h-[420px]" aria-hidden="true">
-          <div class="hero-in d2 absolute inset-x-6 sm:inset-x-10 top-0 bottom-6 rounded-[2.5rem] bg-navy overflow-hidden">
-            <div class="absolute inset-0 opacity-30" style="background: radial-gradient(60% 50% at 30% 20%, #FF6B5B 0%, transparent 60%);"></div>
-            <div class="absolute inset-0 flex items-center justify-center">
-              <div class="float w-56 sm:w-64 text-cream" data-art="shoe"></div>
+          <div class="hero-in d3 flex flex-wrap gap-3">
+            <div class="bg-cream/10 backdrop-blur-md border border-cream/25 rounded-2xl px-4 py-3">
+              <p data-t="hero.card1" data-tl="כרטיס צף, שורה עליונה" class="text-xs text-cream/80">כל הנעליים</p>
+              <p data-t="hero.card1price" data-tl="כרטיס צף, מחיר" class="font-display font-black text-xl sm:text-2xl">300 ₪</p>
             </div>
-            <p class="absolute bottom-6 inset-x-0 text-center font-display font-black text-cream/90 text-sm tracking-[0.3em]" dir="ltr">VAKRAT BRANDS</p>
-          </div>
-          <div class="hero-in d3 absolute top-6 start-0 bg-cream rounded-2xl shadow-xl px-4 py-3 border border-navy/10">
-            <p data-t="hero.card1" data-tl="כרטיס צף, שורה עליונה" class="text-xs text-navy-soft">כל הנעליים</p>
-            <p data-t="hero.card1price" data-tl="כרטיס צף, מחיר" class="font-display font-black text-2xl">300 ₪</p>
-          </div>
-          <div class="hero-in d3 absolute bottom-0 end-0 bg-coral rounded-2xl shadow-xl px-4 py-3 flex items-center gap-2">
-            <div class="w-8 text-navy" data-art="watch"></div>
-            <p data-t="hero.card2" data-tl="כרטיס צף שני" class="font-display font-bold text-navy text-sm">שעונים חדשים</p>
+            <div class="bg-coral rounded-2xl px-4 py-3 flex items-center">
+              <p data-t="hero.card2" data-tl="כרטיס צף שני" class="font-display font-bold text-navy text-sm sm:text-base">שעונים חדשים</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============ Marquee ============ -->
-    <div data-tg="פס רץ" class="bg-navy text-cream py-4 overflow-hidden" aria-hidden="true">
+    <div data-tg="פס רץ" class="bg-coral text-navy py-4 overflow-hidden" aria-hidden="true">
       <div class="marquee flex gap-10 whitespace-nowrap font-display font-bold text-lg w-max">
-        <div class="flex gap-10"><span class="mq-cats" style="display:contents"></span><span data-t="marq.a" data-tl="פס רץ, משפט 1">תשלום בביט או במזומן</span><span class="text-coral">●</span><span data-t="marq.b" data-tl="פס רץ, משפט 2">משלוח לכל הארץ</span><span class="text-coral">●</span></div>
-        <div class="flex gap-10"><span class="mq-cats" style="display:contents"></span><span data-t="marq.a" data-tl="פס רץ, משפט 1">תשלום בביט או במזומן</span><span class="text-coral">●</span><span data-t="marq.b" data-tl="פס רץ, משפט 2">משלוח לכל הארץ</span><span class="text-coral">●</span></div>
+        <div class="flex gap-10"><span class="mq-cats" style="display:contents"></span><span data-t="marq.a" data-tl="פס רץ, משפט 1">תשלום בביט או במזומן</span><span class="text-navy/60">●</span><span data-t="marq.b" data-tl="פס רץ, משפט 2">משלוח לכל הארץ</span><span class="text-navy/60">●</span></div>
+        <div class="flex gap-10"><span class="mq-cats" style="display:contents"></span><span data-t="marq.a" data-tl="פס רץ, משפט 1">תשלום בביט או במזומן</span><span class="text-navy/60">●</span><span data-t="marq.b" data-tl="פס רץ, משפט 2">משלוח לכל הארץ</span><span class="text-navy/60">●</span></div>
       </div>
     </div>
+
+    <!-- ============ About ============ -->
+    <section id="about" data-tg="קצת עלינו" class="py-20 sm:py-28 bg-navy text-cream scroll-mt-20 relative overflow-hidden">
+      <div class="absolute -bottom-40 -start-40 w-[480px] h-[480px] rounded-full bg-coral/20 blur-3xl" aria-hidden="true"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="reveal lg:col-span-4">
+          <p data-t="about.eyebrow" data-tl="כותרת קטנה" class="text-coral font-display font-bold text-sm mb-3">קצת עלינו</p>
+          <h2 class="font-display font-black text-4xl sm:text-5xl tracking-tight leading-tight"><span data-t="about.title" data-tl="כותרת, לפני שם המותג">הסיפור של</span><br /><span dir="ltr">Vakrat Brands</span></h2>
+        </div>
+        <div class="reveal lg:col-span-8">
+          <p data-t="about.body" data-tl="הטקסט המלא" data-tm class="text-xl sm:text-2xl leading-relaxed text-cream/90">
+            אנחנו עסק קטן ומתפתח שנבנה מתוך אהבה לסטייל ורצון להביא ללקוחות שלנו מוצרים איכותיים במחירים מעולים. אנחנו עדיין בתחילת הדרך, אבל עובדים כל יום כדי לגדול, להשתפר ולבנות לעצמנו שם בתחום. מבחינתנו, כל לקוח הוא חלק מהדרך שלנו – ולכן אנחנו שמים דגש על שירות אישי, אמינות וחוויית קנייה טובה.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <span class="inline-flex items-center gap-2 border border-cream/20 rounded-full px-4 py-2"><i data-lucide="heart-handshake" class="w-4 h-4 text-coral" aria-hidden="true"></i><span data-t="about.c1" data-tl="תגית 1">שירות אישי</span></span>
+            <span class="inline-flex items-center gap-2 border border-cream/20 rounded-full px-4 py-2"><i data-lucide="shield-check" class="w-4 h-4 text-coral" aria-hidden="true"></i><span data-t="about.c2" data-tl="תגית 2">אמינות</span></span>
+            <span class="inline-flex items-center gap-2 border border-cream/20 rounded-full px-4 py-2"><i data-lucide="sparkles" class="w-4 h-4 text-coral" aria-hidden="true"></i><span data-t="about.c3" data-tl="תגית 3">חוויית קנייה טובה</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ============ Shop ============ -->
     <section id="shop" data-tg="קטלוג" class="py-20 sm:py-28 scroll-mt-20">
@@ -261,26 +280,6 @@
       </div>
     </section>
 
-    <!-- ============ About ============ -->
-    <section id="about" data-tg="קצת עלינו" class="py-20 sm:py-28 bg-navy text-cream scroll-mt-20 relative overflow-hidden">
-      <div class="absolute -bottom-40 -start-40 w-[480px] h-[480px] rounded-full bg-coral/20 blur-3xl" aria-hidden="true"></div>
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
-        <div class="reveal lg:col-span-4">
-          <p data-t="about.eyebrow" data-tl="כותרת קטנה" class="text-coral font-display font-bold text-sm mb-3">קצת עלינו</p>
-          <h2 class="font-display font-black text-4xl sm:text-5xl tracking-tight leading-tight"><span data-t="about.title" data-tl="כותרת, לפני שם המותג">הסיפור של</span><br /><span dir="ltr">Vakrat Brands</span></h2>
-        </div>
-        <div class="reveal lg:col-span-8">
-          <p data-t="about.body" data-tl="הטקסט המלא" data-tm class="text-xl sm:text-2xl leading-relaxed text-cream/90">
-            אנחנו עסק קטן ומתפתח שנבנה מתוך אהבה לסטייל ורצון להביא ללקוחות שלנו מוצרים איכותיים במחירים מעולים. אנחנו עדיין בתחילת הדרך, אבל עובדים כל יום כדי לגדול, להשתפר ולבנות לעצמנו שם בתחום. מבחינתנו, כל לקוח הוא חלק מהדרך שלנו – ולכן אנחנו שמים דגש על שירות אישי, אמינות וחוויית קנייה טובה.
-          </p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <span class="inline-flex items-center gap-2 border border-cream/20 rounded-full px-4 py-2"><i data-lucide="heart-handshake" class="w-4 h-4 text-coral" aria-hidden="true"></i><span data-t="about.c1" data-tl="תגית 1">שירות אישי</span></span>
-            <span class="inline-flex items-center gap-2 border border-cream/20 rounded-full px-4 py-2"><i data-lucide="shield-check" class="w-4 h-4 text-coral" aria-hidden="true"></i><span data-t="about.c2" data-tl="תגית 2">אמינות</span></span>
-            <span class="inline-flex items-center gap-2 border border-cream/20 rounded-full px-4 py-2"><i data-lucide="sparkles" class="w-4 h-4 text-coral" aria-hidden="true"></i><span data-t="about.c3" data-tl="תגית 3">חוויית קנייה טובה</span></span>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- ============ Footer ============ -->
@@ -736,7 +735,7 @@
       chips.appendChild(b);
     });
     document.querySelectorAll('.mq-cats').forEach(function (m) {
-      m.innerHTML = CATEGORIES.map(function (c) { return '<span>' + esc(c.label) + '</span><span class="text-coral">●</span>'; }).join('');
+      m.innerHTML = CATEGORIES.map(function (c) { return '<span>' + esc(c.label) + '</span><span class="text-navy/60">●</span>'; }).join('');
     });
   }
   function applyTexts() {
@@ -771,6 +770,7 @@
       header.classList.toggle('bg-cream/90', s);
       header.classList.toggle('backdrop-blur-md', s);
       header.classList.toggle('shadow-[0_1px_0_rgba(20,33,61,0.08)]', s);
+      header.classList.toggle('over-hero', !s && $('mobileMenu').classList.contains('hidden'));
     }
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -780,7 +780,7 @@
       menu.classList.toggle('hidden', !open);
       menuBtn.setAttribute('aria-expanded', String(open));
       menuBtn.setAttribute('aria-label', open ? 'סגירת תפריט' : 'פתיחת תפריט');
-      if (open) header.classList.add('bg-cream/90', 'backdrop-blur-md'); else onScroll();
+      if (open) { header.classList.add('bg-cream/90', 'backdrop-blur-md'); header.classList.remove('over-hero'); } else onScroll();
     }
     menuBtn.addEventListener('click', function () { setMenu(menu.classList.contains('hidden')); });
     document.querySelectorAll('.mobile-link').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
