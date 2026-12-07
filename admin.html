@@ -84,6 +84,12 @@
     .crow label { margin:0 0 4px; font-size:12px; }
     .crow .acts { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
     @media (max-width:820px) { .crow { grid-template-columns:1fr 1fr; } .crow .acts { grid-column:1/-1; } }
+    .hprev { position:relative; margin-top:14px; border-radius:18px; overflow:hidden; aspect-ratio:16/9; background:var(--navy) center/cover no-repeat; display:flex; align-items:center; justify-content:center; color:var(--cream); text-align:center; }
+    .hprev::before { content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(20,33,61,.7), rgba(20,33,61,.5), rgba(20,33,61,.85)); }
+    .hprev > span { position:relative; font-size:14px; opacity:.85; padding:8px; }
+    .hprev .hov { position:absolute; inset-inline:0; bottom:14px; padding:0 16px; display:flex; flex-direction:column; gap:2px; }
+    .hprev .hov small { opacity:.85; font-size:12px; }
+    .hprev.has > span { display:none; }
     :focus-visible { outline:2.5px solid var(--coral); outline-offset:2px; }
   </style>
 </head>
@@ -132,6 +138,7 @@
       <button class="mt" role="tab" data-p="products" aria-selected="true">מוצרים</button>
       <button class="mt" role="tab" data-p="cats" aria-selected="false">קטגוריות</button>
       <button class="mt" role="tab" data-p="texts" aria-selected="false">טקסטים באתר</button>
+      <button class="mt" role="tab" data-p="hero" aria-selected="false">תמונת רקע</button>
       <button class="mt" role="tab" data-p="ship" aria-selected="false">משלוח</button>
     </div>
 
@@ -155,6 +162,26 @@
     <div id="panel-texts" class="hidden">
       <p class="hint" style="margin:16px 0 0">שינוי כאן מחליף את הכיתוב באתר. שדה ריק או זהה לברירת המחדל חוזר לטקסט המקורי.</p>
       <div id="textList"></div>
+    </div>
+
+    <div id="panel-hero" class="hidden">
+      <div class="card" style="margin-top:16px;max-width:760px">
+        <h2 style="margin:0 0 4px;font-weight:900;font-size:20px">תמונת הרקע של עמוד הפתיחה</h2>
+        <p class="hint">בוחרים תמונה מהמחשב או מהטלפון. היא מוקטנת אוטומטית ונשמרת בריפו בשם <span dir="ltr">hero.jpg</span>, והתמונה הקודמת מוחלפת. מומלצת תמונה לרוחב.</p>
+        <div id="heroPrev" class="hprev"><span id="heroPrevEmpty">ללא תמונה, מוצג רקע כחול כהה</span>
+          <div class="hov"><b>כותרת לדוגמה</b><small>כך יראה הטקסט מעל התמונה</small></div>
+        </div>
+        <p id="heroInfo" class="hint"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <label class="btn btn-primary" style="margin:0;cursor:pointer;display:inline-block;font-size:15px">
+            בחירת תמונה
+            <input id="heroFile" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button id="heroRemove" type="button" class="btn btn-ghost">הסרת תמונה</button>
+          <button id="heroUndo" type="button" class="btn btn-ghost hidden">ביטול ההחלפה</button>
+        </div>
+        <p class="hint">אחרי הבחירה לוחצים על "פרסום באתר" בתחתית המסך.</p>
+      </div>
     </div>
 
     <div id="panel-ship" class="hidden">
@@ -263,7 +290,7 @@
   ];
 
   var cfg = null;
-  var state = { products: [], categories: [], texts: {}, settings: { shipPickup: 20, shipHome: 50 }, sha: null, orig: '' };
+  var state = { products: [], categories: [], texts: {}, settings: { shipPickup: 20, shipHome: 50, heroOn: true, heroV: 0 }, sha: null, orig: '' };
   var textDefs = [];         // [{key,label,group,def,multi}] parsed from index.html
   var textsErr = '';
   var repoImages = [];
@@ -271,6 +298,7 @@
   var filter = 'all';
   var editing = null;
   var panel = 'products';
+  var pendingHero = null;    // {b64, w, h, kb} waiting to be published as hero.jpg
 
   /* ---------- helpers ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
@@ -285,7 +313,7 @@
   function imgSrc(p) { return pending[p] ? 'data:image/jpeg;base64,' + pending[p].b64 : p; }
   function payload() { return { categories: state.categories, settings: state.settings, texts: state.texts, products: state.products }; }
   function snapshot() { return JSON.stringify(payload()); }
-  function dirty() { return snapshot() !== state.orig; }
+  function dirty() { return !!pendingHero || snapshot() !== state.orig; }
   function updateDirty() { $('dirty').classList.toggle('hidden', !dirty()); }
   function catById(id) { for (var i = 0; i < state.categories.length; i++) if (state.categories[i].id === id) return state.categories[i]; return null; }
   function catLabel(id) { var c = catById(id); return c ? c.label : id; }
@@ -331,7 +359,7 @@
       state.products = Array.isArray(d.products) ? d.products : [];
       state.categories = (Array.isArray(d.categories) && d.categories.length) ? d.categories : JSON.parse(JSON.stringify(DEF_CATS));
       state.texts = (d.texts && typeof d.texts === 'object') ? d.texts : {};
-      state.settings = Object.assign({ shipPickup: 20, shipHome: 50 }, d.settings || {});
+      state.settings = Object.assign({ shipPickup: 20, shipHome: 50, heroOn: true, heroV: 0 }, d.settings || {});
     }, function (e) {
       if (/לא נמצא/.test(e.message)) { state.sha = null; state.products = []; state.categories = JSON.parse(JSON.stringify(DEF_CATS)); return; }
       throw e;
@@ -388,10 +416,11 @@
   function showPanel(p) {
     panel = p;
     document.querySelectorAll('.mt').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.p === p)); });
-    ['products', 'cats', 'texts', 'ship'].forEach(function (k) { $('panel-' + k).classList.toggle('hidden', k !== p); });
+    ['products', 'cats', 'texts', 'hero', 'ship'].forEach(function (k) { $('panel-' + k).classList.toggle('hidden', k !== p); });
     if (p === 'products') { renderTabs(); render(); }
     if (p === 'cats') renderCats();
     if (p === 'texts') renderTexts();
+    if (p === 'hero') renderHero();
     if (p === 'ship') { $('sPickup').value = state.settings.shipPickup; $('sHome').value = state.settings.shipHome; }
   }
   document.querySelectorAll('.mt').forEach(function (b) { b.addEventListener('click', function () { showPanel(b.dataset.p); }); });
@@ -606,6 +635,45 @@
     var f = b.closest('.tf').querySelector('[data-k]'); f.value = defOf(k); b.classList.add('hidden'); updateDirty();
   });
 
+
+  /* ---------- hero background image ---------- */
+  function renderHero() {
+    var box = $('heroPrev'), info = $('heroInfo'), url = '';
+    if (pendingHero) { url = 'data:image/jpeg;base64,' + pendingHero.b64; info.textContent = 'תמונה חדשה ממתינה לפרסום · ' + pendingHero.w + '×' + pendingHero.h + ' · ' + pendingHero.kb + 'KB'; }
+    else if (state.settings.heroOn !== false) { url = 'https://raw.githubusercontent.com/' + cfg.repo + '/' + cfg.branch + '/hero.jpg?v=' + (state.settings.heroV || 0); info.textContent = 'התמונה הנוכחית באתר. אם אין בריפו קובץ hero.jpg, יוצג רקע כחול.'; }
+    else info.textContent = 'כרגע מוצג רקע כחול כהה, בלי תמונה.';
+    box.style.backgroundImage = url ? 'url("' + url + '")' : 'none';
+    box.classList.toggle('has', !!url);
+    $('heroUndo').classList.toggle('hidden', !pendingHero);
+    $('heroRemove').classList.toggle('hidden', !pendingHero && state.settings.heroOn === false);
+    updateDirty();
+  }
+  function toJpeg(img, maxSide) {
+    var r = Math.min(1, maxSide / Math.max(img.width, img.height));
+    var c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+    var ctx = c.getContext('2d'); ctx.fillStyle = '#14213D'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+    var q = 0.82, d = c.toDataURL('image/jpeg', q);
+    while (d.length * 0.75 > 450 * 1024 && q > 0.5) { q -= 0.08; d = c.toDataURL('image/jpeg', q); }
+    return { b64: d.split(',')[1], w: c.width, h: c.height, kb: Math.round(d.length * 0.75 / 1024) };
+  }
+  $('heroFile').addEventListener('change', function () {
+    var f = this.files[0]; this.value = ''; if (!f) return;
+    var img = new Image(), url = URL.createObjectURL(f);
+    img.onload = function () {
+      URL.revokeObjectURL(url);
+      var out = toJpeg(img, 1920);
+      if (out.kb > 600) out = toJpeg(img, 1400);
+      pendingHero = out; renderHero(); toast('התמונה נבחרה. לחצו על "פרסום באתר"');
+    };
+    img.onerror = function () { toast('לא ניתן לקרוא את הקובץ', true); };
+    img.src = url;
+  });
+  $('heroRemove').addEventListener('click', function () {
+    if (!confirm('להסיר את תמונת הרקע ולהציג רקע כחול?')) return;
+    pendingHero = null; state.settings.heroOn = false; renderHero();
+  });
+  $('heroUndo').addEventListener('click', function () { pendingHero = null; renderHero(); });
+
   /* ---------- shipping ---------- */
   function bindShip(id, key) {
     $(id).addEventListener('input', function () { var v = this.value; state.settings[key] = v === '' ? '' : Number(v); updateDirty(); });
@@ -620,13 +688,22 @@
     var uploads = Object.keys(pending).filter(function (k) { return used[k]; });
     var chain = Promise.resolve();
     uploads.forEach(function (path) { chain = chain.then(function () { return putFile(path, pending[path].b64, 'Add product image ' + path); }); });
+    var heroDone = null;
+    if (pendingHero) {
+      var ph = pendingHero;
+      chain = chain.then(function () { return api('/contents/hero.jpg' + ref()).then(function (f) { return f.sha; }, function () { return null; }); })
+        .then(function (hs) { return putFile('hero.jpg', ph.b64, 'Update hero background image', hs); })
+        .then(function () { heroDone = ph; state.settings.heroOn = true; state.settings.heroV = Date.now(); });
+    }
     chain = chain.then(function () {
       var body = b64utf8(JSON.stringify(payload(), null, 2) + '\n');
       return putFile('products.json', body, 'Update products via admin', state.sha);
     }).then(function (res) {
       state.sha = res.content.sha; state.orig = snapshot();
+      if (heroDone && pendingHero === heroDone) pendingHero = null;
       uploads.forEach(function (k) { delete pending[k]; });
       repoImages = repoImages.concat(uploads.map(function (p) { return { name: p.split('/').pop(), path: p }; }));
+      if (panel === 'hero') renderHero();
       updateDirty(); toast('פורסם! השינוי יופיע באתר בעוד כדקה');
     }).catch(function (e) {
       if (e.message === 'conflict') {
@@ -641,7 +718,7 @@
   $('discardBtn').addEventListener('click', function () {
     if (!confirm('לבטל את כל השינויים שלא פורסמו?')) return;
     var d = JSON.parse(state.orig);
-    state.products = d.products; state.categories = d.categories; state.texts = d.texts; state.settings = d.settings; pending = {};
+    state.products = d.products; state.categories = d.categories; state.texts = d.texts; state.settings = d.settings; pending = {}; pendingHero = null;
     renderAll();
   });
   window.addEventListener('beforeunload', function (e) { if (cfg && dirty()) { e.preventDefault(); e.returnValue = ''; } });

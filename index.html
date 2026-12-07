@@ -162,7 +162,7 @@
     <section data-tg="עמוד הבית" class="hero relative overflow-hidden flex items-center min-h-[92svh] lg:min-h-[88vh] pt-28 sm:pt-32 pb-14 sm:pb-20 text-cream">
       <!-- רקע: מניחים קובץ hero.jpg בתיקייה הראשית. בלעדיו מוצג רקע כחול כהה -->
       <div class="absolute inset-0 bg-navy" aria-hidden="true">
-        <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('hero.jpg')"></div>
+        <div id="heroBg" class="absolute inset-0 bg-cover bg-center" style="background-image:url('hero.jpg')"></div>
         <div class="absolute inset-0 bg-gradient-to-b from-navy/70 via-navy/50 to-navy/85"></div>
         <div class="absolute inset-0 bg-gradient-to-l from-navy/60 via-transparent to-transparent"></div>
         <div class="absolute -top-32 -start-32 w-[420px] h-[420px] rounded-full bg-coral/15 blur-3xl"></div>
@@ -496,6 +496,7 @@
     { id: 'watches',  label: 'שעונים', art: 'watch', optLabel: 'צבע',  opts: ['כסוף','שחור'] }
   ];
   var TEXTS = {};
+  var HERO = { on: true, v: 0 };   /* תמונת הרקע hero.jpg (מנוהלת דרך admin.html) */
 
   var PRODUCTS = [
     { id: 'shoe-runner',  cat: 'shoes',    name: 'Vakrat Runner',      desc: 'סניקרס ריצה קלילות',     price: SHOE_PRICE, opts: SHOE_SIZES, optLabel: 'מידה', tone: '#E9DCC6', img: '' },
@@ -755,6 +756,8 @@
   /* ---------- Init ---------- */
   function boot() {
     buildCats(); applyTexts(); applyShipPrices();
+    var hb = $('heroBg');
+    if (hb) { if (!HERO.on) hb.style.backgroundImage = 'none'; else if (HERO.v) hb.style.backgroundImage = "url('hero.jpg?v=" + HERO.v + "')"; }
     mountLogo();
     document.querySelectorAll('[data-art]').forEach(function (el) { el.innerHTML = ART[el.dataset.art]; });
     load();
@@ -912,6 +915,7 @@
         }
         if (d && d.texts && typeof d.texts === 'object') TEXTS = d.texts;
         if (d && d.settings) {
+          HERO.on = d.settings.heroOn !== false; HERO.v = Number(d.settings.heroV) || 0;
           var sp = Number(d.settings.shipPickup), sh = Number(d.settings.shipHome);
           if (sp >= 0 && d.settings.shipPickup !== '' && d.settings.shipPickup != null) SHIPPING.pickup.price = sp;
           if (sh >= 0 && d.settings.shipHome !== '' && d.settings.shipHome != null) SHIPPING.home.price = sh;
