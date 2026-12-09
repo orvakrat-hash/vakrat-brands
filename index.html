@@ -974,6 +974,12 @@
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
         .then(function (res) { if (!res.ok) throw new Error('bad'); })
         .then(function () {
+          var st = SETTINGS || {};
+          if (st.ejsService && st.ejsTemplate && st.ejsKey) {
+            fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ service_id: st.ejsService, template_id: st.ejsTemplate, user_id: st.ejsKey, template_params: {
+                to_email: email, to_name: name, order_id: orderId, items: orderLines().join('\n'), shipping: sh.label + ' (' + fmt(sh.price) + ')', total: fmt(s + sh.price), payment: pay, phone: phone } }) }).catch(function () {});
+          }
           $('doneOrderId').textContent = orderId;
           $('doneItems').innerHTML = $('summaryItems').innerHTML;
           $('doneShipLabel').textContent = sh.label;

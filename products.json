@@ -45,7 +45,12 @@
     "heroV": 1796644081814,
     "promoOn": true,
     "promoText": "משלוחים לכל הארץ · תשלום בביט או במזומן",
-    "promoLink": ""
+    "promoLink": "",
+    "waOn": true,
+    "waNumber": "0552756710",
+    "ejsService": "",
+    "ejsTemplate": "",
+    "ejsKey": ""
   },
   "texts": {
     "hero.card1price": "משלוח חינם בקנייה של 400 שקלים ומעלה",
