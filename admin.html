@@ -246,7 +246,7 @@
       </div>
       <div class="sec">
         <h2 style="margin:0 0 4px;font-weight:900;font-size:20px">אימייל אישור ללקוח</h2>
-        <p class="hint">ההזמנה תמיד נשלחת אליכם במייל דרך Formspree. כדי שגם הלקוח יקבל אישור, פתחו חשבון חינמי ב־emailjs.com, צרו שירות מייל ותבנית, והדביקו כאן את שלושת הערכים. בתבנית משתמשים ב: {{to_email}} {{to_name}} {{order_id}} {{items}} {{shipping}} {{total}} {{payment}} {{phone}}. אם השדות ריקים, לא נשלח מייל ללקוח.</p>
+        <p class="hint">ההזמנה תמיד נשלחת אליכם במייל דרך Formspree. כדי שגם הלקוח יקבל אישור, פתחו חשבון חינמי ב־emailjs.com, צרו שירות מייל ותבנית, והדביקו כאן את שלושת הערכים. בתבנית משתמשים ב: {{to_email}} {{to_name}} {{order_id}} {{items}} {{shipping}} {{total}} {{payment}} {{phone}} {{address}}. אם השדות ריקים, לא נשלח מייל ללקוח.</p>
         <label for="ejsService">Service ID</label>
         <input id="ejsService" class="field" dir="ltr" />
         <label for="ejsTemplate">Template ID</label>
@@ -531,7 +531,7 @@
       state.products = Array.isArray(d.products) ? d.products : [];
       state.categories = (Array.isArray(d.categories) && d.categories.length) ? d.categories : JSON.parse(JSON.stringify(DEF_CATS));
       state.texts = (d.texts && typeof d.texts === 'object') ? d.texts : {};
-      state.settings = Object.assign({ shipPickup: 20, shipHome: 50, heroOn: true, heroV: 0, promoOn: true, promoText: DEF_PROMO, promoLink: '', waOn: true, waNumber: '0552756710', ejsService: '', ejsTemplate: '', ejsKey: '' }, d.settings || {});
+      state.settings = Object.assign({ shipPickup: 20, shipHome: 50, heroOn: true, heroV: 0, promoOn: true, promoText: DEF_PROMO, promoLink: '', waOn: true, waNumber: '0553756710', ejsService: '', ejsTemplate: '', ejsKey: '' }, d.settings || {});
       state.videos = Array.isArray(d.videos) ? d.videos : []; state.reviews = Array.isArray(d.reviews) ? d.reviews : []; state.faq = Array.isArray(d.faq) ? d.faq : [];
     }, function (e) {
       if (/לא נמצא/.test(e.message)) { state.sha = null; state.products = []; state.categories = JSON.parse(JSON.stringify(DEF_CATS)); return; }

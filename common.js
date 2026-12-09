@@ -73,10 +73,11 @@
 
   VB.applyWa = function (settings) {
     var on = !settings || settings.waOn !== false;
-    var num = String((settings && settings.waNumber) || '972552756710').replace(/\D/g, '');
+    var num = String((settings && settings.waNumber) || '972553756710').replace(/\D/g, '');
     if (num.charAt(0) === '0') num = '972' + num.slice(1);
     var a = document.getElementById('waFloat');
-    if (!on || !num) { if (a) a.remove(); return; }
+    if (!num) { if (a) a.remove(); return; }
+    if (!on) { if (a) a.remove(); Array.prototype.forEach.call(document.querySelectorAll('a[data-wa]'), function (x) { x.href = 'https://wa.me/' + num; }); return; }
     if (!a) {
       a = document.createElement('a'); a.id = 'waFloat'; a.target = '_blank'; a.rel = 'noopener';
       a.setAttribute('aria-label', 'שיחה בוואטסאפ');
@@ -85,6 +86,7 @@
       document.body.appendChild(a);
     }
     a.href = 'https://wa.me/' + num;
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-wa]'), function (x) { x.href = a.href; });
   };
 
   VB.applyPromo = function (settings) {

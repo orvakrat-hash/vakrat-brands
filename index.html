@@ -346,6 +346,7 @@
         <li><a href="#about" class="hover:text-navy"><span data-t="nav.about" data-tl="קישור 'קצת עלינו'">קצת עלינו</span></a></li>
         <li><a href="quality.html" class="hover:text-navy"><span data-t="nav.quality" data-tl="קישור 'וידאו איכות'">וידאו איכות</span></a></li>
         <li><a href="reviews.html" class="hover:text-navy"><span data-t="nav.reviews" data-tl="קישור 'ביקורות'">ביקורות</span></a></li>
+        <li><a data-wa href="https://wa.me/972553756710" target="_blank" rel="noopener" class="hover:text-navy"><span data-t="footer.wa" data-tl="קישור וואטסאפ">לוואטסאפ שלנו</span></a></li>
       </ul>
       <p class="text-sm text-navy-soft"><span data-t="footer.copy" data-tl="זכויות יוצרים">© 2026</span> <span dir="ltr">Vakrat Brands</span></p>
     </div>
@@ -449,6 +450,10 @@
             <label for="fCity" class="block font-display font-medium mb-1.5" data-t="form.fCity" data-tl="שדה: עיר">עיר</label>
             <input id="fCity" name="city" type="text" class="field" autocomplete="address-level2" placeholder="עיר" required />
           </div>
+        </div>
+        <div>
+          <label for="fZip" class="block font-display font-medium mb-1.5" data-t="form.fZip" data-tl="שדה: מיקוד">מיקוד</label>
+          <input id="fZip" name="zip" type="text" inputmode="numeric" dir="ltr" class="field text-end" autocomplete="postal-code" placeholder="7 ספרות" maxlength="7" required />
         </div>
 
         <fieldset>
@@ -948,13 +953,14 @@
       e.preventDefault();
       var err = $('formError'); err.classList.add('hidden');
       var name = $('fName').value.trim(), phone = $('fPhone').value.trim(), email = $('fEmail').value.trim();
-      var address = $('fAddress').value.trim(), city = $('fCity').value.trim();
+      var address = $('fAddress').value.trim(), city = $('fCity').value.trim(), zip = $('fZip').value.trim();
       function fail(msg, el) { err.textContent = msg; err.classList.remove('hidden'); if (el) el.focus(); }
       if (!name) return fail('נא למלא שם מלא.', $('fName'));
       if (!/^[0-9+\-\s()]{9,15}$/.test(phone)) return fail('נא להזין מספר טלפון תקין.', $('fPhone'));
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('נא להזין כתובת אימייל תקינה.', $('fEmail'));
       if (!address) return fail('נא למלא כתובת.', $('fAddress'));
       if (!city) return fail('נא למלא עיר.', $('fCity'));
+      if (!/^\d{5,7}$/.test(zip)) return fail('נא להזין מיקוד תקין (5 עד 7 ספרות).', $('fZip'));
       if (!cart.length) return fail('העגלה ריקה.');
 
       var s = subtotal(), sh = SHIPPING[shipKey()];
@@ -978,7 +984,7 @@
           if (st.ejsService && st.ejsTemplate && st.ejsKey) {
             fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ service_id: st.ejsService, template_id: st.ejsTemplate, user_id: st.ejsKey, template_params: {
-                to_email: email, to_name: name, order_id: orderId, items: orderLines().join('\n'), shipping: sh.label + ' (' + fmt(sh.price) + ')', total: fmt(s + sh.price), payment: pay, phone: phone } }) }).catch(function () {});
+                to_email: email, to_name: name, order_id: orderId, items: orderLines().join('\n'), shipping: sh.label + ' (' + fmt(sh.price) + ')', total: fmt(s + sh.price), payment: pay, phone: phone, address: address + ', ' + city + ' ' + zip } }) }).catch(function () {});
           }
           $('doneOrderId').textContent = orderId;
           $('doneItems').innerHTML = $('summaryItems').innerHTML;
