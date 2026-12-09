@@ -122,6 +122,7 @@
 
   <!-- ============ Header ============ -->
   <header id="siteHeader" data-tg="תפריט עליון" class="fixed top-0 inset-x-0 z-40 transition-colors duration-300">
+    <div id="promo" class="hidden bg-coral text-navy text-center text-sm font-display font-bold py-2 px-4"></div>
     <nav class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-2.5 shrink-0" aria-label="Vakrat Brands, לעמוד הבית">
         <span class="logo-slot w-10 h-10 sm:w-11 sm:h-11"></span>
@@ -133,6 +134,8 @@
         <li><a href="#shop" data-cat="clothing" class="nav-cat hover:text-coral-dark transition-colors">ביגוד</a></li>
         <li><a href="#shop" data-cat="watches" class="nav-cat hover:text-coral-dark transition-colors">שעונים</a></li>
         <li><a href="#about" class="hover:text-coral-dark transition-colors"><span data-t="nav.about" data-tl="קישור 'קצת עלינו'">קצת עלינו</span></a></li>
+        <li><a href="quality.html" class="hover:text-coral-dark transition-colors"><span data-t="nav.quality" data-tl="קישור 'וידאו איכות'">וידאו איכות</span></a></li>
+        <li><a href="reviews.html" class="hover:text-coral-dark transition-colors"><span data-t="nav.reviews" data-tl="קישור 'ביקורות'">ביקורות</span></a></li>
       </ul>
 
       <div class="flex items-center gap-1">
@@ -151,7 +154,9 @@
         <li><a href="#shop" data-cat="shoes" class="nav-cat mobile-link block py-3 border-b border-navy/10">נעליים</a></li>
         <li><a href="#shop" data-cat="clothing" class="nav-cat mobile-link block py-3 border-b border-navy/10">ביגוד</a></li>
         <li><a href="#shop" data-cat="watches" class="nav-cat mobile-link block py-3 border-b border-navy/10">שעונים</a></li>
-        <li><a href="#about" class="mobile-link block py-3"><span data-t="nav.about" data-tl="קישור 'קצת עלינו'">קצת עלינו</span></a></li>
+        <li><a href="#about" class="mobile-link block py-3 border-b border-navy/10"><span data-t="nav.about" data-tl="קישור 'קצת עלינו'">קצת עלינו</span></a></li>
+        <li><a href="quality.html" class="mobile-link block py-3 border-b border-navy/10"><span data-t="nav.quality" data-tl="קישור 'וידאו איכות'">וידאו איכות</span></a></li>
+        <li><a href="reviews.html" class="mobile-link block py-3"><span data-t="nav.reviews" data-tl="קישור 'ביקורות'">ביקורות</span></a></li>
       </ul>
     </div>
   </header>
@@ -159,7 +164,7 @@
   <main id="top">
 
     <!-- ============ Hero ============ -->
-    <section data-tg="עמוד הבית" class="hero relative overflow-hidden flex items-center min-h-[92svh] lg:min-h-[88vh] pt-28 sm:pt-32 pb-14 sm:pb-20 text-cream">
+    <section data-tg="עמוד הבית" class="hero relative overflow-hidden flex items-center min-h-[92svh] lg:min-h-[88vh] pt-36 sm:pt-40 pb-14 sm:pb-20 text-cream">
       <!-- רקע: מניחים קובץ hero.jpg בתיקייה הראשית. בלעדיו מוצג רקע כחול כהה -->
       <div class="absolute inset-0 bg-navy" aria-hidden="true">
         <div id="heroBg" class="absolute inset-0 bg-cover bg-center" style="background-image:url('hero.jpg')"></div>
@@ -249,6 +254,7 @@
           </div>
         </div>
 
+        <span id="featLabel" hidden data-t="badge.featured" data-tl="תג 'מומלץ' על מוצרים">מומלץ</span>
         <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6"></div>
       </div>
     </section>
@@ -280,6 +286,50 @@
       </div>
     </section>
 
+
+    <!-- ============ Quality videos teaser ============ -->
+    <section id="videos" data-tg="וידאו איכות (בדף הבית)" class="hidden py-20 sm:py-28 bg-navy text-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="reveal flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-10">
+          <div>
+            <p data-t="vt.eyebrow" data-tl="כותרת קטנה" class="text-coral font-display font-bold text-sm mb-2">איכות</p>
+            <h2 data-t="vt.title" data-tl="כותרת" class="font-display font-black text-3xl sm:text-5xl tracking-tight">ככה זה נראה מקרוב</h2>
+          </div>
+          <a href="quality.html" class="inline-flex items-center gap-2 font-display font-bold text-coral hover:text-cream transition-colors">
+            <span data-t="vt.link" data-tl="קישור לעמוד הסרטונים">לכל הסרטונים</span><i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div id="vtGrid" class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ============ Reviews strip ============ -->
+    <section id="rstrip" data-tg="ביקורות (בדף הבית)" class="hidden py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="reveal flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+          <div>
+            <p data-t="rs.eyebrow" data-tl="כותרת קטנה" class="text-coral-dark font-display font-bold text-sm mb-2">ביקורות</p>
+            <h2 data-t="rs.title" data-tl="כותרת" class="font-display font-black text-3xl sm:text-5xl tracking-tight mb-4">מה הלקוחות אומרים</h2>
+            <div class="flex items-center gap-3"><span id="rsAvg" class="font-display font-black text-3xl"></span><span id="rsStars"></span><span class="text-navy-soft text-sm"><span id="rsCount"></span> <span data-t="rs.count" data-tl="מילה ליד מספר הביקורות">ביקורות</span></span></div>
+          </div>
+          <a href="reviews.html" class="inline-flex items-center gap-2 font-display font-bold text-coral-dark hover:text-navy transition-colors">
+            <span data-t="rs.link" data-tl="קישור לעמוד הביקורות">לכל הביקורות</span><i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div id="rsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" data-tg="שאלות נפוצות" class="hidden pb-20 sm:pb-28 scroll-mt-20">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="reveal text-center mb-10">
+          <p data-t="faq.eyebrow" data-tl="כותרת קטנה" class="text-coral-dark font-display font-bold text-sm mb-2">שאלות נפוצות</p>
+          <h2 data-t="faq.title" data-tl="כותרת" class="font-display font-black text-3xl sm:text-5xl tracking-tight">יש לכם שאלה?</h2>
+        </div>
+        <div id="faqList" class="space-y-3"></div>
+      </div>
+    </section>
   </main>
 
   <!-- ============ Footer ============ -->
@@ -294,6 +344,8 @@
         <li><a href="#shop" data-cat="clothing" class="nav-cat hover:text-navy">ביגוד</a></li>
         <li><a href="#shop" data-cat="watches" class="nav-cat hover:text-navy">שעונים</a></li>
         <li><a href="#about" class="hover:text-navy"><span data-t="nav.about" data-tl="קישור 'קצת עלינו'">קצת עלינו</span></a></li>
+        <li><a href="quality.html" class="hover:text-navy"><span data-t="nav.quality" data-tl="קישור 'וידאו איכות'">וידאו איכות</span></a></li>
+        <li><a href="reviews.html" class="hover:text-navy"><span data-t="nav.reviews" data-tl="קישור 'ביקורות'">ביקורות</span></a></li>
       </ul>
       <p class="text-sm text-navy-soft"><span data-t="footer.copy" data-tl="זכויות יוצרים">© 2026</span> <span dir="ltr">Vakrat Brands</span></p>
     </div>
@@ -471,6 +523,7 @@
   </aside>
 
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="common.js"></script>
   <script>
   /* =========================================================
      הגדרות החנות: כאן מוסיפים ועורכים מוצרים
@@ -496,6 +549,7 @@
     { id: 'watches',  label: 'שעונים', art: 'watch', optLabel: 'צבע',  opts: ['כסוף','שחור'] }
   ];
   var TEXTS = {};
+  var VIDEOS = [], REVIEWS = [], FAQ = [], SETTINGS = {};
   var HERO = { on: true, v: 0 };   /* תמונת הרקע hero.jpg (מנוהלת דרך admin.html) */
 
   var PRODUCTS = [
@@ -570,6 +624,7 @@
       '<article class="p-card reveal bg-white rounded-3xl overflow-hidden flex flex-col" style="transition-delay:' + (i % 4) * 70 + 'ms" data-id="' + p.id + '">' +
         '<div class="p-media relative aspect-[4/3.4]" style="background:' + p.tone + '">' + media(p) +
           '<span class="absolute top-3 start-3 bg-cream/90 backdrop-blur text-xs font-display font-bold px-3 py-1 rounded-full">' + esc(catLabel(p.cat)) + '</span>' +
+          (p.featured ? '<span class="absolute top-3 end-3 bg-coral text-navy text-xs font-display font-bold px-3 py-1 rounded-full">' + esc($('featLabel').textContent) + '</span>' : '') +
         '</div>' +
         '<div class="p-5 flex flex-col flex-1">' +
           '<div class="flex items-start justify-between gap-3 mb-1">' +
@@ -753,9 +808,44 @@
     document.querySelectorAll('[data-ship-price]').forEach(function (el) { el.textContent = fmt(SHIPPING[el.dataset.shipPrice].price); });
   }
 
+
+  function renderHome() {
+    VB.applyPromo(SETTINGS);
+    var PLAY = '<span class="absolute inset-0 flex items-center justify-center"><span class="w-12 h-12 rounded-full bg-coral flex items-center justify-center shadow-xl transition-transform group-hover:scale-110"><svg class="w-5 h-5 text-navy ms-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span>';
+    var vs = VIDEOS.filter(function (v) { return VB.parseVideo(v); }).slice(0, 4);
+    if (vs.length) {
+      $('vtGrid').innerHTML = vs.map(function (v) {
+        var t = VB.thumbFor(v);
+        return '<a href="quality.html" class="group relative block rounded-2xl overflow-hidden aspect-[3/4] bg-navy-soft" aria-label="' + esc(v.title || 'וידאו') + '">' +
+          (t ? '<img src="' + esc(t) + '" alt="" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />' : '') + PLAY +
+          (v.title ? '<span dir="auto" class="absolute inset-x-0 bottom-0 p-3 sm:p-4 pt-10 bg-gradient-to-t from-navy/90 to-transparent font-display font-bold text-sm sm:text-base">' + esc(v.title) + '</span>' : '') + '</a>';
+      }).join('');
+      $('videos').classList.remove('hidden');
+    }
+    if (REVIEWS.length) {
+      var a = VB.avg(REVIEWS);
+      $('rsAvg').textContent = a.toFixed(1); $('rsStars').innerHTML = VB.stars(a, 'w-5 h-5'); $('rsCount').textContent = REVIEWS.length;
+      $('rsGrid').innerHTML = REVIEWS.slice(0, 3).map(function (r) {
+        return '<article class="bg-white rounded-3xl p-6 border border-navy/10 flex flex-col">' + VB.stars(Number(r.rating) || 5) +
+          '<p dir="auto" class="mt-3 leading-relaxed flex-1 line-clamp-6">' + esc(r.text) + '</p>' +
+          '<div class="mt-4 pt-4 border-t border-navy/10 text-sm"><p dir="auto" class="font-display font-bold">' + esc(r.name || '') + '</p>' + (r.product ? '<p dir="auto" class="text-navy-soft">' + esc(r.product) + '</p>' : '') + '</div></article>';
+      }).join('');
+      $('rstrip').classList.remove('hidden');
+    }
+    if (FAQ.length) {
+      $('faqList').innerHTML = FAQ.map(function (f) {
+        return '<details class="group bg-white rounded-2xl border border-navy/10">' +
+          '<summary class="flex items-center justify-between gap-4 cursor-pointer list-none p-5 font-display font-bold text-lg [&::-webkit-details-marker]:hidden"><span dir="auto">' + esc(f.q) + '</span>' +
+          '<span class="shrink-0 text-coral-dark text-2xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>' +
+          '<p dir="auto" class="px-5 pb-5 text-navy-soft leading-relaxed whitespace-pre-line">' + esc(f.a) + '</p></details>';
+      }).join('');
+      $('faq').classList.remove('hidden');
+    }
+  }
+
   /* ---------- Init ---------- */
   function boot() {
-    buildCats(); applyTexts(); applyShipPrices();
+    buildCats(); applyTexts(); applyShipPrices(); renderHome();
     var hb = $('heroBg');
     if (hb) { if (!HERO.on) hb.style.backgroundImage = 'none'; else if (HERO.v) hb.style.backgroundImage = "url('hero.jpg?v=" + HERO.v + "')"; }
     mountLogo();
@@ -898,6 +988,11 @@
     });
 
     $('doneClose').addEventListener('click', closeCart);
+
+    // קישורים מהעמודים האחרים: ?cat=... וגם #cart
+    var qc = new URLSearchParams(location.search).get('cat');
+    if (qc && catById(qc)) { setFilter(qc); setTimeout(function () { $('shop').scrollIntoView(); }, 350); }
+    if (location.hash === '#cart') openCart();
   }
 
   /* טעינת המוצרים מ-products.json (נערך דרך admin.html). אם הקובץ חסר, נשארת הרשימה המובנית. */
@@ -908,6 +1003,7 @@
     fetch('products.json?v=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) {
+        if (d) { var nd = VB.normalize(d); VIDEOS = nd.videos; REVIEWS = nd.reviews; FAQ = nd.faq; SETTINGS = nd.settings; }
         if (d && Array.isArray(d.categories) && d.categories.length) {
           CATEGORIES = d.categories.filter(function (c) { return c && c.id && c.label; }).map(function (c) {
             return { id: String(c.id), label: String(c.label), art: c.art || 'box', optLabel: c.optLabel || 'מידה', opts: c.opts || [] };

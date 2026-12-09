@@ -90,6 +90,18 @@
     .hprev .hov { position:absolute; inset-inline:0; bottom:14px; padding:0 16px; display:flex; flex-direction:column; gap:2px; }
     .hprev .hov small { opacity:.85; font-size:12px; }
     .hprev.has > span { display:none; }
+    .vthumb { aspect-ratio:16/10; background:var(--navy); display:flex; align-items:center; justify-content:center; color:var(--cream); font-size:13px; overflow:hidden; }
+    .vthumb img { width:100%; height:100%; object-fit:cover; }
+    .kind { display:inline-block; font-size:12px; font-weight:700; padding:2px 10px; border-radius:999px; background:var(--cream); margin-inline-end:4px; }
+    .rev { background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin-bottom:10px; display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap; }
+    .rev.off { opacity:.55; }
+    .rev .rb { flex:1; min-width:220px; }
+    .rev .rb p { margin:4px 0 0; white-space:pre-line; }
+    .stars { color:var(--coral2); letter-spacing:2px; font-size:15px; }
+    .qrow { background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px 14px; margin-bottom:10px; }
+    .qrow textarea { min-height:70px; resize:vertical; margin-top:8px; }
+    .qrow .acts { display:flex; gap:6px; margin-top:8px; align-items:center; }
+    .sec { background:#fff; border:1px solid var(--line); border-radius:20px; padding:20px; margin-top:16px; max-width:620px; }
     :focus-visible { outline:2.5px solid var(--coral); outline-offset:2px; }
   </style>
 </head>
@@ -137,9 +149,12 @@
     <div class="mtabs" role="tablist">
       <button class="mt" role="tab" data-p="products" aria-selected="true">מוצרים</button>
       <button class="mt" role="tab" data-p="cats" aria-selected="false">קטגוריות</button>
+      <button class="mt" role="tab" data-p="videos" aria-selected="false">וידאו איכות</button>
+      <button class="mt" role="tab" data-p="reviews" aria-selected="false">ביקורות</button>
+      <button class="mt" role="tab" data-p="faq" aria-selected="false">שאלות נפוצות</button>
       <button class="mt" role="tab" data-p="texts" aria-selected="false">טקסטים באתר</button>
       <button class="mt" role="tab" data-p="hero" aria-selected="false">תמונת רקע</button>
-      <button class="mt" role="tab" data-p="ship" aria-selected="false">משלוח</button>
+      <button class="mt" role="tab" data-p="ship" aria-selected="false">הגדרות</button>
     </div>
 
     <div id="panel-products">
@@ -157,6 +172,30 @@
         <button id="addCat" class="btn btn-primary">+ קטגוריה חדשה</button>
       </div>
       <div id="catList"></div>
+    </div>
+
+    <div id="panel-videos" class="hidden">
+      <div class="bar">
+        <p class="hint grow" style="margin:0">הסרטונים מופיעים בעמוד "וידאו איכות", וארבעת הראשונים גם בדף הבית. אפשר להדביק קישור YouTube או Vimeo, או להעלות קובץ וידאו.</p>
+        <button id="addVideo" class="btn btn-primary">+ סרטון חדש</button>
+      </div>
+      <div id="vList" class="grid"></div>
+    </div>
+
+    <div id="panel-reviews" class="hidden">
+      <div class="bar">
+        <p class="hint grow" style="margin:0" id="rSummary"></p>
+        <button id="addReview" class="btn btn-primary">+ ביקורת חדשה</button>
+      </div>
+      <div id="rList"></div>
+    </div>
+
+    <div id="panel-faq" class="hidden">
+      <div class="bar">
+        <p class="hint grow" style="margin:0">השאלות מופיעות בדף הבית. בלי שאלות, הסקשן מוסתר. את הכותרת של הסקשן אפשר לערוך בלשונית "טקסטים".</p>
+        <button id="addFaq" class="btn btn-primary">+ שאלה חדשה</button>
+      </div>
+      <div id="faqList2"></div>
     </div>
 
     <div id="panel-texts" class="hidden">
@@ -185,6 +224,15 @@
     </div>
 
     <div id="panel-ship" class="hidden">
+      <div class="sec">
+        <h2 style="margin:0 0 4px;font-weight:900;font-size:20px">הודעה בראש האתר</h2>
+        <p class="hint">פס צבעוני דק מעל התפריט, בכל עמודי האתר.</p>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="promoOn" /> להציג את ההודעה</label>
+        <label for="promoText">טקסט</label>
+        <input id="promoText" class="field" />
+        <label for="promoLink">קישור (לא חובה)</label>
+        <input id="promoLink" class="field" dir="ltr" placeholder="#shop או reviews.html" />
+      </div>
       <div class="card" style="margin-top:16px;max-width:520px">
         <h2 style="margin:0 0 4px;font-weight:900;font-size:20px">מחירי משלוח</h2>
         <p class="hint">המחירים מתעדכנים בעגלה, בסכום הכולל ובהזמנה שנשלחת אליך. את שמות אפשרויות המשלוח אפשר לשנות בלשונית "טקסטים".</p>
@@ -263,6 +311,9 @@
     </fieldset>
 
     <label style="display:flex;gap:8px;align-items:center;font-weight:700;margin-top:16px">
+      <input type="checkbox" id="pFeat" /> מוצר מומלץ (מקבל תג בקטלוג)
+    </label>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:700;margin-top:10px">
       <input type="checkbox" id="pVisible" checked /> מוצג באתר
     </label>
     <p class="hint">מוצר שלא מסומן נשמר כטיוטה ולא מוצג ללקוחות.</p>
@@ -276,6 +327,106 @@
   </form>
 </dialog>
 
+<dialog id="vdlg">
+  <form id="vform" method="dialog">
+    <h2 id="vTitleH" style="margin:0 0 4px;font-weight:900">סרטון</h2>
+    <label for="vTitle">כותרת</label>
+    <input id="vTitle" class="field" />
+    <label for="vDesc">תיאור קצר</label>
+    <textarea id="vDesc" class="field" rows="2"></textarea>
+    <label for="vSrc">קישור YouTube / Vimeo, או נתיב לקובץ וידאו</label>
+    <input id="vSrc" class="field" dir="ltr" placeholder="https://youtu.be/..." />
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center">
+      <label class="btn btn-dark btn-sm" style="margin:0;cursor:pointer;display:inline-block">
+        העלאת קובץ וידאו
+        <input id="vFile" type="file" accept="video/*" class="hidden" />
+      </label>
+      <span id="vFileInfo" class="hint" style="margin:0"></span>
+    </div>
+    <p class="hint">קובץ וידאו: עד 40MB, עדיף MP4. לסרטונים גדולים יותר עדיף להעלות ליוטיוב ולהדביק קישור.</p>
+    <div class="row">
+      <div>
+        <label for="vRatio">יחס תצוגה</label>
+        <select id="vRatio" class="field">
+          <option value="">אוטומטי</option>
+          <option value="16:9">לרוחב 16:9</option>
+          <option value="9:16">לאורך 9:16</option>
+          <option value="1:1">ריבוע 1:1</option>
+          <option value="4:5">4:5</option>
+        </select>
+      </div>
+      <div>
+        <label for="vPoster">תמונת שער (נתיב)</label>
+        <input id="vPoster" class="field" dir="ltr" placeholder="לא חובה" />
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center">
+      <div id="vPosterPrev" class="preview" style="width:72px;height:72px">ללא</div>
+      <label class="btn btn-dark btn-sm" style="margin:0;cursor:pointer;display:inline-block">
+        העלאת תמונת שער
+        <input id="vPosterFile" type="file" accept="image/*" class="hidden" />
+      </label>
+      <button type="button" id="vPosterClear" class="btn btn-ghost btn-sm">הסרה</button>
+    </div>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:700;margin-top:16px"><input type="checkbox" id="vVisible" checked /> מוצג באתר</label>
+    <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">
+      <button type="submit" class="btn btn-primary">שמירה</button>
+      <button type="button" id="vCancel" class="btn btn-ghost">ביטול</button>
+      <span style="flex:1"></span>
+      <button type="button" id="vDelete" class="btn btn-danger">מחיקה</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="rdlg">
+  <form id="rform" method="dialog">
+    <h2 id="rTitleH" style="margin:0 0 4px;font-weight:900">ביקורת</h2>
+    <div class="row">
+      <div>
+        <label for="rName">שם הלקוח</label>
+        <input id="rName" class="field" />
+      </div>
+      <div>
+        <label for="rRating">דירוג</label>
+        <select id="rRating" class="field">
+          <option value="5">5 כוכבים</option><option value="4">4 כוכבים</option><option value="3">3 כוכבים</option><option value="2">2 כוכבים</option><option value="1">כוכב אחד</option>
+        </select>
+      </div>
+    </div>
+    <label for="rText">תוכן הביקורת</label>
+    <textarea id="rText" class="field" rows="4" required></textarea>
+    <div class="row">
+      <div>
+        <label for="rProduct">מוצר (לא חובה)</label>
+        <input id="rProduct" class="field" />
+      </div>
+      <div>
+        <label for="rDate">תאריך (טקסט חופשי)</label>
+        <input id="rDate" class="field" placeholder="למשל: דצמבר 2026" />
+      </div>
+    </div>
+    <fieldset style="border:0;padding:0;margin:0">
+      <legend>תמונה מהלקוח (לא חובה)</legend>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <div id="rPrev" class="preview" style="width:84px;height:84px">ללא</div>
+        <input id="rImg" class="field" dir="ltr" placeholder="images/..." style="flex:1;min-width:160px" />
+        <label class="btn btn-dark btn-sm" style="margin:0;cursor:pointer;display:inline-block">
+          העלאה
+          <input id="rFile" type="file" accept="image/*" class="hidden" />
+        </label>
+        <button type="button" id="rClearImg" class="btn btn-ghost btn-sm">הסרה</button>
+      </div>
+    </fieldset>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:700;margin-top:16px"><input type="checkbox" id="rVisible" checked /> מוצגת באתר</label>
+    <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">
+      <button type="submit" class="btn btn-primary">שמירה</button>
+      <button type="button" id="rCancel" class="btn btn-ghost">ביטול</button>
+      <span style="flex:1"></span>
+      <button type="button" id="rDelete" class="btn btn-danger">מחיקה</button>
+    </div>
+  </form>
+</dialog>
+
 <div id="toast" class="toast" aria-live="polite"><div></div></div>
 
 <script>
@@ -283,6 +434,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var IMG_RE = /\.(png|jpe?g|webp|gif|avif|svg)$/i;
   var ARTS = { shoe: 'נעל', shirt: 'בגד', watch: 'שעון', box: 'כללי' };
+  var DEF_PROMO = 'משלוחים לכל הארץ · תשלום בביט או במזומן';
   var DEF_CATS = [
     { id: 'shoes', label: 'נעליים', art: 'shoe', optLabel: 'מידה', opts: ['38','39','40','41','42','43','44','45'] },
     { id: 'clothing', label: 'ביגוד', art: 'shirt', optLabel: 'מידה', opts: ['S','M','L','XL','XXL'] },
@@ -290,7 +442,7 @@
   ];
 
   var cfg = null;
-  var state = { products: [], categories: [], texts: {}, settings: { shipPickup: 20, shipHome: 50, heroOn: true, heroV: 0 }, sha: null, orig: '' };
+  var state = { products: [], categories: [], texts: {}, settings: { shipPickup: 20, shipHome: 50, heroOn: true, heroV: 0, promoOn: true, promoText: '', promoLink: '' }, videos: [], reviews: [], faq: [], sha: null, orig: '' };
   var textDefs = [];         // [{key,label,group,def,multi}] parsed from index.html
   var textsErr = '';
   var repoImages = [];
@@ -311,7 +463,7 @@
   function fromB64utf8(b) { return decodeURIComponent(escape(atob(b.replace(/\n/g, '')))); }
   function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function imgSrc(p) { return pending[p] ? 'data:image/jpeg;base64,' + pending[p].b64 : p; }
-  function payload() { return { categories: state.categories, settings: state.settings, texts: state.texts, products: state.products }; }
+  function payload() { return { categories: state.categories, settings: state.settings, texts: state.texts, videos: state.videos, reviews: state.reviews, faq: state.faq, products: state.products }; }
   function snapshot() { return JSON.stringify(payload()); }
   function dirty() { return !!pendingHero || snapshot() !== state.orig; }
   function updateDirty() { $('dirty').classList.toggle('hidden', !dirty()); }
@@ -335,12 +487,13 @@
   function enc(p) { return p.split('/').map(encodeURIComponent).join('/'); }
   function ref() { return '?ref=' + encodeURIComponent(cfg.branch); }
 
-  function parseIndex(html) {
+  function parsePage(html, isIndex, defs, seen) {
     var doc = new DOMParser().parseFromString(html, 'text/html');
-    var defs = [], seen = {};
-    var title = doc.querySelector('title'), md = doc.querySelector('meta[name="description"]');
-    defs.push({ key: 'meta.title', label: 'כותרת הדף (בטאב ובגוגל)', group: 'כללי וגוגל', def: title ? title.textContent.trim() : '', multi: false });
-    defs.push({ key: 'meta.desc', label: 'תיאור האתר בגוגל', group: 'כללי וגוגל', def: md ? md.getAttribute('content') : '', multi: true });
+    if (isIndex) {
+      var title = doc.querySelector('title'), md = doc.querySelector('meta[name="description"]');
+      defs.push({ key: 'meta.title', label: 'כותרת הדף (בטאב ובגוגל)', group: 'כללי וגוגל', def: title ? title.textContent.trim() : '', multi: false });
+      defs.push({ key: 'meta.desc', label: 'תיאור האתר בגוגל', group: 'כללי וגוגל', def: md ? md.getAttribute('content') : '', multi: true });
+    }
     doc.querySelectorAll('[data-t]').forEach(function (el) {
       var k = el.getAttribute('data-t');
       if (seen[k]) { if (!seen[k].label && el.dataset.tl) seen[k].label = el.dataset.tl; return; }
@@ -348,8 +501,6 @@
       var d = { key: k, label: el.dataset.tl || '', group: g ? g.dataset.tg : 'כללי', def: el.textContent.replace(/\s+/g, ' ').trim(), multi: el.hasAttribute('data-tm') };
       seen[k] = d; defs.push(d);
     });
-    defs.forEach(function (d) { if (!d.label) d.label = d.key; if (d.def.length > 80) d.multi = true; });
-    return defs;
   }
 
   function loadAll() {
@@ -359,13 +510,19 @@
       state.products = Array.isArray(d.products) ? d.products : [];
       state.categories = (Array.isArray(d.categories) && d.categories.length) ? d.categories : JSON.parse(JSON.stringify(DEF_CATS));
       state.texts = (d.texts && typeof d.texts === 'object') ? d.texts : {};
-      state.settings = Object.assign({ shipPickup: 20, shipHome: 50, heroOn: true, heroV: 0 }, d.settings || {});
+      state.settings = Object.assign({ shipPickup: 20, shipHome: 50, heroOn: true, heroV: 0, promoOn: true, promoText: DEF_PROMO, promoLink: '' }, d.settings || {});
+      state.videos = Array.isArray(d.videos) ? d.videos : []; state.reviews = Array.isArray(d.reviews) ? d.reviews : []; state.faq = Array.isArray(d.faq) ? d.faq : [];
     }, function (e) {
       if (/לא נמצא/.test(e.message)) { state.sha = null; state.products = []; state.categories = JSON.parse(JSON.stringify(DEF_CATS)); return; }
       throw e;
     }).then(function () {
       state.orig = snapshot();
-      return api('/contents/index.html' + ref()).then(function (f) { textDefs = parseIndex(fromB64utf8(f.content)); }, function () { textDefs = []; textsErr = 'לא הצלחתי לקרוא את index.html מהריפו, ולכן אי אפשר לערוך טקסטים כרגע.'; });
+      var pages = ['index.html', 'quality.html', 'reviews.html'], defs = [], seen = {};
+      return pages.reduce(function (chain, pg) {
+        return chain.then(function () {
+          return api('/contents/' + pg + ref()).then(function (f) { parsePage(fromB64utf8(f.content), pg === 'index.html', defs, seen); }, function () { if (pg === 'index.html') textsErr = 'לא הצלחתי לקרוא את index.html מהריפו, ולכן אי אפשר לערוך טקסטים כרגע.'; });
+        });
+      }, Promise.resolve()).then(function () { textDefs = defs.map(function (d) { if (!d.label) d.label = d.key; if (d.def.length > 80) d.multi = true; return d; }); });
     }).then(function () { return api('/contents/' + ref()); })
     .then(function (root) {
       var imgs = root.filter(function (f) { return f.type === 'file' && IMG_RE.test(f.name) && !/^logo/i.test(f.name); });
@@ -416,12 +573,16 @@
   function showPanel(p) {
     panel = p;
     document.querySelectorAll('.mt').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.p === p)); });
-    ['products', 'cats', 'texts', 'hero', 'ship'].forEach(function (k) { $('panel-' + k).classList.toggle('hidden', k !== p); });
+    ['products', 'cats', 'videos', 'reviews', 'faq', 'texts', 'hero', 'ship'].forEach(function (k) { $('panel-' + k).classList.toggle('hidden', k !== p); });
     if (p === 'products') { renderTabs(); render(); }
     if (p === 'cats') renderCats();
     if (p === 'texts') renderTexts();
+    if (p === 'videos') renderVideos();
+    if (p === 'reviews') renderReviews();
+    if (p === 'faq') renderFaq();
     if (p === 'hero') renderHero();
-    if (p === 'ship') { $('sPickup').value = state.settings.shipPickup; $('sHome').value = state.settings.shipHome; }
+    if (p === 'ship') { $('sPickup').value = state.settings.shipPickup; $('sHome').value = state.settings.shipHome;
+      $('promoOn').checked = state.settings.promoOn !== false; $('promoText').value = state.settings.promoText || ''; $('promoLink').value = state.settings.promoLink || ''; }
   }
   document.querySelectorAll('.mt').forEach(function (b) { b.addEventListener('click', function () { showPanel(b.dataset.p); }); });
   function renderAll() { showPanel(panel); updateDirty(); }
@@ -493,7 +654,7 @@
     $('pOptLabel').value = p.optLabel || d.label;
     $('pOpts').value = p.opts ? p.opts.join(', ') : d.opts;
     $('pTone').value = /^#[0-9a-f]{6}$/i.test(p.tone) ? p.tone : '#F4EDE0';
-    $('pImg').value = p.img || ''; $('pVisible').checked = !p.hidden;
+    $('pImg').value = p.img || ''; $('pVisible').checked = !p.hidden; $('pFeat').checked = !!p.featured;
     $('pDelete').classList.toggle('hidden', isNew);
     fillRepoImgs(); setPrev(p.img);
     $('dlg').showModal();
@@ -552,6 +713,7 @@
     }
     var p = { id: id, cat: $('pCat').value, name: name, desc: $('pDesc').value.trim(), price: price, opts: opts,
       optLabel: $('pOptLabel').value.trim() || 'מידה', tone: $('pTone').value, img: $('pImg').value.trim(), hidden: !$('pVisible').checked };
+    if ($('pFeat').checked) p.featured = true;
     if (isNew) state.products.push(p); else state.products[editing] = p;
     $('dlg').close(); renderTabs(); render();
   });
@@ -674,6 +836,196 @@
   });
   $('heroUndo').addEventListener('click', function () { pendingHero = null; renderHero(); });
 
+
+  /* ---------- shared upload helpers ---------- */
+  function readB64(file) {
+    return new Promise(function (res, rej) {
+      var fr = new FileReader(); fr.onload = function () { res(String(fr.result).split(',')[1]); }; fr.onerror = rej; fr.readAsDataURL(file);
+    });
+  }
+  function resizeToPending(file, prefix, max, cb) {
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function () {
+      var r = Math.min(1, max / Math.max(img.width, img.height));
+      var c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+      var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      var path = 'images/' + prefix + '-' + Date.now().toString(36) + '.jpg';
+      pending[path] = { b64: c.toDataURL('image/jpeg', 0.86).split(',')[1] };
+      cb(path);
+    };
+    img.onerror = function () { toast('לא ניתן לקרוא את הקובץ', true); };
+    img.src = url;
+  }
+  function thumbOf(v) {
+    if (v.poster) return imgSrc(v.poster.replace(/^\.?\//, ''));
+    var m = String(v.src || '').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{6,15})/i);
+    return m ? 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg' : '';
+  }
+  function kindOf(v) {
+    var s = String(v.src || '');
+    if (/youtu/i.test(s)) return 'YouTube'; if (/vimeo/i.test(s)) return 'Vimeo'; return s ? 'קובץ' : 'ללא מקור';
+  }
+  function moveIn(arr, i, d) { var j = i + d; if (j < 0 || j >= arr.length) return false; var t = arr[i]; arr[i] = arr[j]; arr[j] = t; return true; }
+  function newId(prefix, arr) { var id; do { id = prefix + Date.now().toString(36) + Math.floor(Math.random() * 99); } while (arr.some(function (x) { return x.id === id; })); return id; }
+
+  /* ---------- videos ---------- */
+  var vEditing = -1;
+  function renderVideos() {
+    var box = $('vList');
+    if (!state.videos.length) { box.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center">עוד אין סרטונים. אפשר להוסיף עם "סרטון חדש".</div>'; updateDirty(); return; }
+    box.innerHTML = state.videos.map(function (v, i) {
+      var t = thumbOf(v);
+      return '<article class="p' + (v.hidden ? ' off' : '') + '"><div class="vthumb">' + (t ? '<img src="' + esc(t) + '" alt="" loading="lazy" />' : '<span>' + esc(kindOf(v)) + '</span>') + '</div>' +
+        '<div class="b"><h3 dir="auto">' + esc(v.title || 'ללא כותרת') + '</h3><small><span class="kind">' + esc(kindOf(v)) + '</span>' + (v.hidden ? '<span class="tag off">טיוטה</span>' : '') + '</small></div>' +
+        '<div class="a"><button class="btn btn-dark btn-sm" data-act="vedit" data-i="' + i + '">עריכה</button>' +
+        '<button class="btn btn-ghost btn-sm" data-act="vup" data-i="' + i + '" aria-label="הזזה קדימה">▲</button>' +
+        '<button class="btn btn-ghost btn-sm" data-act="vdown" data-i="' + i + '" aria-label="הזזה אחורה">▼</button>' +
+        '<button class="btn btn-ghost btn-sm" data-act="vvis" data-i="' + i + '">' + (v.hidden ? 'הצגה' : 'הסתרה') + '</button></div></article>';
+    }).join('');
+    updateDirty();
+  }
+  $('vList').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]'); if (!b) return;
+    var i = +b.dataset.i, a = b.dataset.act;
+    if (a === 'vedit') return openVideo(i);
+    if (a === 'vvis') state.videos[i].hidden = !state.videos[i].hidden;
+    if (a === 'vup') moveIn(state.videos, i, -1); if (a === 'vdown') moveIn(state.videos, i, 1);
+    renderVideos();
+  });
+  function setVPosterPrev() { var p = $('vPoster').value.trim().replace(/^\.?\//, ''); $('vPosterPrev').innerHTML = p ? '<img src="' + esc(imgSrc(p)) + '" alt="" />' : 'ללא'; }
+  function openVideo(i) {
+    vEditing = i; var isNew = i < 0;
+    var v = isNew ? { title: '', desc: '', src: '', poster: '', ratio: '', hidden: false } : state.videos[i];
+    $('vTitleH').textContent = isNew ? 'סרטון חדש' : 'עריכת סרטון';
+    $('vTitle').value = v.title || ''; $('vDesc').value = v.desc || ''; $('vSrc').value = v.src || ''; $('vRatio').value = v.ratio || '';
+    $('vPoster').value = v.poster || ''; $('vVisible').checked = !v.hidden; $('vFileInfo').textContent = '';
+    $('vDelete').classList.toggle('hidden', isNew); setVPosterPrev(); $('vdlg').showModal();
+  }
+  $('addVideo').addEventListener('click', function () { openVideo(-1); });
+  $('vCancel').addEventListener('click', function () { $('vdlg').close(); });
+  $('vPoster').addEventListener('input', setVPosterPrev);
+  $('vPosterClear').addEventListener('click', function () { $('vPoster').value = ''; setVPosterPrev(); });
+  $('vPosterFile').addEventListener('change', function () {
+    var f = this.files[0]; this.value = ''; if (!f) return;
+    resizeToPending(f, 'poster', 900, function (path) { $('vPoster').value = path; setVPosterPrev(); toast('תמונת השער תועלה עם הפרסום'); });
+  });
+  $('vFile').addEventListener('change', function () {
+    var f = this.files[0]; this.value = ''; if (!f) return;
+    if (f.size > 40 * 1024 * 1024) { toast('הקובץ גדול מ־40MB. עדיף להעלות ליוטיוב ולהדביק קישור', true); return; }
+    $('vFileInfo').textContent = 'קורא את הקובץ...';
+    readB64(f).then(function (b64) {
+      var ext = (f.name.match(/\.(mp4|webm|mov|m4v)$/i) || [, 'mp4'])[1].toLowerCase();
+      var path = 'videos/' + (slug(f.name.replace(/\.[^.]+$/, '')) || 'video') + '-' + Date.now().toString(36) + '.' + ext;
+      pending[path] = { b64: b64 };
+      $('vSrc').value = path; $('vFileInfo').textContent = f.name + ' · ' + (f.size / 1048576).toFixed(1) + 'MB · יועלה עם הפרסום';
+    }, function () { $('vFileInfo').textContent = ''; toast('לא ניתן לקרוא את הקובץ', true); });
+  });
+  $('vDelete').addEventListener('click', function () {
+    if (!confirm('למחוק את הסרטון?')) return;
+    state.videos.splice(vEditing, 1); $('vdlg').close(); renderVideos();
+  });
+  $('vform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var src = $('vSrc').value.trim();
+    if (!src) { toast('נא להדביק קישור או להעלות קובץ וידאו', true); $('vSrc').focus(); return; }
+    if (/^\s*(javascript|data):/i.test(src)) { toast('קישור לא תקין', true); return; }
+    var old = vEditing < 0 ? {} : state.videos[vEditing];
+    var v = { id: old.id || newId('v', state.videos), title: $('vTitle').value.trim(), desc: $('vDesc').value.trim(), src: src, poster: $('vPoster').value.trim(), ratio: $('vRatio').value, hidden: !$('vVisible').checked };
+    if (vEditing < 0) state.videos.push(v); else state.videos[vEditing] = v;
+    $('vdlg').close(); renderVideos();
+  });
+
+  /* ---------- reviews ---------- */
+  var rEditing = -1;
+  function starsTxt(n) { n = Math.max(1, Math.min(5, Math.round(Number(n) || 5))); return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); }
+  function renderReviews() {
+    var vis = state.reviews.filter(function (r) { return !r.hidden && r.text; });
+    var avg = vis.length ? (vis.reduce(function (s, r) { return s + (Number(r.rating) || 5); }, 0) / vis.length).toFixed(1) : '';
+    $('rSummary').textContent = vis.length ? vis.length + ' ביקורות מוצגות באתר · ממוצע ' + avg + ' (מחושב אוטומטית מהביקורות שכאן)' : 'הביקורות מופיעות בעמוד "ביקורות" ובדף הבית. הדירוג והמספר מחושבים אוטומטית מהביקורות שמוצגות.';
+    var box = $('rList');
+    if (!state.reviews.length) { box.innerHTML = '<div class="card" style="text-align:center">עוד אין ביקורות. אפשר להוסיף עם "ביקורת חדשה".</div>'; updateDirty(); return; }
+    box.innerHTML = state.reviews.map(function (r, i) {
+      return '<div class="rev' + (r.hidden ? ' off' : '') + '"><div class="rb"><span class="stars" aria-label="' + esc(r.rating) + ' כוכבים">' + starsTxt(r.rating) + '</span> <b dir="auto">' + esc(r.name || 'ללא שם') + '</b>' +
+        (r.product ? ' <small>· ' + esc(r.product) + '</small>' : '') + (r.date ? ' <small>· ' + esc(r.date) + '</small>' : '') + (r.hidden ? ' <span class="tag off">מוסתרת</span>' : '') +
+        '<p dir="auto">' + esc(String(r.text || '').slice(0, 180)) + (String(r.text || '').length > 180 ? '…' : '') + '</p></div>' +
+        '<div class="acts" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-dark btn-sm" data-act="redit" data-i="' + i + '">עריכה</button>' +
+        '<button class="btn btn-ghost btn-sm" data-act="rup" data-i="' + i + '" aria-label="הזזה קדימה">▲</button>' +
+        '<button class="btn btn-ghost btn-sm" data-act="rdown" data-i="' + i + '" aria-label="הזזה אחורה">▼</button>' +
+        '<button class="btn btn-ghost btn-sm" data-act="rvis" data-i="' + i + '">' + (r.hidden ? 'הצגה' : 'הסתרה') + '</button></div></div>';
+    }).join('');
+    updateDirty();
+  }
+  $('rList').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]'); if (!b) return;
+    var i = +b.dataset.i, a = b.dataset.act;
+    if (a === 'redit') return openReview(i);
+    if (a === 'rvis') state.reviews[i].hidden = !state.reviews[i].hidden;
+    if (a === 'rup') moveIn(state.reviews, i, -1); if (a === 'rdown') moveIn(state.reviews, i, 1);
+    renderReviews();
+  });
+  function setRPrev() { var p = $('rImg').value.trim().replace(/^\.?\//, ''); $('rPrev').innerHTML = p ? '<img src="' + esc(imgSrc(p)) + '" alt="" />' : 'ללא'; }
+  function openReview(i) {
+    rEditing = i; var isNew = i < 0;
+    var r = isNew ? { name: '', rating: 5, text: '', product: '', date: '', img: '', hidden: false } : state.reviews[i];
+    $('rTitleH').textContent = isNew ? 'ביקורת חדשה' : 'עריכת ביקורת';
+    $('rName').value = r.name || ''; $('rRating').value = String(Math.max(1, Math.min(5, Math.round(Number(r.rating) || 5)))); $('rText').value = r.text || '';
+    $('rProduct').value = r.product || ''; $('rDate').value = r.date || ''; $('rImg').value = r.img || ''; $('rVisible').checked = !r.hidden;
+    $('rDelete').classList.toggle('hidden', isNew); setRPrev(); $('rdlg').showModal();
+  }
+  $('addReview').addEventListener('click', function () { openReview(-1); });
+  $('rCancel').addEventListener('click', function () { $('rdlg').close(); });
+  $('rImg').addEventListener('input', setRPrev);
+  $('rClearImg').addEventListener('click', function () { $('rImg').value = ''; setRPrev(); });
+  $('rFile').addEventListener('change', function () {
+    var f = this.files[0]; this.value = ''; if (!f) return;
+    resizeToPending(f, 'review', 1000, function (path) { $('rImg').value = path; setRPrev(); toast('התמונה תועלה עם הפרסום'); });
+  });
+  $('rDelete').addEventListener('click', function () {
+    if (!confirm('למחוק את הביקורת?')) return;
+    state.reviews.splice(rEditing, 1); $('rdlg').close(); renderReviews();
+  });
+  $('rform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = $('rText').value.trim(); if (!text) { $('rText').focus(); return; }
+    var old = rEditing < 0 ? {} : state.reviews[rEditing];
+    var r = { id: old.id || newId('r', state.reviews), name: $('rName').value.trim(), rating: Number($('rRating').value), text: text, product: $('rProduct').value.trim(), date: $('rDate').value.trim(), img: $('rImg').value.trim(), hidden: !$('rVisible').checked };
+    if (rEditing < 0) state.reviews.push(r); else state.reviews[rEditing] = r;
+    $('rdlg').close(); renderReviews();
+  });
+
+  /* ---------- FAQ ---------- */
+  function renderFaq() {
+    var box = $('faqList2');
+    if (!state.faq.length) { box.innerHTML = '<div class="card" style="text-align:center">עוד אין שאלות. אפשר להוסיף עם "שאלה חדשה".</div>'; updateDirty(); return; }
+    box.innerHTML = state.faq.map(function (f, i) {
+      return '<div class="qrow" data-i="' + i + '"><label style="margin-top:0">שאלה</label><input class="field" data-f="q" value="' + esc(f.q) + '" />' +
+        '<label>תשובה</label><textarea class="field" data-f="a">' + esc(f.a) + '</textarea>' +
+        '<div class="acts"><button class="btn btn-ghost btn-sm" data-act="qup" aria-label="הזזה קדימה">▲</button><button class="btn btn-ghost btn-sm" data-act="qdown" aria-label="הזזה אחורה">▼</button><span style="flex:1"></span><button class="btn btn-danger btn-sm" data-act="qdel">מחיקה</button></div></div>';
+    }).join('');
+    updateDirty();
+  }
+  $('addFaq').addEventListener('click', function () {
+    state.faq.push({ q: '', a: '' }); renderFaq();
+    var last = $('faqList2').lastElementChild; if (last) last.querySelector('[data-f="q"]').focus();
+  });
+  $('faqList2').addEventListener('input', function (e) {
+    var el = e.target.closest('[data-f]'); if (!el) return;
+    state.faq[+el.closest('.qrow').dataset.i][el.dataset.f] = el.value; updateDirty();
+  });
+  $('faqList2').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]'); if (!b) return;
+    var i = +b.closest('.qrow').dataset.i, a = b.dataset.act;
+    if (a === 'qdel') { if (!confirm('למחוק את השאלה?')) return; state.faq.splice(i, 1); }
+    if (a === 'qup') moveIn(state.faq, i, -1); if (a === 'qdown') moveIn(state.faq, i, 1);
+    renderFaq();
+  });
+
+  /* ---------- top bar settings ---------- */
+  $('promoOn').addEventListener('change', function () { state.settings.promoOn = this.checked; updateDirty(); });
+  $('promoText').addEventListener('input', function () { state.settings.promoText = this.value; updateDirty(); });
+  $('promoLink').addEventListener('input', function () { state.settings.promoLink = this.value.trim(); updateDirty(); });
+
   /* ---------- shipping ---------- */
   function bindShip(id, key) {
     $(id).addEventListener('input', function () { var v = this.value; state.settings[key] = v === '' ? '' : Number(v); updateDirty(); });
@@ -685,9 +1037,11 @@
   function publish() {
     var btn = $('saveBtn'); btn.disabled = true; btn.textContent = 'מפרסם...';
     var used = {}; state.products.forEach(function (p) { if (p.img) used[p.img] = 1; });
+    state.videos.forEach(function (v) { if (v.src) used[v.src] = 1; if (v.poster) used[v.poster] = 1; });
+    state.reviews.forEach(function (r) { if (r.img) used[r.img] = 1; });
     var uploads = Object.keys(pending).filter(function (k) { return used[k]; });
     var chain = Promise.resolve();
-    uploads.forEach(function (path) { chain = chain.then(function () { return putFile(path, pending[path].b64, 'Add product image ' + path); }); });
+    uploads.forEach(function (path) { chain = chain.then(function () { return putFile(path, pending[path].b64, 'Upload ' + path); }); });
     var heroDone = null;
     if (pendingHero) {
       var ph = pendingHero;
@@ -718,7 +1072,7 @@
   $('discardBtn').addEventListener('click', function () {
     if (!confirm('לבטל את כל השינויים שלא פורסמו?')) return;
     var d = JSON.parse(state.orig);
-    state.products = d.products; state.categories = d.categories; state.texts = d.texts; state.settings = d.settings; pending = {}; pendingHero = null;
+    state.products = d.products; state.categories = d.categories; state.texts = d.texts; state.settings = d.settings; state.videos = d.videos; state.reviews = d.reviews; state.faq = d.faq; pending = {}; pendingHero = null;
     renderAll();
   });
   window.addEventListener('beforeunload', function (e) { if (cfg && dirty()) { e.preventDefault(); e.returnValue = ''; } });

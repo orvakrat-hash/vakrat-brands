@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>וידאו איכות | Vakrat Brands</title>
+  <meta name="description" content="סרטונים של המוצרים של Vakrat Brands מכל זווית, כדי לראות בדיוק מה מקבלים." />
+  <meta name="theme-color" content="#14213D" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="וידאו איכות | Vakrat Brands" />
+  <meta property="og:description" content="סרטונים של המוצרים של Vakrat Brands מכל זווית, כדי לראות בדיוק מה מקבלים." />
+  <meta property="og:locale" content="he_IL" />
+  <meta property="og:site_name" content="Vakrat Brands" />
+  <link rel="icon" type="image/png" href="logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) tailwind.config = { theme: { extend: {
+      colors: { cream: { DEFAULT: '#F4EDE0', dark: '#EADFCB' }, navy: { DEFAULT: '#14213D', soft: '#2B3A5C' }, coral: { DEFAULT: '#FF6B5B', dark: '#E8503F' } },
+      fontFamily: { display: ['Heebo', 'sans-serif'], body: ['Assistant', 'Heebo', 'sans-serif'] } } } };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #F4EDE0; color: #14213D; overflow-x: hidden; }
+    .rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    .vcard { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
+    .vcard:hover { transform: translateY(-5px); box-shadow: 0 24px 48px -24px rgba(20,33,61,.35); }
+    .chip[aria-pressed="true"] { background: #14213D; color: #F4EDE0; }
+    :focus-visible { outline: 2.5px solid #FF6B5B; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .rise { animation: none; } .vcard { transition: none; } }
+  </style>
+</head>
+<body class="font-body antialiased">
+
+  <header id="siteHeader" data-tg="תפריט עליון" class="fixed top-0 inset-x-0 z-40 bg-cream/95 backdrop-blur-md border-b border-navy/10">
+    <div id="promo" class="hidden bg-coral text-navy text-center text-sm font-display font-bold py-2 px-4"></div>
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0" aria-label="Vakrat Brands, לעמוד הבית">
+        <span class="logo-slot w-10 h-10 sm:w-11 sm:h-11"></span>
+        <span class="font-display font-black text-lg sm:text-xl tracking-tight" dir="ltr">Vakrat Brands</span>
+      </a>
+      <ul class="hidden md:flex items-center gap-8 font-display font-medium text-[15px]" data-catcls="hover:text-coral-dark transition-colors">
+        <li><a href="index.html#about" class="hover:text-coral-dark transition-colors"><span data-t="nav.about" data-tl="קישור 'קצת עלינו'">קצת עלינו</span></a></li>
+        <li><a href="quality.html" class="hover:text-coral-dark transition-colors text-coral-dark" aria-current="page"><span data-t="nav.quality" data-tl="קישור 'וידאו איכות'">וידאו איכות</span></a></li>
+        <li><a href="reviews.html" class="hover:text-coral-dark transition-colors"><span data-t="nav.reviews" data-tl="קישור 'ביקורות'">ביקורות</span></a></li>
+      </ul>
+      <div class="flex items-center gap-1">
+        <a id="cartBtn" href="index.html#cart" class="relative p-2.5 rounded-full hover:bg-navy/5 transition-colors" aria-label="לעגלת הקניות">
+          <i data-lucide="shopping-bag" class="w-6 h-6" aria-hidden="true"></i>
+          <span id="cartCount" class="absolute -top-0.5 -start-0.5 min-w-[20px] h-5 px-1 rounded-full bg-coral text-navy text-[11px] font-display font-black flex items-center justify-center hidden">0</span>
+        </a>
+        <button id="menuBtn" class="md:hidden p-2.5 rounded-full hover:bg-navy/5" aria-label="תפריט" aria-expanded="false" aria-controls="mobileMenu">
+          <i data-lucide="menu" class="w-6 h-6" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+    <div id="mobileMenu" class="md:hidden hidden bg-cream border-t border-navy/10 shadow-lg">
+      <ul class="px-4 py-3 font-display font-medium text-lg" data-catcls="block py-3 border-b border-navy/10">
+        <li><a href="index.html#about" class="block py-3 border-b border-navy/10"><span data-t="nav.about" data-tl="קישור 'קצת עלינו'">קצת עלינו</span></a></li>
+        <li><a href="quality.html" class="block py-3 border-b border-navy/10"><span data-t="nav.quality" data-tl="קישור 'וידאו איכות'">וידאו איכות</span></a></li>
+        <li><a href="reviews.html" class="block py-3"><span data-t="nav.reviews" data-tl="קישור 'ביקורות'">ביקורות</span></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section data-tg="עמוד וידאו איכות" class="pt-36 sm:pt-44 pb-20 sm:pb-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="rise max-w-2xl mb-12">
+          <p data-t="quality.eyebrow" data-tl="כותרת קטנה" class="text-coral-dark font-display font-bold text-sm mb-3">איכות</p>
+          <h1 data-t="quality.title" data-tl="כותרת העמוד" class="font-display font-black text-4xl sm:text-6xl tracking-tight leading-[1.05] mb-4">ככה זה נראה מקרוב</h1>
+          <p data-t="quality.sub" data-tl="תת־כותרת" data-tm class="text-lg sm:text-xl text-navy-soft leading-relaxed">סרטונים של המוצרים מכל זווית, כדי שתראו בדיוק מה מקבלים.</p>
+        </div>
+
+        <div id="vgrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6 items-start"></div>
+        <p id="vempty" data-t="quality.empty" data-tl="הודעה כשאין סרטונים" class="hidden text-center text-navy-soft text-lg py-20">סרטונים יתווספו בקרוב.</p>
+
+        <div class="mt-16 rounded-3xl bg-navy text-cream p-8 sm:p-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <h2 data-t="quality.cta" data-tl="משפט סגירה" class="font-display font-black text-2xl sm:text-3xl">מוכנים להתחדש?</h2>
+          <a href="index.html#shop" class="inline-flex items-center gap-2 bg-coral hover:bg-coral-dark text-navy font-display font-bold text-lg px-8 py-4 rounded-full transition-colors">
+            <span data-t="quality.ctaBtn" data-tl="כפתור סגירה">לקטלוג</span>
+            <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer data-tg="פוטר" class="py-12 border-t border-navy/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+      <a href="index.html" class="flex items-center gap-2.5" aria-label="Vakrat Brands, לעמוד הבית">
+        <span class="logo-slot w-10 h-10"></span>
+        <span class="font-display font-black text-lg" dir="ltr">Vakrat Brands</span>
+      </a>
+      <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 font-display font-medium text-navy-soft" data-catcls="hover:text-navy">
+        <li><a href="index.html#about" class="hover:text-navy"><span data-t="nav.about" data-tl="קישור 'קצת עלינו'">קצת עלינו</span></a></li>
+        <li><a href="quality.html" class="hover:text-navy"><span data-t="nav.quality" data-tl="קישור 'וידאו איכות'">וידאו איכות</span></a></li>
+        <li><a href="reviews.html" class="hover:text-navy"><span data-t="nav.reviews" data-tl="קישור 'ביקורות'">ביקורות</span></a></li>
+      </ul>
+      <p class="text-sm text-navy-soft"><span data-t="footer.copy" data-tl="זכויות יוצרים">© 2026</span> <span dir="ltr">Vakrat Brands</span></p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="common.js"></script>
+  <script>
+  VB.init('quality', function (d) {
+    var $ = function (id) { return document.getElementById(id); }, esc = VB.esc;
+    var PLAY = '<span class="absolute inset-0 flex items-center justify-center"><span class="w-16 h-16 rounded-full bg-coral flex items-center justify-center shadow-xl transition-transform group-hover:scale-110"><svg class="w-7 h-7 text-navy ms-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span>';
+    var items = d.videos.map(function (v) { return { v: v, p: VB.parseVideo(v) }; }).filter(function (x) { return x.p; });
+    if (!items.length) { $('vempty').classList.remove('hidden'); return; }
+    $('vgrid').innerHTML = items.map(function (x, i) {
+      var v = x.v, p = x.p, thumb = VB.thumbFor(v), media;
+      if (p.kind === 'file') {
+        media = '<video class="w-full h-full object-cover bg-navy" controls playsinline preload="metadata"' + (thumb ? ' poster="' + esc(thumb) + '"' : '') + ' src="' + esc(p.src + (thumb ? '' : '#t=0.1')) + '"></video>';
+      } else {
+        media = '<button type="button" class="play group absolute inset-0 w-full h-full" data-k="' + p.kind + '" data-id="' + esc(p.id) + '" aria-label="הפעלת הסרטון: ' + esc(v.title || '') + '">' +
+          (thumb ? '<img src="' + esc(thumb) + '" alt="" loading="lazy" class="w-full h-full object-cover" />' : '<span class="block w-full h-full bg-navy"></span>') + PLAY + '</button>';
+      }
+      return '<article class="vcard rise bg-white rounded-3xl overflow-hidden border border-navy/10" style="animation-delay:' + (i % 4) * 70 + 'ms">' +
+        '<div class="relative ' + VB.ratioClass(v, p) + ' bg-navy">' + media + '</div>' +
+        ((v.title || v.desc) ? '<div class="p-5">' + (v.title ? '<h3 dir="auto" class="font-display font-black text-lg leading-tight">' + esc(v.title) + '</h3>' : '') +
+          (v.desc ? '<p dir="auto" class="text-navy-soft text-sm mt-1.5 leading-relaxed">' + esc(v.desc) + '</p>' : '') + '</div>' : '') +
+        '</article>';
+    }).join('');
+    $('vgrid').addEventListener('click', function (e) {
+      var b = e.target.closest('.play'); if (!b) return;
+      var src = b.dataset.k === 'yt'
+        ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.dataset.id) + '?autoplay=1&rel=0&playsinline=1'
+        : 'https://player.vimeo.com/video/' + encodeURIComponent(b.dataset.id) + '?autoplay=1';
+      var f = document.createElement('iframe');
+      f.src = src; f.className = 'absolute inset-0 w-full h-full'; f.title = b.getAttribute('aria-label') || 'וידאו';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.setAttribute('frameborder', '0');
+      b.replaceWith(f);
+    });
+  });
+  </script>
+</body>
+</html>
