@@ -161,6 +161,10 @@
       <div class="bar">
         <div id="ftabs" class="tabs" role="group" aria-label="סינון"></div>
         <span class="grow"></span>
+        <label class="btn btn-dark" style="margin:0;cursor:pointer;display:inline-block">
+          העלאת הרבה תמונות בבת אחת
+          <input id="bulkFiles" type="file" accept="image/*" multiple class="hidden" />
+        </label>
         <button id="addBtn" class="btn btn-primary">+ מוצר חדש</button>
       </div>
       <div id="list" class="grid"></div>
@@ -677,6 +681,34 @@
   $('pDelete').addEventListener('click', function () {
     if (!confirm('למחוק את "' + state.products[editing].name + '"?')) return;
     state.products.splice(editing, 1); $('dlg').close(); render();
+  });
+
+  /* bulk: every chosen image becomes a draft product */
+  $('bulkFiles').addEventListener('change', function () {
+    var files = Array.prototype.slice.call(this.files); this.value = ''; if (!files.length) return;
+    var cat = filter !== 'all' ? filter : (state.categories[0] && state.categories[0].id);
+    if (!cat) { toast('קודם צריך ליצור קטגוריה', true); return; }
+    var c = catById(cat), d = catOpts(cat), lastPrice = 0;
+    state.products.forEach(function (p) { if (p.cat === cat) lastPrice = p.price; });
+    var done = 0, ok = 0; toast('מעלה ' + files.length + ' תמונות...');
+    files.forEach(function (f, k) {
+      var img = new Image(), url = URL.createObjectURL(f);
+      function fin() { if (++done === files.length) { renderTabs(); render(); toast(ok + ' מוצרים נוספו כטיוטה בקטגוריית "' + (c ? c.label : '') + '". אפשר לערוך כל אחד ולהציג אותו.'); } }
+      img.onload = function () {
+        var r = Math.min(1, 1200 / Math.max(img.width, img.height));
+        var cv = document.createElement('canvas'); cv.width = Math.round(img.width * r); cv.height = Math.round(img.height * r);
+        var ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0, cv.width, cv.height);
+        URL.revokeObjectURL(url);
+        var base = slug(f.name.replace(/\.[^.]+$/, '')) || 'photo';
+        var path = 'images/' + base + '-' + Date.now().toString(36) + k + '.jpg';
+        pending[path] = { b64: cv.toDataURL('image/jpeg', 0.86).split(',')[1] };
+        var id = 'item-' + Date.now().toString(36) + k;
+        state.products.push({ id: id, cat: cat, name: 'מוצר חדש ' + (k + 1), desc: '', price: lastPrice, opts: splitList(d.opts), optLabel: d.label, tone: '#F4EDE0', img: path, hidden: true });
+        ok++; fin();
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); fin(); };
+      img.src = url;
+    });
   });
 
   $('pFile').addEventListener('change', function () {
